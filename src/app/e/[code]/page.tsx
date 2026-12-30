@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { resolveEventShortLink } from "@/lib/external-data";
+import { engageEventUrl, resolveEventShortLink } from "@/lib/external-data";
 
 export const dynamic = "force-dynamic";
 
@@ -15,5 +15,5 @@ export default async function EventShortLinkPage({
     redirect("/events");
   }
 
-  redirect(`/services/credence-engage/${resolution.eventId}`);
+  redirect(engageEventUrl(resolution.eventId, resolution.userId));
 }

@@ -3,9 +3,9 @@ import { CopyPageView } from "@/components/site/copy-sections";
 import { servicesPage } from "@/lib/copy-pages";
 
 export const metadata: Metadata = {
-  title: { absolute: "Credence Africa Services | Advisory, Training, Events and Research" },
+  title: { absolute: "Core Services in Kenya and Africa | Credence Africa" },
   description:
-    "Compare Credence Africa's advisory, training, event management, research and intelligence services. Choose the route that fits your institutional objective.",
+    "Six core services: capital and investment, public affairs, trade and market access, enterprise development, market intelligence, media and publishing.",
 };
 
 export default function ServicesPage() {

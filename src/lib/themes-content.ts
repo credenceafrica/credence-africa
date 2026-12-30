@@ -145,15 +145,15 @@ export const themeList: Theme[] = [
         "h2": "Connect environmental priorities with institutional decisions",
         "paras": [
           "Management may be considering a new investment, a more resilient supply arrangement, a financing proposition or a funded development program. The business case should explain the intended outcome, the institution's role, expected costs and the assumptions behind delivery. Advisory can help organize these questions and connect them with market and capital preparation.",
-          "Capital Raising and Investment Structuring provides a route for exploring a defined financing case. Where the question concerns policy context or sector participation, Public Affairs and Policy Advisory can frame the institutional engagement. Specialist technical assessments are identified within the actual scope."
+          "Credence Capital and Investment provides a route for exploring a defined financing case. Where the question concerns policy context or sector participation, Credence Public Affairs can frame the institutional engagement. Specialist technical assessments are identified within the actual scope."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -275,15 +275,15 @@ export const themeList: Theme[] = [
         "h2": "Connect governance with the institution's commercial and public purpose",
         "paras": [
           "A financing or expansion decision often exposes weaknesses in management information, decision authority or organizational readiness. An advisory mandate can examine the institutional and commercial questions within the agreed scope, organize supporting evidence and identify practical next steps. The purpose is to make the decision understandable and implementable.",
-          "Capital Raising and Investment Structuring connects governance readiness with a capital proposition. Public Affairs and Policy Advisory addresses defined policy and stakeholder questions. The assignment identifies specialist inputs where the issue requires them, rather than treating every governance concern as the same mandate."
+          "Credence Capital and Investment connects governance readiness with a capital proposition. Credence Public Affairs addresses defined policy and stakeholder questions. The assignment identifies specialist inputs where the issue requires them, rather than treating every governance concern as the same mandate."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -405,17 +405,21 @@ export const themeList: Theme[] = [
         "eb": "01",
         "h2": "Connect enterprise support with a credible commercial pathway",
         "paras": [
-          "A business development brief can examine the market, customers, distribution, financial information and growth assumptions behind an enterprise. Trade and Growth Advisory supports a defined market decision, while Capital Raising and Investment Structuring addresses preparation for a funding discussion.",
+          "A business development brief can examine the market, customers, distribution, financial information and growth assumptions behind an enterprise. Credence Markets supports a defined market decision, while Credence Capital and Investment addresses preparation for a funding discussion.",
           "For a sponsored enterprise program, agree which businesses participate and what outputs they receive. A cohort may need different levels of preparation according to business maturity. Reporting should distinguish participation, completed outputs and subsequent commercial results so program claims remain meaningful."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -549,17 +553,21 @@ export const themeList: Theme[] = [
         "eb": "02",
         "h2": "Connect leadership and systems with the growth decision",
         "paras": [
-          "Expansion may require stronger management capacity, clearer operating responsibilities or better commercial understanding. A defined advisory mandate can examine the institutional and market questions surrounding that transition. Trade and Growth Advisory and Capital Raising and Investment Structuring provide routes where the capability issue forms part of a broader commercial decision.",
+          "Expansion may require stronger management capacity, clearer operating responsibilities or better commercial understanding. A defined advisory mandate can examine the institutional and market questions surrounding that transition. Both Credence Markets and Credence Capital and Investment provide routes where the capability issue forms part of a broader commercial decision.",
           "A learning program and implementation support should have distinct outputs. Training may develop the people's ability to use a process, while an advisory assignment examines the process or decision itself. The scope makes responsibilities and expected deliverables clear."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ]
       },
@@ -668,16 +676,20 @@ export const themeList: Theme[] = [
         "h2": "Build a program around the real access conditions",
         "paras": [
           "Participants may face different constraints involving location, language, time, technology, physical access or the way a service is explained. A brief should identify which constraints matter in the actual setting. This allows the institution to choose suitable recruitment, communication and delivery methods and establish who is responsible for them.",
-          "An enterprise-support mandate can connect a participant's market or capital question with the relevant service. Trade and Growth Advisory addresses commercial market decisions, while Capital Raising and Investment Structuring supports defined funding preparation. Participation in a program and readiness for a particular transaction remain different outcomes."
+          "An enterprise-support mandate can connect a participant's market or capital question with the relevant service. Credence Markets addresses commercial market decisions, while Credence Capital and Investment supports defined funding preparation. Participation in a program and readiness for a particular transaction remain different outcomes."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -799,15 +811,15 @@ export const themeList: Theme[] = [
         "h2": "Connect the customer question with the institutional response",
         "paras": [
           "A product or growth decision needs evidence about the customer segment, the proposition and the way the service is delivered. Management may need to examine communication, distribution, retention or the operating capability behind customer support. A defined advisory brief can organize these commercial questions and identify information gaps.",
-          "Trade and Growth Advisory supports market and expansion decisions. Public Affairs and Policy Advisory provides a route where a policy or stakeholder issue shapes the institution's response. The scope establishes required specialist expertise and the responsibilities of the delivery team."
+          "Credence Markets supports market and expansion decisions. Credence Public Affairs provides a route where a policy or stakeholder issue shapes the institution's response. The scope establishes required specialist expertise and the responsibilities of the delivery team."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -942,17 +954,21 @@ export const themeList: Theme[] = [
         "eb": "02",
         "h2": "Connect enterprise ambition with market and capital understanding",
         "paras": [
-          "An emerging enterprise may need to understand customers, distribution, revenue and the information required for funding. Trade and Growth Advisory and Capital Raising and Investment Structuring offer routes for defined commercial decisions. The enterprise's stage and proposition determine the scope.",
+          "An emerging enterprise may need to understand customers, distribution, revenue and the information required for funding. Both Credence Markets and Credence Capital and Investment offer routes for defined commercial decisions. The enterprise's stage and proposition determine the scope.",
           "An institutional program can build enterprise capability without implying every participant is ready for investment. Distinguish learning outputs, business preparation and actual commercial outcomes. This helps the sponsor design a useful intervention and communicate results accurately."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ]
       },

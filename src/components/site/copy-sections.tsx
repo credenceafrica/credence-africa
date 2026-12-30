@@ -3,14 +3,19 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { Hero, type HeroProps } from "./hero";
-import { Arrow, Chip, CtaBand, FaqJsonLd, FaqList, IconTile, Pill, SmartLink, num, phoneFull } from "./primitives";
-import { ReadMore } from "./read-more";
+import { Arrow, Check, Chip, CtaBand, FaqJsonLd, FaqList, IconTile, Pill, SmartLink, num, phoneFull } from "./primitives";
+import { LedgerRow, ReadMore } from "./read-more";
 
 export type CopyLink = { label: string; href: string };
 
+/** One service or product in a ledger. `id` is its address on the page. */
+export type LedgerItem = { id: string; t: string; paras: string[]; points?: string[]; links?: CopyLink[] };
+/** Rows under an optional title. The numbers run on from one group to the next. */
+export type LedgerGroup = { id?: string; h3?: string; paras?: string[]; rows: LedgerItem[] };
+
 /** A body section of the copy template, which every content page uses. */
 export type CopySection = {
-  type: "statement" | "split" | "cards" | "steps" | "directory" | "faq" | "cta";
+  type: "statement" | "split" | "ledger" | "cards" | "steps" | "directory" | "faq" | "cta";
   id?: string;
   /** Sets the section on ink. Steps and the closing band are always dark. */
   dark?: boolean;
@@ -26,10 +31,15 @@ export type CopySection = {
   paras?: string[];
   /** Split: titled blocks under the paragraphs. */
   subs?: { h3: string; paras: string[] }[];
-  /** Split, on phones: the first paragraph with the rest behind Read more, and full-width buttons. */
+  /** Split, on phones: the first paragraph with the rest and the chips behind Read more, and full-width buttons. */
   compact?: boolean;
+  /** Ledger: the numbered rows. On phones each row opens from its title. */
+  groups?: LedgerGroup[];
+  /** Ledger: a closing remark under the rows. */
+  note?: string;
   links?: CopyLink[];
   chips?: CopyLink[];
+  /** Split and directory: a caption for the chips. */
   chipsLabel?: string;
   cards?: { t: string; b: string; href: string; cta?: string }[];
   steps?: string[];
@@ -91,11 +101,16 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
         const next = sections[i + 1];
         const pad =
           s.pad ??
-          (dark ? "112px 0" : next && next.type === "split" && !next.dark ? "112px 0 0" : "112px 0 128px");
+          (dark ? "112px 0" : next && (next.type === "split" || next.type === "ledger") && !next.dark ? "112px 0 0" : "112px 0 128px");
         const theme = dark
           ? { section: "on-dark bg-ink text-white", line: "border-line-dark", body: "text-body-dark" }
           : { section: "bg-white text-ink", line: "border-line", body: "text-body" };
         const style: CSSProperties = { padding: pad };
+        const paras = s.paras?.map((p) => (
+          <p key={p} className={cn("m-0 text-[15.5px]", theme.body)}>
+            {p}
+          </p>
+        ));
 
         switch (s.type) {
           case "statement": {
@@ -111,7 +126,25 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
             );
           }
 
-          case "split":
+          case "split": {
+            const chips = s.chips?.length ? (
+              <div className="mt-2 flex flex-col gap-3.5">
+                {s.chipsLabel && <h3 className={cn("m-0 text-[13px] font-medium leading-[1.4]", s.compact && "max-[720px]:hidden")}>{s.chipsLabel}</h3>}
+                <div className="flex flex-wrap gap-2.5">
+                  {s.chips.map((c) =>
+                    dark ? (
+                      <SmartLink key={c.href} href={c.href} className="rounded-full border border-[#3A3A3A] px-4 py-[9px] text-[12.5px] font-medium hover:text-primary">
+                        {c.label}
+                      </SmartLink>
+                    ) : (
+                      <Chip key={c.href} href={c.href}>
+                        {c.label}
+                      </Chip>
+                    ),
+                  )}
+                </div>
+              </div>
+            ) : null;
             return (
               <section key={i} id={s.id || undefined} className={theme.section} style={style}>
                 <div className="wrap">
@@ -121,18 +154,11 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
                       <h2 className={h2Section}>{s.h2}</h2>
                     </div>
                     <div className="flex max-w-[720px] flex-col gap-[18px]">
-                      {(s.compact ? s.paras?.slice(0, 1) : s.paras)?.map((p) => (
-                        <p key={p} className={cn("m-0 text-[15.5px]", theme.body)}>
-                          {p}
-                        </p>
-                      ))}
-                      {s.compact && (
-                        <ReadMore>
-                          {s.paras?.slice(1).map((p) => (
-                            <p key={p} className={cn("m-0 text-[15.5px]", theme.body)}>
-                              {p}
-                            </p>
-                          ))}
+                      {s.compact ? paras?.slice(0, 1) : paras}
+                      {s.compact && (paras?.[1] || chips) && (
+                        <ReadMore label={paras?.[1] ? undefined : s.chipsLabel}>
+                          {paras?.slice(1)}
+                          {chips}
                         </ReadMore>
                       )}
                       {s.subs?.length ? (
@@ -149,21 +175,7 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
                           ))}
                         </div>
                       ) : null}
-                      {s.chips?.length ? (
-                        <div className="mt-2 flex flex-wrap gap-2.5">
-                          {s.chips.map((c) =>
-                            dark ? (
-                              <SmartLink key={c.href} href={c.href} className="rounded-full border border-[#3A3A3A] px-4 py-[9px] text-[12.5px] font-medium hover:text-primary">
-                                {c.label}
-                              </SmartLink>
-                            ) : (
-                              <Chip key={c.href} href={c.href}>
-                                {c.label}
-                              </Chip>
-                            ),
-                          )}
-                        </div>
-                      ) : null}
+                      {!s.compact && chips}
                       {s.links?.length ? <Links links={s.links} dark={dark} full={s.compact} /> : null}
                     </div>
                   </div>
@@ -182,6 +194,73 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
                 </div>
               </section>
             );
+          }
+
+          case "ledger": {
+            let row = 0;
+            return (
+              <section key={i} id={s.id || undefined} className={theme.section} style={style}>
+                <div className="wrap">
+                  <div className={cn(split, "border-t pt-10", s.groups?.[0].h3 ? "" : "pb-14 max-[720px]:pb-9", theme.line)}>
+                    <h2 className={h2Section}>{s.h2}</h2>
+                    <div className="flex max-w-[720px] flex-col gap-[18px]">{paras}</div>
+                  </div>
+                  {s.groups?.map((g, j) => (
+                    <div key={g.id ?? j} id={g.id} className="scroll-mt-6">
+                      {g.h3 && (
+                        <div className={cn(split, "pb-9 pt-16 max-[900px]:gap-4 max-[720px]:pb-6 max-[720px]:pt-12")}>
+                          <h3 className="m-0 text-balance text-[clamp(21px,1.95vw,28px)] font-normal leading-[1.2] tracking-[-0.025em]">{g.h3}</h3>
+                          {g.paras?.map((p) => (
+                            <p key={p} className={cn("m-0 max-w-[720px] text-[15.5px]", theme.body)}>
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+                      {g.rows.map((r) => (
+                        <LedgerRow key={r.id} id={r.id} number={num(row++)} title={r.t} heading={g.h3 ? "h4" : "h3"} dark={dark}>
+                          {r.paras.map((p) => (
+                            <p key={p} className={cn("m-0 text-[15px]", theme.body)}>
+                              {p}
+                            </p>
+                          ))}
+                          {r.points && (
+                            <ul className={cn("m-0 flex list-none flex-col gap-3 p-0 text-[14.5px]", theme.body)}>
+                              {r.points.map((p) => (
+                                <li key={p} className="flex gap-3">
+                                  <Check className={dark ? "text-primary" : "text-primary-deep"} />
+                                  <span>{p}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {r.links && (
+                            <div className="flex flex-wrap gap-x-7 gap-y-3">
+                              {r.links.map((l) => (
+                                <SmartLink
+                                  key={l.href}
+                                  href={l.href}
+                                  className={cn("hit inline-flex items-center gap-2 text-[13px] font-semibold", dark ? "hover:text-primary" : "hover:text-primary-deep")}
+                                >
+                                  {l.label}
+                                  <Arrow />
+                                </SmartLink>
+                              ))}
+                            </div>
+                          )}
+                        </LedgerRow>
+                      ))}
+                    </div>
+                  ))}
+                  {s.note && (
+                    <div className={cn(split, "border-t pt-9", theme.line)}>
+                      <p className="m-0 max-w-[720px] text-[13.5px] text-mute min-[901px]:col-start-2">{s.note}</p>
+                    </div>
+                  )}
+                </div>
+              </section>
+            );
+          }
 
           case "cards":
             return (
@@ -192,15 +271,18 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
                       {s.eb && <div className="eb mb-[18px] text-[12px]">{s.eb}</div>}
                       <h2 className={h2Section}>{s.h2}</h2>
                     </div>
-                    <div className="flex max-w-[720px] flex-col gap-[18px]">
-                      {s.paras?.map((p) => (
-                        <p key={p} className={cn("m-0 text-[15.5px]", theme.body)}>
-                          {p}
-                        </p>
-                      ))}
-                    </div>
+                    <div className="flex max-w-[720px] flex-col gap-[18px]">{paras}</div>
                   </div>
-                  <div className={cn("bgrid grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] border-l border-t", theme.line)}>
+                  <div
+                    className={cn(
+                      "bgrid grid border-l border-t",
+                      // Six sit three across, so no row is left short.
+                      s.cards?.length === 6
+                        ? "grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))]"
+                        : "grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))]",
+                      theme.line,
+                    )}
+                  >
                     {s.cards?.map((c, j) => (
                       <SmartLink
                         key={c.t}
@@ -267,11 +349,7 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
                   <div className={cn(split, "mb-14")}>
                     <h2 className={h2Section}>{s.h2}</h2>
                     <div className="flex max-w-[720px] flex-col gap-[18px]">
-                      {s.paras?.map((p) => (
-                        <p key={p} className="m-0 text-[15.5px] text-body">
-                          {p}
-                        </p>
-                      ))}
+                      {paras}
                       {s.links?.length ? <Links links={s.links} dark={false} /> : null}
                     </div>
                   </div>

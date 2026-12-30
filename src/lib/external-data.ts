@@ -2,15 +2,6 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore, collection, getDocs, getDoc, doc, setDoc, query, where, limit, serverTimestamp } from "firebase/firestore";
 import { engageFirebaseConfig, perspectiveFirebaseConfig, instituteFirebaseConfig } from "@/firebase/config";
 
-export interface ExternalEvent {
-    id: string;
-    title: string;
-    date: string;
-    description: string;
-    url: string;
-    image?: string;
-}
-
 export interface PortfolioEvent {
     id: string;
     title: string;
@@ -129,44 +120,6 @@ const getPerspectiveDb = () => {
     return getFirestore(app);
 };
 
-export async function getUpcomingEvents(): Promise<ExternalEvent[]> {
-    try {
-        const db = getEngageDb();
-        const eventsRef = collection(db, 'users', 'Mg3sDYJiOvb4FN1Woqk8yehdB703', 'events');
-        
-        // Original simple query to ensure visibility of all published events
-        const q = query(
-            eventsRef, 
-            where('status', '==', 'published'),
-            // limit(3)
-        );
-        
-        const snapshot = await getDocs(q);
-        
-        if (snapshot.empty) {
-            return getFallbackEvents();
-        }
-
-        const initialData = snapshot.docs.map(doc => {
-            const data = doc.data();
-            return {
-                id: doc.id,
-                title: data.name || 'Untitled Event',
-                date: data.startDate || 'Date TBA',
-                description: data.description || '',
-                url: `https://www.credenceengage.com/events/Mg3sDYJiOvb4FN1Woqk8yehdB703/${doc.id}`,
-                image: data.thumbnail
-            };
-        }).sort((a, b) => new Date(b.date || new Date()).getTime() - new Date(a.date || new Date()).getTime())
-        .filter((event, index) => index < 3 )
-
-        return initialData;
-    } catch (e) {
-        console.error("Error fetching Engage events:", e);
-        return getFallbackEvents();
-    }
-}
-
 export async function getEventPortfolio(): Promise<PortfolioEvent[]> {
     try {
         const db = getEngageDb();
@@ -199,7 +152,7 @@ export async function getEventPortfolio(): Promise<PortfolioEvent[]> {
                     day,
                     time,
                     description: data.description || '',
-                    url: `/services/credence-engage/${doc.id}`,
+                    url: engageEventUrl(doc.id),
                     image: data.thumbnail,
                     startDate,
                     location,
@@ -333,6 +286,9 @@ export async function getEventTickets(eventId: string): Promise<Ticket[]> {
 }
 
 export const CREDENCE_ENGAGE_URL = 'https://www.credenceengage.com';
+
+/** An event's page on Credence Engage, its only public address. */
+export const engageEventUrl = (eventId: string, userId = PORTFOLIO_USER_ID) => `${CREDENCE_ENGAGE_URL}/events/${userId}/${eventId}`;
 
 function generateTicketNumber(): string {
     const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -469,35 +425,6 @@ export async function getRecentPublications(): Promise<ExternalPublication[]> {
         console.error("Error fetching Perspectives publications:", e);
         return getFallbackPublications();
     }
-}
-
-function getFallbackEvents(): ExternalEvent[] {
-    return [
-        { 
-            id: "1", 
-            title: "Africa Strategy Summit 2026", 
-            date: "May 15, 2026", 
-            description: "Convening leaders to shape the future of African enterprise and policy.", 
-            url: "https://www.credenceengage.com",
-            image: "https://picsum.photos/seed/event1/800/450"
-        },
-        { 
-            id: "2", 
-            title: "Venture Capital Intensive 2025", 
-            date: "June 10, 2025", 
-            description: "Deep dive into investment readiness and capital structuring for growth.", 
-            url: "https://www.credenceengage.com",
-            image: "https://picsum.photos/seed/event2/800/450"
-        },
-        { 
-            id: "3", 
-            title: "Public Affairs Roundtable 2025", 
-            date: "July 22, 2025", 
-            description: "Navigating regulatory intelligence and government relations.", 
-            url: "https://www.credenceengage.com",
-            image: "https://picsum.photos/seed/event3/800/450"
-        }
-    ];
 }
 
 function getFallbackCourses(): ExternalCourse[] {

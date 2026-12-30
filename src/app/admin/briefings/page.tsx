@@ -247,7 +247,7 @@ export default function BriefingsPage() {
                 </div>
                 <div>
                   <p className={fieldLabel}>Content</p>
-                  <LexicalEditor key={editorKey} onChange={setHtml} placeholder="Write your briefing here..." />
+                  <LexicalEditor key={editorKey} onChange={setHtml} placeholder="Write your briefing here..." aria-label="Content" forEmail />
                 </div>
                 {progress && <Progress {...progress} sending={sending} />}
                 <button type="button" disabled={sending || !subject.trim() || !hasBody || active === 0} onClick={() => setConfirming(true)} className={cn(button(), "max-sm:w-full")}>

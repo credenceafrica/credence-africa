@@ -352,6 +352,125 @@ a[href*="credenceengage.com"]:not(:has(svg))::after {
   }
 }
 
+/* --- Rich text -------------------------------------------------------------- */
+/* What the admin editor can add to an insight, drawn alike in the editor and on the article page. */
+.rich-text figure {
+  margin: 40px 0;
+}
+.rich-text figure img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+.rich-text figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5c5c63;
+}
+.rich-text iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 40px 0;
+  border: 0;
+}
+/* The link to an X post, until X's script draws the post in its place. */
+.rich-text blockquote.twitter-tweet {
+  margin: 40px 0;
+  padding: 16px 20px;
+  border: 1px solid #d9d6d2;
+  font-size: 15px;
+  font-style: normal;
+}
+/* A 1px rule inside a 25px strip, so it can be clicked in the editor. */
+.rich-text hr {
+  box-sizing: content-box;
+  height: 1px;
+  margin: 28px 0;
+  padding: 12px 0;
+  border: 0;
+  background: #d9d6d2 content-box;
+}
+.rich-text hr.selected {
+  outline: 2px solid #ff4820;
+}
+.rich-text .table-scroll {
+  overflow-x: auto;
+  margin: 32px 0;
+}
+.rich-text table {
+  width: 100%;
+  margin: 32px 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.rich-text .table-scroll table {
+  margin: 0;
+}
+.rich-text :is(td, th) {
+  min-width: 110px;
+  padding: 10px 14px;
+  border: 1px solid #d9d6d2;
+  text-align: left;
+  vertical-align: top;
+}
+.rich-text th {
+  background: #fafaf9;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.rich-text :is(td, th) p {
+  margin: 0;
+}
+.rich-text :is(td, th) p + p {
+  margin-top: 8px;
+}
+.rich-text [data-columns] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 0 32px;
+  margin: 24px 0;
+}
+.rich-text[contenteditable] [data-column] {
+  outline: 1px dashed #d9d6d2;
+  outline-offset: 8px;
+}
+.rich-text li > :is(ul, ol) {
+  margin: 0;
+}
+/* The item that only holds a nested list. */
+.rich-text li.list-none::before {
+  display: none;
+}
+.rich-text li[aria-checked] {
+  position: relative;
+  padding-left: 28px;
+  list-style: none;
+}
+.rich-text li[aria-checked]::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #0a0a0a;
+  background: center / 12px no-repeat;
+}
+.rich-text li[aria-checked="true"]::before {
+  background-color: #0a0a0a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+/* The typography plugin wraps code in backticks. */
+.rich-text code::before,
+.rich-text code::after {
+  content: none;
+}
+
 /* --- Header --------------------------------------------------------------- */
 @keyframes cr-down {
   from { opacity: 0; transform: translateY(-14px); }
@@ -404,9 +523,6 @@ a[href*="credenceengage.com"]:not(:has(svg))::after {
     background: #1a1a1a;
     color: #ffffff !important;
     padding-left: 20px !important;
-  }
-  .cr-di.cr-sub:hover {
-    padding-left: 34px !important;
   }
   .cr-logo:hover img {
     opacity: 0.85;

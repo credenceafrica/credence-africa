@@ -6,8 +6,8 @@ import { consultationInterestValues } from "@/lib/consultation";
 
 const routes = [
   {
-    t: "Institutional brief",
-    b: "Advisory, commissioned training, client events, research or media: use the form on this page.",
+    t: "Our six core services",
+    b: "Investment, public affairs, trade, enterprise development, research or media: use the form on this page.",
     href: "#brief",
   },
   {
@@ -51,7 +51,7 @@ export default async function ConsultationPage({
       <Hero
         crumbs={[{ label: "Consult" }]}
         title="Tell us what you want to achieve"
-        intro="Contact Credence Africa about advisory, learning, events or intelligence. Share your organization, intended output, market and timing for an initial assessment."
+        intro="Contact Credence Africa about investment, public affairs, trade, enterprise development, research or media. Share your organization, intended output, market and timing for an initial assessment."
       />
 
       <section className="py-32">

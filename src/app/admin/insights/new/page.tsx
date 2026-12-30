@@ -26,6 +26,8 @@ export default function NewInsightPage() {
         content: data.content,
         category: data.category,
         tags: tagList(data.tags),
+        seoTitle: data.seoTitle,
+        seoDescription: data.seoDescription,
         author: "Credence Africa",
         authorId: auth!.currentUser!.uid,
         createdAt: serverTimestamp(),

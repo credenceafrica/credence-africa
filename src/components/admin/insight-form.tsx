@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { LexicalEditor } from "@/components/lexical-editor";
-import { button, field, fieldError, fieldLabel } from "@/components/admin/ui";
+import { button, field, fieldError, fieldLabel, fileField } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 
 export const insightSchema = z.object({
@@ -16,6 +16,8 @@ export const insightSchema = z.object({
   content: z.string().refine((html) => html.replace(/<[^>]+>/g, "").trim().length > 0, "Write the insight before publishing it."),
   category: z.string().trim().min(1, "Give the insight a category."),
   tags: z.string().optional(),
+  seoTitle: z.string().trim(),
+  seoDescription: z.string().trim(),
   featuredImage: z.string().nullable().optional(),
 });
 
@@ -45,7 +47,7 @@ export function InsightForm({
 }) {
   const form = useForm<InsightFormValues>({
     resolver: zodResolver(insightSchema),
-    defaultValues: initial ?? { title: "", content: "", category: "", tags: "", featuredImage: null },
+    defaultValues: initial ?? { title: "", content: "", category: "", tags: "", seoTitle: "", seoDescription: "", featuredImage: null },
   });
   const image = form.watch("featuredImage");
   const busy = form.formState.isSubmitting;
@@ -90,7 +92,7 @@ export function InsightForm({
               <FormItem className="space-y-0">
                 <FormLabel className={fieldLabel}>Content</FormLabel>
                 <FormControl>
-                  <LexicalEditor onChange={f.onChange} initialValue={initial?.content} />
+                  <LexicalEditor onChange={f.onChange} initialValue={initial?.content} aria-label="Content" />
                 </FormControl>
                 <FormMessage className={fieldError} />
               </FormItem>
@@ -125,6 +127,36 @@ export function InsightForm({
               </FormItem>
             )}
           />
+          <FormField
+            control={form.control}
+            name="seoTitle"
+            render={({ field: f }) => (
+              <FormItem className="space-y-0">
+                <FormLabel className={fieldLabel}>Search title (optional)</FormLabel>
+                <FormControl>
+                  <input {...f} className={field} />
+                </FormControl>
+                <FormDescription className="mt-2 text-[12.5px] text-body-3">
+                  For Google and shared links, about 40 characters. Leave it blank to use the title.
+                </FormDescription>
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="seoDescription"
+            render={({ field: f }) => (
+              <FormItem className="space-y-0">
+                <FormLabel className={fieldLabel}>Search description (optional)</FormLabel>
+                <FormControl>
+                  <textarea {...f} rows={4} className={cn(field, "h-auto py-2.5 leading-[1.5]")} />
+                </FormControl>
+                <FormDescription className="mt-2 text-[12.5px] text-body-3">
+                  About 150 characters. Leave it blank to use the opening paragraph.
+                </FormDescription>
+              </FormItem>
+            )}
+          />
           <div>
             <label htmlFor="insight-image" className={fieldLabel}>
               Featured image
@@ -142,7 +174,7 @@ export function InsightForm({
               type="file"
               accept="image/*"
               onChange={pickImage}
-              className="w-full cursor-pointer text-[13px] text-body-3 file:mr-3 file:h-9 file:cursor-pointer file:rounded-full file:border file:border-solid file:border-ink file:bg-white file:px-4 file:text-[13px] file:font-medium file:text-ink file:transition-colors hover:file:bg-ink hover:file:text-white"
+              className={fileField}
             />
           </div>
           <div className="space-y-3 border-t border-line pt-6">

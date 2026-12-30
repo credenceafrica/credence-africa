@@ -3,9 +3,9 @@ import { CopyPageView } from "@/components/site/copy-sections";
 import { homePage } from "@/lib/copy-pages";
 
 export const metadata: Metadata = {
-  title: { absolute: "Credence Africa | Advisory, Training, Events and Intelligence" },
+  title: { absolute: "Credence Africa | Investment, Trade and Public Policy Advisory" },
   description:
-    "Advisory, professional training, event management and research for institutions working in Kenya and African markets. Explore Credence Africa's services.",
+    "Strategic advisory and market development firm helping investors, businesses and institutions mobilise capital, enter markets and grow in Kenya and Africa.",
 };
 
 export default function Home() {
