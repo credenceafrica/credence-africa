@@ -1,7 +1,7 @@
 import { CopyPageView, pageMetadata } from "@/components/site/copy-sections";
 import { servicePages } from "@/lib/service-pages";
 
-const page = servicePages["trade-growth/scale-africa"];
+const page = servicePages["enterprise-development"];
 
 export const metadata = pageMetadata(page);
 

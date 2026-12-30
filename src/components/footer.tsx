@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { contact } from "@/lib/contact";
-import { legalPages } from "@/lib/site-map";
+import { coreServices, legalPages, specialistBusinesses } from "@/lib/site-map";
 import { Arrow } from "./site/primitives";
 
 const quickLinks = [
@@ -42,7 +42,8 @@ export function Footer() {
     <footer className="block w-full bg-black pb-8 pt-[72px] text-[13.5px] leading-[1.6] text-body-dark">
       <div className="mx-auto w-full max-w-[1400px] px-8 max-[720px]:px-5">
         <div className="border border-line-dark">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))]">
+          {/* The bar below draws the last rule, so it runs the full width however the cells wrap. */}
+          <div className="-mb-px grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))]">
             <div className={`${cell} flex flex-col items-start gap-[18px]`}>
               <Link href="/" aria-label="Credence Africa home" className="hit inline-flex">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,6 +76,25 @@ export function Footer() {
             </div>
 
             <div className={cell}>
+              <h3 className={heading}>Our Core Services</h3>
+              <div className={list}>
+                {coreServices.map((l) => (
+                  <Link key={l.href} href={l.href} className={link}>
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+              <h3 className={`${heading} mt-7`}>Specialist Businesses</h3>
+              <div className={list}>
+                {specialistBusinesses.map((l) => (
+                  <a key={l.href} href={l.href} className={link}>
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className={cell}>
               <h3 className={heading}>Quick Links</h3>
               <div className={list}>
                 {quickLinks.map((l) => (
@@ -100,7 +120,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="border-b border-line-dark p-8 max-[720px]:p-6">
+            <div className="p-8 max-[720px]:p-6">
               <h3 className={heading}>Legal</h3>
               <div className={list}>
                 {legalLinks.map((l) => (
@@ -111,7 +131,7 @@ export function Footer() {
               </div>
             </div>
           </div>
-          <div className="flex flex-wrap justify-between gap-3 px-8 py-5 text-[12.5px] max-[720px]:px-6">
+          <div className="flex flex-wrap justify-between gap-3 border-t border-line-dark px-8 py-5 text-[12.5px] max-[720px]:px-6">
             <span>© {new Date().getFullYear()} Credence Africa. All rights reserved.</span>
             <span>Nairobi, Kenya</span>
           </div>

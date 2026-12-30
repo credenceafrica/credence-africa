@@ -35,6 +35,8 @@ export default function EditInsightPage() {
           content: data.content ?? "",
           category: data.category ?? "",
           tags: (data.tags ?? []).join(", "),
+          seoTitle: data.seoTitle ?? "",
+          seoDescription: data.seoDescription ?? "",
           featuredImage: data.featuredImage ?? null,
         });
       },
@@ -52,10 +54,13 @@ export default function EditInsightPage() {
       }
       await updateDoc(doc(firestore!, "insights", id), {
         title: data.title,
-        slug: slugify(data.title),
+        // The address stays as published, so links and search results keep working when the title changes.
+        slug: slug || slugify(data.title),
         content: data.content,
         category: data.category,
         tags: tagList(data.tags),
+        seoTitle: data.seoTitle,
+        seoDescription: data.seoDescription,
         featuredImage: imageUrl,
         wordCount: wordCount(data.content),
         updatedAt: serverTimestamp(),

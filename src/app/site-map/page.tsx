@@ -6,10 +6,10 @@ import { getSiteGroups } from "@/lib/site-map";
 export const metadata: Metadata = {
   title: "Sitemap",
   description:
-    "Every page on the Credence Africa website: services, sectors, themes, who we work with, insights, events and policies.",
+    "Every page on the Credence Africa website: services, sectors, themes, who we work with, insights and policies.",
 };
 
-// Insights and events come from live data, refreshed hourly.
+// Insights come from live data, refreshed hourly.
 export const revalidate = 3600;
 
 /**

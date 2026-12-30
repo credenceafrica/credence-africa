@@ -18,20 +18,28 @@ export const metadata: Metadata = {
   // "./" resolves to each page's own path, without the query string; pages that set a canonical keep theirs.
   alternates: { canonical: "./" },
   title: {
-    default: "Credence Africa | Capital, Trade, Policy, Markets",
+    default: "Credence Africa | Investment, Trade and Public Policy Advisory",
     template: `%s | Credence Africa`,
   },
-  description: "Credence Africa is a pan-African, institution-building enterprise that helps institutions raise capital, enter markets, navigate public affairs, build capability, convene stakeholders, access intelligence and strengthen strategic networks across Africa’s growth markets.",
+  description:
+    "Strategic advisory and market development firm helping investors, businesses and institutions mobilise capital, enter markets and grow in Kenya and Africa.",
   keywords: [
     "Strategic Advisory Africa",
+    "Investment Facilitation Kenya",
     "Capital Raising Africa",
-    "Public Affairs Africa",
-    "Trade and Investment Africa",
-    "Enterprise Architecture Africa",
-    "IP Commercialisation Africa",
-    "Blended Finance",
-    "Social Enterprise Africa",
+    "Public Affairs Kenya",
+    "Market Entry Africa",
+    "Enterprise Development Programs Africa",
+    "Market Intelligence Africa",
+    "Corporate Podcasts and Publishing",
   ],
+  // Link previews: each page's own title, description and address fill the rest. Articles set their own.
+  openGraph: {
+    type: "website",
+    siteName: "Credence Africa",
+    url: "./",
+    images: ["/hero-terrace.jpg"],
+  },
 };
 
 

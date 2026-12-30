@@ -45,6 +45,8 @@ export const dangerIcon = "hover:bg-[#FEF3F2] hover:text-[#B42318]";
 export const fieldLabel = "mb-2 block text-[13px] font-medium text-ink";
 export const field =
   "h-11 w-full rounded-none border border-[#8C8C8C] bg-white px-3.5 text-[16px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#6B6B70] hover:border-ink focus:border-ink focus:outline-none focus:ring-[3px] focus:ring-[#FF4820]/25";
+export const fileField =
+  "w-full cursor-pointer text-[13px] text-body-3 file:mr-3 file:h-9 file:cursor-pointer file:rounded-full file:border file:border-solid file:border-ink file:bg-white file:px-4 file:text-[13px] file:font-medium file:text-ink file:transition-colors hover:file:bg-ink hover:file:text-white";
 export const fieldError = "mt-2 text-[13px] font-normal text-[#B42318]";
 
 /* Dates are British: 10 Nov 2026, 14:32. */

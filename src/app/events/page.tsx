@@ -4,12 +4,11 @@ import { Hero } from "@/components/site/hero";
 import { Arrow, FaqJsonLd, SmartLink } from "@/components/site/primitives";
 import { getEventPortfolio, getEventTickets } from "@/lib/external-data";
 import { ctaLabel, eventPlace, splitDescription, splitPortfolio, typeLabel } from "@/lib/event-display";
-import { servicePages } from "@/lib/service-pages";
+import { engagePage as page } from "@/lib/service-pages";
 import { cn } from "@/lib/utils";
 
-// Credence Engage's page lives here (the header sends "Credence Engage" to its own site):
-// its hero and statement, the live listings, then the rest of its copy.
-const page = servicePages["credence-engage"];
+// Credence Engage's page: its hero and statement, the live listings (each one links to the event on
+// Credence Engage's own site), then the rest of its copy.
 const [statement, ...rest] = page.sections;
 // Links back to this page point at the listings instead.
 const here = (l: CopyLink) => (l.href === "/events" ? { ...l, href: "#upcoming-events" } : l);

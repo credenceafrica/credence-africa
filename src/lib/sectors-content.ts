@@ -161,15 +161,15 @@ export const sectorList: Sector[] = [
         "h2": "Turn sector knowledge into an investment or market decision",
         "paras": [
           "An agricultural business needs assumptions that reflect its operating cycle. Seasonal procurement, crop variability, spoilage, collection distances, customer concentration and payment terms can change the financing requirement. A mandate can examine those commercial drivers and organize the evidence behind an investment or expansion case.",
-          "Capital Raising and Investment Structuring supports funding preparation and capital decisions. Trade and Growth Advisory addresses market selection, entry and distribution. The scope identifies whether your immediate requirement is a readiness review, a market assessment, financing materials or support with a defined implementation decision."
+          "Credence Capital and Investment supports funding preparation and capital decisions. Credence Markets addresses market selection, entry and distribution. The scope identifies whether your immediate requirement is a readiness review, a market assessment, financing materials or support with a defined implementation decision."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           }
         ],
@@ -292,15 +292,15 @@ export const sectorList: Sector[] = [
         "h2": "Test the growth model before scaling it",
         "paras": [
           "An expansion plan needs to show how demand becomes income. Customer acquisition cost, repeat purchase, channel margins, capacity, service quality and working capital can change as an enterprise grows. A defined advisory mandate can review the assumptions, identify missing evidence and organize the next commercial decision.",
-          "Trade and Growth Advisory addresses market selection and entry routes. Capital Raising and Investment Structuring supports preparation for a funding discussion. For a creative or service business, this may involve explaining revenue sources, customer concentration, distribution relationships and the economic value of the assets that support delivery."
+          "Credence Markets addresses market selection and entry routes. Credence Capital and Investment supports preparation for a funding discussion. For a creative or service business, this may involve explaining revenue sources, customer concentration, distribution relationships and the economic value of the assets that support delivery."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -324,11 +324,11 @@ export const sectorList: Sector[] = [
         "h2": "Understand customers and the market with useful evidence",
         "paras": [
           "Commissioned research can examine customer segments, purchasing behavior, competitor positioning, channel choices or an unfamiliar market. State the decision first: a pricing change, product launch, distribution investment or regional expansion. The research design can then distinguish what needs fieldwork from what existing information already answers.",
-          "Public analysis through Credible Perspectives offers broader context. Private Research and Market Intelligence can produce a customer or market brief for your management team. Commissioned media and podcasts have a separate editorial and production scope, including audience, format, approvals and distribution."
+          "Public analysis through Credible Perspectives offers broader context. Credence Intelligence can produce a customer or market brief for your management team. Commissioned media and podcasts have a separate editorial and production scope, including audience, format, approvals and distribution."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]
@@ -429,11 +429,11 @@ export const sectorList: Sector[] = [
         "h2": "Develop a coherent capital and project case",
         "paras": [
           "A project proposition needs to connect the proposed investment with credible revenue, cost and delivery assumptions. The relevant questions may include customer demand, supply arrangements, operating costs, development milestones and the intended funding mix. Preparation should expose the assumptions that need further evidence, rather than hiding them in a polished presentation.",
-          "Capital Raising and Investment Structuring provides a route for funding preparation and project capital analysis. The accepted scope determines the outputs and specialist inputs required. A sponsor can begin with a project brief and existing information, then establish whether the next step is a readiness review, focused research, capital materials or a broader mandate."
+          "Credence Capital and Investment provides a route for funding preparation and project capital analysis. The accepted scope determines the outputs and specialist inputs required. A sponsor can begin with a project brief and existing information, then establish whether the next step is a readiness review, focused research, capital materials or a broader mandate."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -447,16 +447,16 @@ export const sectorList: Sector[] = [
         "eb": "02",
         "h2": "Read the market and institutional environment",
         "paras": [
-          "Research and Market Intelligence can examine demand, market participants, supply relationships, infrastructure conditions or an investment landscape. A defined country and project question makes the study useful. Research findings should distinguish strong evidence, assumptions and areas requiring further technical assessment.",
-          "Public Affairs and Policy Advisory offers a separate route for understanding policy context and stakeholder engagement. Institutions can identify the public decision or market issue they need to address, the relevant stakeholders and the output expected from the engagement. The mandate defines responsibilities and the relationship with specialist technical work."
+          "Credence Intelligence can examine demand, market participants, supply relationships, infrastructure conditions or an investment landscape. A defined country and project question makes the study useful. Research findings should distinguish strong evidence, assumptions and areas requiring further technical assessment.",
+          "Credence Public Affairs offers a separate route for understanding policy context and stakeholder engagement. Institutions can identify the public decision or market issue they need to address, the relevant stakeholders and the output expected from the engagement. The mandate defines responsibilities and the relationship with specialist technical work."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ]
@@ -566,11 +566,11 @@ export const sectorList: Sector[] = [
         "h2": "Connect capital decisions with institutional readiness",
         "paras": [
           "A financing proposition needs a credible explanation of how the institution earns, deploys capital and manages its obligations. A preparation scope can organize commercial assumptions, financial information, governance material and investor reporting. The work should identify gaps management can address and the information a prospective capital provider will need to assess.",
-          "Capital Raising and Investment Structuring is the route for a defined capital discussion. For a cooperative institution, the brief should reflect member purpose as well as enterprise economics. For a digital business, it should explain the customer model, operating capacity and growth assumptions. A single generic funding presentation will rarely answer both contexts well."
+          "Credence Capital and Investment is the route for a defined capital discussion. For a cooperative institution, the brief should reflect member purpose as well as enterprise economics. For a digital business, it should explain the customer model, operating capacity and growth assumptions. A single generic funding presentation will rarely answer both contexts well."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -593,16 +593,16 @@ export const sectorList: Sector[] = [
         "eb": "03",
         "h2": "Combine market evidence with relevant engagement",
         "paras": [
-          "Private Research and Market Intelligence can examine customer segments, competitors, distribution, capital landscapes or ecosystem relationships. Public analysis from Credible Perspectives provides wider context. Keep a confidential institutional research brief separate from a public editorial discussion so the output and permitted use remain clear.",
-          "Public Affairs and Policy Advisory addresses a defined policy or institutional engagement need. Credence Engage creates a separate participation and convening route for industry discussion, sponsor visibility and commissioned forums. Each route needs the appropriate audience, evidence and accountable decision owner."
+          "Credence Intelligence can examine customer segments, competitors, distribution, capital landscapes or ecosystem relationships. Public analysis from Credible Perspectives provides wider context. Keep a confidential institutional research brief separate from a public editorial discussion so the output and permitted use remain clear.",
+          "Credence Public Affairs addresses a defined policy or institutional engagement need. Credence Engage creates a separate participation and convening route for industry discussion, sponsor visibility and commissioned forums. Each route needs the appropriate audience, evidence and accountable decision owner."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ]
@@ -703,15 +703,15 @@ export const sectorList: Sector[] = [
         "h2": "Make expansion decisions with a clear commercial basis",
         "paras": [
           "An expansion case should connect the intended customer or service population with capacity, operating costs, delivery arrangements and cash flow. Management may need to understand the economics of a new location, the market for a service, a distribution relationship or the timing of investment. The assignment should identify the assumptions requiring evidence before resources are committed.",
-          "Trade and Growth Advisory supports market and entry decisions. Capital Raising and Investment Structuring provides a route for preparing the institutional and commercial case for funding. Specialist clinical, technical and regulatory inputs are identified according to the assignment rather than assumed to be part of every scope."
+          "Credence Markets supports market and entry decisions. Credence Capital and Investment provides a route for preparing the institutional and commercial case for funding. Specialist clinical, technical and regulatory inputs are identified according to the assignment rather than assumed to be part of every scope."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -734,12 +734,12 @@ export const sectorList: Sector[] = [
         "eb": "03",
         "h2": "Understand the ecosystem and convene with purpose",
         "paras": [
-          "Private Research and Market Intelligence can examine demand, provider or supplier landscapes, distribution, investment themes and institutional capacity. State whether the decision requires a market scan, primary study or ongoing intelligence, then agree coverage, method and outputs.",
+          "Credence Intelligence can examine demand, provider or supplier landscapes, distribution, investment themes and institutional capacity. State whether the decision requires a market scan, primary study or ongoing intelligence, then agree coverage, method and outputs.",
           "Credence Engage offers participation and commissioned convening for relevant institutions. The brief may concern a market challenge, partnership theme or industry development question. Credible Perspectives supplies public analysis; confidential organizational research and public editorial content retain distinct audiences and publication rights."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]
@@ -840,15 +840,15 @@ export const sectorList: Sector[] = [
         "h2": "Connect the expansion case with operating economics",
         "paras": [
           "An expansion plan should explain how the service will reach customers and earn income. Route demand, delivery capacity, asset utilization, operating costs and payment cycles need to fit together. A defined advisory scope can review the assumptions, identify missing evidence and organize materials for a commercial or capital decision.",
-          "Trade and Growth Advisory supports country, channel and expansion choices. Capital Raising and Investment Structuring provides a route for preparing a funding proposition. The specific brief determines whether the next output is a market scan, readiness review, investment case or support with an accepted implementation task."
+          "Credence Markets supports country, channel and expansion choices. Credence Capital and Investment provides a route for preparing a funding proposition. The specific brief determines whether the next output is a market scan, readiness review, investment case or support with an accepted implementation task."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -871,12 +871,12 @@ export const sectorList: Sector[] = [
         "eb": "03",
         "h2": "Read the corridor, channel and stakeholder landscape",
         "paras": [
-          "Research and Market Intelligence can assess demand, competitors, distribution networks, ecosystem participants or an unfamiliar country market. The research question should identify the cargo or service type, customer segment, route and decision. This allows the method to focus on evidence that matters to your business.",
+          "Credence Intelligence can assess demand, competitors, distribution networks, ecosystem participants or an unfamiliar country market. The research question should identify the cargo or service type, customer segment, route and decision. This allows the method to focus on evidence that matters to your business.",
           "Credence Engage provides a convening route for operators, buyers, suppliers, investors and public institutions. A forum or commissioned event can address a shared market issue or participation opportunity. Public intelligence through Credible Perspectives offers context; private commissioned work goes deeper into your institution's commercial question and reporting needs."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]
@@ -977,15 +977,15 @@ export const sectorList: Sector[] = [
         "h2": "Make growth and funding assumptions explicit",
         "paras": [
           "A technology proposition should explain the customer problem, route to users, revenue model and operating requirements. Expansion can change acquisition costs, support demands, infrastructure expenditure and working capital. A defined advisory scope can organize those assumptions and identify the evidence a management team or funder needs to assess.",
-          "Capital Raising and Investment Structuring supports readiness and capital decisions. Trade and Growth Advisory addresses entry and expansion. For a digital business, a country strategy should distinguish customer demand, local distribution and institutional conditions rather than assuming online delivery removes market differences."
+          "Credence Capital and Investment supports readiness and capital decisions. Credence Markets addresses entry and expansion. For a digital business, a country strategy should distinguish customer demand, local distribution and institutional conditions rather than assuming online delivery removes market differences."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           }
         ],
@@ -1008,12 +1008,12 @@ export const sectorList: Sector[] = [
         "eb": "03",
         "h2": "Build evidence and relationships around the market",
         "paras": [
-          "Private Research and Market Intelligence can examine customer segments, competitors, distribution partners, investor landscapes or an emerging digital market. Agree the question, method and outputs so the study provides a usable basis for investment or product decisions.",
+          "Credence Intelligence can examine customer segments, competitors, distribution partners, investor landscapes or an emerging digital market. Agree the question, method and outputs so the study provides a usable basis for investment or product decisions.",
           "Credence Engage connects institutions through events, networks and commissioned convenings. A product, policy or investment discussion needs a defined audience and purpose. Credible Perspectives supplies public analysis and editorial formats; commissioned research or corporate media has a distinct scope, approval process and permitted use."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]

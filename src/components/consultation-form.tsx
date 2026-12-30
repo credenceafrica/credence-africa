@@ -159,15 +159,17 @@ export function ConsultationForm({
                 <FormControl>
                   <select className="fld" {...field}>
                     <option value="">Select an area</option>
-                    <optgroup label="Advisory">
-                      {consultationInterests
-                        .filter((i) => i.group)
-                        .map((i) => (
-                          <option key={i.value} value={i.value}>
-                            {i.label}
-                          </option>
-                        ))}
-                    </optgroup>
+                    {["Core services", "Specialist businesses"].map((group) => (
+                      <optgroup key={group} label={group}>
+                        {consultationInterests
+                          .filter((i) => i.group === group)
+                          .map((i) => (
+                            <option key={i.value} value={i.value}>
+                              {i.label}
+                            </option>
+                          ))}
+                      </optgroup>
+                    ))}
                     {consultationInterests
                       .filter((i) => !i.group)
                       .map((i) => (

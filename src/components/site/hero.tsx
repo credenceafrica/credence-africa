@@ -7,6 +7,8 @@ export type HeroLink = { label: string; href: string };
 
 export type HeroProps = {
   title: string;
+  /** Interior pages: a second, smaller line of the title. */
+  tagline?: string;
   /** Home only: the start of the description. `intro` is the rest, dropped on phones. */
   sub?: string;
   intro?: string;
@@ -37,6 +39,7 @@ const mobileTitleCls = {
 /** Full-bleed photographic hero the header sits over. */
 export function Hero({
   title,
+  tagline,
   sub,
   intro,
   crumbs,
@@ -180,6 +183,12 @@ export function Hero({
               )}
             >
               {title}
+              {tagline && (
+                <>
+                  <span className="sr-only">: </span>
+                  <span className="mt-4 block text-[clamp(18px,1.8vw,25px)] leading-[1.25] tracking-[-0.02em]">{tagline}</span>
+                </>
+              )}
             </h1>
 
             {intro && <p className="cr-in cr-d3 mb-0 mt-[22px] max-w-[620px] text-[clamp(14.5px,1.1vw,16.5px)] leading-[1.6] text-white/[0.86]">{intro}</p>}

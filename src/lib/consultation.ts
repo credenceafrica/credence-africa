@@ -14,15 +14,15 @@ import * as z from "zod";
  * Never rename a value: child sites link to these keys. Labels and order follow the Consult
  * form; `group` puts an option under that <optgroup>.
  */
-export const consultationInterests: { value: string; label: string; group?: "Advisory" }[] = [
-  { value: "capital", label: "Capital Raising and Investment Structuring", group: "Advisory" },
-  { value: "public-affairs", label: "Public Affairs and Policy Advisory", group: "Advisory" },
-  { value: "trade", label: "Trade and Growth Advisory", group: "Advisory" },
-  { value: "institute", label: "Training (Credence Institute)" },
-  { value: "engage", label: "Client Event Management (Credence Engage)" },
-  { value: "research", label: "Research and Market Intelligence" },
-  // Credible Perspectives produces the podcasts; the key predates the label.
-  { value: "perspectives", label: "Podcast Production" },
+export const consultationInterests: { value: string; label: string; group?: "Core services" | "Specialist businesses" }[] = [
+  { value: "capital", label: "Credence Capital and Investment", group: "Core services" },
+  { value: "public-affairs", label: "Credence Public Affairs", group: "Core services" },
+  { value: "trade", label: "Credence Markets (trade and market access)", group: "Core services" },
+  { value: "enterprise-development", label: "Credence Enterprise Development", group: "Core services" },
+  { value: "research", label: "Credence Intelligence (research)", group: "Core services" },
+  { value: "perspectives", label: "Credible Perspectives (media and podcasts)", group: "Core services" },
+  { value: "engage", label: "Credence Engage (events)", group: "Specialist businesses" },
+  { value: "institute", label: "Credence Institute (training)", group: "Specialist businesses" },
   { value: "profile", label: "Company profile request" },
   { value: "other", label: "Other" },
 ];
