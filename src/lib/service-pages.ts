@@ -1,1928 +1,1372 @@
-// The six core services, from the client's December 2026 copy. Edit freely; it is plain data.
-import type { SitePage } from "@/components/site/copy-sections";
+// The six core services, in the client's final copy of 31 December 2026. Edit freely; it is plain data.
+import type { CopyGroup, CopyItem, CopyLink, SitePage } from "@/components/site/copy-sections";
+import { capitalTopics } from "@/lib/consultation";
+import { siteUrl } from "@/lib/contact";
+import { consultHref } from "@/lib/landing-content";
 
-/**
- * Keyed by path under /services, in the order the site lists them. The navigation, footer, home page,
- * directory and sitemaps all read from here. `summary` is the paragraph used outside the service's own page.
- * A row or group `id` is a public address (/services/capital-raising#grant-ready): next.config.ts redirects to several.
- */
-export type ServicePage = SitePage & { name: string; tagline: string; summary: string };
+/** What a service page says. Every one has the same sections in the same order, which `toPage` lays out. */
+type ServiceCopy = {
+  name: string;
+  /** What the service is in plain words, shown under its name on the cards. */
+  label: string;
+  /** Its text on the Home, Services and About cards. */
+  card: string;
+  /** Its key in the enquiry form. */
+  consult: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  heroButtons: CopyLink[];
+  productsTitle?: string;
+  /** Ids of the products shown first; the rest wait under "See all products". Without it all of them show. */
+  leads?: string[];
+  /** A product or group `id` is a public address (/services/capital-raising#grant-ready): next.config.ts redirects to several. */
+  groups: CopyGroup[];
+  services: CopyItem[];
+  who: string;
+  approach: string;
+  connected: string;
+  connectedLinks: CopyLink[];
+  faqs: { q: string; a: string }[];
+  closing: string;
+  closingButtons: CopyLink[];
+};
 
-export const servicePages: Record<string, ServicePage> = {
+export type ServicePage = SitePage & Pick<ServiceCopy, "name" | "label" | "card" | "consult">;
+
+/** Keyed by path under /services, in the order the site lists them. */
+const copy: Record<string, ServiceCopy> = {
   "capital-raising": {
-    "name": "Credence Capital and Investment",
-    "tagline": "Investment Facilitation, Structuring and Capital Raising",
-    "summary": "We connect institutional investors and other capital providers to screened and appropriately verified investment opportunities in Kenya and Africa. We provide deal origination, investor advisory, investment facilitation and establishment, investment promotion, investment structuring and capital raising. We also support investors, investee and portfolio companies with post investment performance, expansion and access to further capital.",
-    "title": "Investment Facilitation and Capital Raising | Credence Africa",
-    "description": "Deal origination, investor advisory, investment facilitation, structuring and capital raising for investors and enterprises in Kenya and across Africa.",
-    "hero": {
-      "title": "Credence Capital and Investment",
-      "tagline": "Investment Facilitation, Structuring and Capital Raising",
-      "intro": "Investing in Kenya and Africa requires local market knowledge, credible opportunities, an understanding of policy and commercial conditions and practical support from the investment decision through establishment and operation. Credence Capital and Investment works alongside investors throughout this journey.",
-      "crumbs": [
-        {
-          "label": "Services",
-          "href": "/services"
-        },
-        {
-          "label": "Credence Capital and Investment"
-        }
-      ],
-      "btn1": {
-        "label": "Discuss an investment mandate",
-        "href": "/consult?consult=capital"
-      },
-      "btn2": {
-        "label": "See our packaged solutions",
-        "href": "#solutions"
-      }
-    },
-    "sections": [
+    name: "Credence Capital and Investment",
+    label: "Investment and Capital Raising",
+    card: "Originate and screen investment opportunities, establish and structure investments, mobilise capital and support portfolio company growth.",
+    consult: "capital",
+    title: "Investment & Capital Raising Kenya | Credence Africa",
+    description: "Deal sourcing, investment structuring and capital raising support in Kenya and Africa. We help businesses prepare for equity, debt, grants and project finance.",
+    h1: "Investment and Capital Raising in Kenya and Africa",
+    intro: "Credence Africa connects investors with screened enterprise and infrastructure opportunities in Kenya and across Africa. Our work covers investment origination, investor decision support, investment establishment, transaction structuring and capital mobilisation, through to the operating performance of investee and portfolio companies. For businesses and project promoters seeking capital, we develop bankable investment propositions and connect them with suitable capital providers.",
+    heroButtons: [
+      { label: "I want to invest", href: consultHref("capital", capitalTopics[0]) },
+      { label: "I need funding", href: consultHref("capital", capitalTopics[1]) },
+      { label: "Explore Investment Solutions", href: "#products" },
+    ],
+    leads: ["deal-origination-and-pipeline-screening", "investor-connect", "invest-kenya", "investment-catalyst", "capital-structure", "project-finance-and-bankability"],
+    groups: [
       {
-        "type": "statement",
-        "lead": "We originate opportunities, connect investors with suitable investees, provide investment decision support, structure investments and coordinate establishment, implementation and expansion.",
-        "rest": "We support foreign and domestic investors establishing or expanding investments in Kenya and Africa, including diaspora investors."
-      },
-      {
-        "type": "split",
-        "h2": "Who we work with",
-        "paras": [
-          "Our principal clients are institutional investors and other capital providers deploying capital: private equity firms, venture capital funds, private debt and private credit funds, pension funds, insurers, family offices, impact investors, development finance institutions, infrastructure funds, angel investors and strategic corporate investors.",
-          "We work directly with developers, industrial parks, special economic zones, export processing zones, sector businesses and development institutions to develop investment propositions, attract capital and retain investors. We originate our own private sector investment promotion and project development initiatives, collaborating with investment promotion agencies, counties and other authorities as appropriate. We also support investee and portfolio companies, businesses, SMEs, SACCOs, cooperatives, social enterprises and project sponsors seeking to prepare for and raise capital, strengthen performance and grow."
+        h3: "Investment Origination and Investor Support",
+        rows: [
+          {
+            id: "deal-origination-and-pipeline-screening",
+            t: "Deal Origination and Pipeline Screening",
+            d: "Deal Sourcing",
+            b: "Build a pipeline around your investment mandate: sector, geography, stage, ticket size and risk criteria. Receive screened enterprise and project profiles, a prioritised shortlist and the evidence needed for initial diligence.",
+          },
+          {
+            id: "investor-connect",
+            t: "Investor Connect",
+            d: "Investor Introductions",
+            b: "Meet enterprises and project sponsors whose available information fits your specified investment criteria. Credence Africa coordinates introductions, management meetings, information requests and follow-up, helping investment teams progress relevant opportunities.",
+          },
+          {
+            id: "capital-pipeline",
+            t: "Capital Pipeline",
+            d: "Recurring Deal Flow",
+            b: "Maintain an investment pipeline with periodic screening, updated opportunity profiles, sector intelligence and management meetings. Designed for funds, family offices and institutional investors with continuing deployment mandates.",
+          },
+          {
+            id: "investment-lens",
+            t: "Investment Lens",
+            d: "Investment Assessment",
+            b: "Assess a proposed acquisition, project or equity or debt investment against commercial, financial, regulatory and impact criteria. Receive an evidence brief that identifies material risks, gaps and questions for further diligence. The investor makes the investment decision.",
+          },
+          {
+            id: "deal-desk",
+            t: "Deal Desk",
+            d: "Transaction Coordination",
+            b: "Keep a prospective investment moving from first interest to diligence and transaction preparation. Credence Africa coordinates counterparties, document requests, commercial and legal workstreams, transaction milestones and outstanding decisions.",
+          },
         ],
-        "compact": true,
-        "chips": [
-          {
-            "label": "Investors and Capital Platforms",
-            "href": "/who-we-work-with/investors-and-capital-platforms"
-          },
-          {
-            "label": "Foreign Investors",
-            "href": "/who-we-work-with/foreign-investors"
-          },
-          {
-            "label": "Cooperatives",
-            "href": "/who-we-work-with/cooperatives"
-          },
-          {
-            "label": "Growth-Stage SMEs and Enterprises",
-            "href": "/who-we-work-with/growth-stage-smes"
-          }
-        ]
       },
       {
-        "type": "ledger",
-        "id": "services",
-        "h2": "Our services",
-        "groups": [
+        h3: "Investment Establishment and Promotion",
+        rows: [
           {
-            "rows": [
-              {
-                "id": "deal-origination-and-pipeline-development",
-                "t": "Deal origination and pipeline development",
-                "paras": [
-                  "We originate investment opportunities on behalf of capital providers. We work against a defined investor mandate, identifying enterprises and projects in Kenya and Africa that fit the investor's investment objectives, geographic and sector priorities, ticket size, investment stage, preferred instruments, risk and impact criteria. We source, screen and help structure opportunities for fund managers and institutional investors, including opportunities to invest in African SMEs. We connect investors with enterprises and project sponsors whose available information we have screened and verified against agreed criteria."
-                ],
-                "points": [
-                  "Investor mandate definition, investment landscape mapping, proactive opportunity sourcing, including investments in African SMEs and development of enterprise and project pipelines.",
-                  "Preliminary screening against investment criteria, verification of available enterprise and project information, identification of material information gaps and preparation of opportunity profiles and qualified shortlists.",
-                  "Investor and investee introductions, management meetings, commercial engagement, pipeline updates, opportunity briefings and tracking of the progression of sourced opportunities."
-                ]
-              },
-              {
-                "id": "investor-advisory-and-investment-decision-support",
-                "t": "Investor advisory and investment decision support",
-                "paras": [
-                  "We support institutional and other investors in evaluating opportunities before committing capital. We analyse the commercial, market, policy and institutional environment affecting the proposed investment and coordinate the information required for the investor's decision process. Our political economy and country risk analysis helps investment teams assess the regulatory environment, operating conditions and exposure to changes in public policy before investment."
-                ],
-                "points": [
-                  "Country, sector, market and investment climate assessment, demand and competition analysis, investment opportunity evaluation, commercial due diligence, business model and commercial viability assessment.",
-                  "Political and regulatory risk, sector policy, material commercial barriers, stakeholder exposure, project economics and impact assessment, including ESG considerations where relevant to the investment mandate.",
-                  "Investment briefs, investment committee support materials, analysis of information gaps and transaction milestones, coordination of specialist diligence, counterparties and information requests."
-                ]
-              },
-              {
-                "id": "investment-facilitation-and-establishment",
-                "t": "Investment facilitation and establishment",
-                "paras": [
-                  "We accompany foreign and domestic investors from assessing an investment destination through establishment, implementation, operation and expansion. We support the practical issues that affect the investor's ability to establish a business or execute a project in Kenya and across Africa. We provide business and investment facilitation for financial services investors, international financial institutions and development finance institutions, including assessment of the local regulatory environment, establishment requirements and coordination of implementation with the relevant institutions."
-                ],
-                "points": [
-                  "Investment destination, country, sector and location assessment, comparison of establishment options, local feasibility coordination, entry strategy, establishment plan and identification of sites, local partners, service providers and suppliers.",
-                  "Establishment requirements and approvals roadmap covering applicable business registration, ownership requirements, tax registration, licences, permits, immigration, investment incentives, utilities and relevant authorities, working with qualified professionals.",
-                  "Industrial and manufacturing establishment, industrial parks, special economic zones and export processing zones, including site assessment, operating conditions, logistics, supplier readiness and supply chain coordination.",
-                  "Stakeholder mapping, government and agency liaison, coordination of approvals and project dependencies, implementation milestones, resolution of investment bottlenecks and operational establishment."
-                ]
-              },
-              {
-                "id": "investment-promotion-and-project-pipeline-development",
-                "t": "Investment promotion and project pipeline development",
-                "paras": [
-                  "We actively promote investment in Kenya and African markets. We identify promising sectors, enterprises and projects, develop credible investment propositions, build qualified investor pipelines and create the commercial relationships that move opportunities towards investment. Our work includes private sector led investment promotion, domestic and foreign direct investment attraction, investor servicing, targeted sector promotion and project preparation. We work directly with investors, developers, industrial parks, economic zones, businesses, sector bodies and development institutions. We coordinate with investment promotion institutions and public authorities where necessary for establishment, approvals and implementation."
-                ],
-                "points": [
-                  "Identification and assessment of priority sectors and projects, investment opportunity mapping, preparation of investor ready project profiles, investment prospectuses and investment promotion strategies.",
-                  "Investor targeting and outreach, investment missions, qualified investor engagement, investor relationship and pipeline management, local supplier development and investment aftercare systems.",
-                  "Project preparation and pipeline development for industrial, infrastructure and other investment projects, including commercial feasibility coordination, investor readiness and support for appropriate public private project arrangements."
-                ]
-              },
-              {
-                "id": "investment-structuring",
-                "t": "Investment structuring",
-                "paras": [
-                  "We help investors, fund managers, investees and project sponsors assess how proposed investments may be structured from a commercial and financing perspective. We analyse the economics, funding requirements, cash flows, financing arrangements, risk allocation and performance expectations of the proposed transaction. We work on the investor side of transaction preparation, evaluating suitable investment instruments, funding structures and commercial terms alongside the investor and its appointed specialists."
-                ],
-                "points": [
-                  "Investment and capital structure assessment, evaluation of equity, debt, private credit, blended finance and other financing layers and comparison of funding instruments and available capital sources.",
-                  "Financial modelling, capital requirements and projected cash flows, assessment of transaction economics, project finance and bankability, material commercial contracts, financing readiness and risk allocation.",
-                  "Investment transaction preparation and coordination with appropriately authorised legal, tax, finance and other technical specialists on investment vehicles, transaction documentation and local requirements."
-                ]
-              },
-              {
-                "id": "capital-raising-and-access-to-finance",
-                "t": "Capital raising and access to finance",
-                "paras": [
-                  "We support enterprises seeking finance, including businesses identified through investment pipelines, existing investees and portfolio companies, SMEs, corporate enterprises, SACCOs, cooperatives, social enterprises and project sponsors. We assess capital needs, financing readiness and suitable sources of finance. Our capital raising work connects financing needs to appropriate debt, equity, grants, institutional capital and project finance. We support both established enterprises and SMEs seeking investment in Kenya and Africa."
-                ],
-                "points": [
-                  "Capital strategy, financing needs assessment, financial management and planning, appropriate financing instruments, cash flow analysis and corporate finance support.",
-                  "Equity, debt, private equity, venture capital, private credit, institutional capital, development finance, working capital, trade finance, asset finance, grants, blended finance and cooperative finance.",
-                  "Investment readiness diagnostics, readiness gap remediation, business plans, financial modelling and projections, investment memoranda, pitch and financing materials, business and project information, data room preparation and grant eligibility assessment.",
-                  "Identification of suitable capital providers, grant and financing application preparation, investor and lender engagement, due diligence coordination, transaction preparation, negotiation support and progress through agreed financing milestones.",
-                  "Capital access and investment readiness programs for institutions supporting SMEs, cooperatives, women and youth owned enterprises, financial inclusion, enterprise investment preparation and private capital mobilisation. We design programs, assess participating enterprises, prepare them for finance and measure financing outcomes."
-                ]
-              },
-              {
-                "id": "post-investment-support-portfolio-development-and-investor-aftercare",
-                "t": "Post investment support, portfolio development and investor aftercare",
-                "paras": [
-                  "Our support continues after an investor deploys capital or an investment is established. We work with investors, fund managers, investee and portfolio companies and projects to strengthen commercial performance, resolve operating constraints and identify further growth and reinvestment opportunities. We also work alongside investors to strengthen portfolio company management and commercial capabilities, support subsequent capital mobilisation and address policy, market access and growth constraints."
-                ],
-                "points": [
-                  "Investor and investee aftercare, operating challenges and issue resolution, government and stakeholder coordination, regulatory exposure, local supplier and buyer linkages, commercial expansion and reinvestment support.",
-                  "Portfolio company growth and enterprise development, market access, product commercialisation, performance improvement, further investment readiness and follow on financing support.",
-                  "Investor reporting, investor relations, financial and operating performance tracking, project implementation milestones, investment commitments, impact indicators and post investment performance improvement."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "solutions",
-        "dark": true,
-        "h2": "Our packaged solutions",
-        "groups": [
-          {
-            "id": "deal-origination-and-investor-advisory",
-            "h3": "Deal origination and investor advisory",
-            "rows": [
-              {
-                "id": "deal-origination-and-pipeline-screening",
-                "t": "Deal Origination and Pipeline Screening",
-                "paras": [
-                  "Dedicated sourcing and screening of investment prospects for fund managers and other capital providers. We prepare targeted opportunity registers, profiles and shortlists against the investor's sector, geography, stage and investment criteria."
-                ]
-              },
-              {
-                "id": "investor-connect",
-                "t": "Investor Connect",
-                "paras": [
-                  "Introductions to screened enterprises and projects that fit a defined investor mandate. We establish selection criteria, identify suitable prospects, coordinate introductions and document the checks undertaken."
-                ]
-              },
-              {
-                "id": "capital-pipeline",
-                "t": "Capital Pipeline",
-                "paras": [
-                  "Ongoing investment pipeline development for investors with continuing capital deployment mandates. We maintain a qualified opportunity register, screen prospects against agreed criteria, provide regular opportunity briefings and pipeline reports and coordinate investor meetings and follow up."
-                ]
-              },
-              {
-                "id": "investment-lens",
-                "t": "Investment Lens",
-                "paras": [
-                  "Structured investment opportunity assessment covering commercial, market, regulatory and impact factors. We review available evidence, identify material gaps and present a decision brief for the investor."
-                ]
-              },
-              {
-                "id": "deal-desk",
-                "t": "Deal Desk",
-                "paras": [
-                  "Coordination of commercial due diligence, information requests, counterparties and transaction milestones for an investor pursuing a specific opportunity."
-                ]
-              }
-            ]
+            id: "invest-kenya",
+            t: "Invest Kenya",
+            d: "Kenya Investment Entry",
+            b: "Establish or expand an investment in Kenya. Identify suitable sectors, locations and partners; navigate incorporation, tax, licensing and regulatory requirements; and work with institutions such as KenInvest, county authorities and the Nairobi International Financial Centre where relevant.",
           },
           {
-            "id": "investment-facilitation-establishment-and-promotion",
-            "h3": "Investment facilitation, establishment and promotion",
-            "rows": [
-              {
-                "id": "invest-kenya",
-                "t": "Invest Kenya",
-                "paras": [
-                  "Practical support for investors entering or expanding in Kenya. We assess the proposed investment, identify establishment requirements and local partners and coordinate a roadmap from investment decision to operation."
-                ]
-              },
-              {
-                "id": "invest-africa",
-                "t": "Invest Africa",
-                "paras": [
-                  "Support for investors evaluating African destinations and establishing operations across the continent. We assess country and sector conditions, identify suitable locations and partners and coordinate local support."
-                ]
-              },
-              {
-                "id": "investment-setup",
-                "t": "Investment Setup",
-                "paras": [
-                  "An implementation roadmap and coordination support for establishing a new business or investment, including applicable registrations, licences, operating requirements and relevant service providers."
-                ]
-              },
-              {
-                "id": "project-activation",
-                "t": "Project Activation",
-                "paras": [
-                  "Support for investors and project developers managing the implementation of a specific investment. We coordinate stakeholders, approvals dependencies, project milestones, risks and commercial bottlenecks."
-                ]
-              },
-              {
-                "id": "industrial-invest",
-                "t": "Industrial Invest",
-                "paras": [
-                  "Support for industrial and manufacturing investors assessing sites, special economic zones, export processing zones, utilities, operating conditions, logistics and supplier requirements."
-                ]
-              },
-              {
-                "id": "investment-catalyst",
-                "t": "Investment Catalyst",
-                "paras": [
-                  "Private sector led investment promotion and project pipeline development. We identify promising projects and enterprises, develop investment propositions, prepare an investor opportunity portfolio, map and engage suitable capital providers, organise targeted investor meetings and track opportunities through implementation."
-                ]
-              }
-            ]
+            id: "invest-africa",
+            t: "Invest Africa",
+            d: "African Investment Entry",
+            b: "Compare African investment destinations, assess sector prospects, identify suitable partners and structures and develop an establishment and operating plan aligned with local regulatory and commercial requirements.",
           },
           {
-            "id": "investment-structuring-solutions",
-            "h3": "Investment structuring",
-            "rows": [
-              {
-                "id": "capital-structure",
-                "t": "Capital Structure",
-                "paras": [
-                  "For investors, fund managers and project sponsors evaluating investment transactions. We assess the proposed investment, financing options, commercial structure, instruments, cash flows and risk allocation and coordinate relevant specialist input."
-                ]
-              },
-              {
-                "id": "project-finance-and-bankability",
-                "t": "Project Finance and Bankability",
-                "paras": [
-                  "For infrastructure, industrial and other project sponsors seeking financing. We assess project feasibility from a financing perspective, projected revenues, material contracts, costs and financing readiness."
-                ]
-              }
-            ]
+            id: "investment-setup",
+            t: "Investment Setup",
+            d: "Business Establishment",
+            b: "Translate an investment decision into an operating business. Develop an establishment plan covering entity structure, registration, tax, immigration, permits, operating premises, suppliers and institutional engagement.",
           },
           {
-            "id": "capital-raising",
-            "h3": "Capital raising",
-            "rows": [
-              {
-                "id": "investor-ready",
-                "t": "Investor Ready",
-                "paras": [
-                  "For businesses preparing to raise capital. We assess the business against financing and investor requirements, address readiness gaps and develop the financial model, investment case and supporting documentation."
-                ]
-              },
-              {
-                "id": "capital-raise",
-                "t": "Capital Raise",
-                "paras": [
-                  "For businesses and projects ready to approach funders. We support the development of financing materials, identify suitable capital providers, coordinate engagement and due diligence and support transaction preparation."
-                ]
-              },
-              {
-                "id": "enterprise-growth-capital",
-                "t": "Enterprise Growth Capital",
-                "paras": [
-                  "For businesses seeking capital to grow. We assess financing requirements, develop a capital strategy, prepare financial information and identify suitable financing pathways."
-                ]
-              },
-              {
-                "id": "cooperative-finance",
-                "t": "Cooperative Finance",
-                "paras": [
-                  "For SACCOs and cooperatives seeking to diversify their financing, mobilise capital and finance institutional growth. We assess capital needs, financing options, readiness and the structure required to access funding."
-                ]
-              },
-              {
-                "id": "grant-ready",
-                "t": "Grant Ready",
-                "paras": [
-                  "For enterprises and institutions seeking grant funding. We review funder fit and eligibility, assess organisational and project readiness and support concept development, application preparation and funding proposals."
-                ]
-              }
-            ]
+            id: "project-activation",
+            t: "Project Activation",
+            d: "Project Implementation",
+            b: "Move an infrastructure, industrial or other capital project from an investable concept towards implementation. Coordinate project proponents, potential capital providers, engineering, procurement and construction (EPC) counterparties, approvals, financing milestones and commercial dependencies.",
           },
           {
-            "id": "post-investment-support",
-            "h3": "Post investment support",
-            "rows": [
-              {
-                "id": "investor-aftercare",
-                "t": "Investor Aftercare",
-                "paras": [
-                  "Continuing support for established investors seeking to resolve operating challenges, strengthen local supplier relationships, expand or reinvest."
-                ]
-              },
-              {
-                "id": "portfolio-growth",
-                "t": "Portfolio Growth",
-                "paras": [
-                  "Support for investors and portfolio companies seeking to enter new markets, improve commercial performance, manage policy exposure and access growth opportunities."
-                ]
-              },
-              {
-                "id": "portfolio-performance-desk",
-                "t": "Portfolio Performance Desk",
-                "paras": [
-                  "For businesses managing investor and financing commitments. We support reporting frameworks, performance tracking, investor communications and financial accountability after capital has been secured."
-                ]
-              }
-            ]
-          }
+            id: "industrial-invest",
+            t: "Industrial Invest",
+            d: "Industrial Investment",
+            b: "Assess industrial sites, utilities, logistics, local suppliers and investment requirements in export processing zones (EPZs), special economic zones (SEZs) and other industrial locations. Identify applicable approval and infrastructure requirements before committing capital.",
+          },
+          {
+            id: "investment-catalyst",
+            t: "Investment Catalyst",
+            d: "Investment Promotion",
+            b: "Develop an investment proposition, profile and pipeline for commercially viable enterprises, industrial parks or infrastructure projects. Research public and private opportunities, including Kenya's PPP pipeline and relevant National Infrastructure Fund priorities; map suitable capital providers and organise targeted investor engagement.",
+          },
         ],
-        "note": "Our investor sourcing and screening work is based on the agreed investment mandate and the information and verification checks available. We coordinate specialist diligence and support investment decisions, with final investment decisions resting with the investor."
       },
       {
-        "type": "split",
-        "h2": "Related services",
-        "paras": [
-          "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
+        h3: "Investment Structuring and Project Finance",
+        rows: [
+          {
+            id: "capital-structure",
+            t: "Capital Structure",
+            d: "Transaction Structuring",
+            b: "Compare equity, debt, blended finance and other suitable instruments alongside the project's commercial economics and tax, legal and regulatory structure. Establish the capital requirements, financing terms, risk allocation and implementation pathway.",
+          },
+          {
+            id: "project-finance-and-bankability",
+            t: "Project Finance and Bankability",
+            d: "Infrastructure Finance",
+            b: "Develop a bankability assessment for infrastructure, energy, industrial, real estate or other capital projects. Examine contracted revenues, project economics, EPC and offtake arrangements, financing structures, grant or development finance fit and the information prospective lenders and investors require.",
+          },
         ],
-        "chips": [
-          {
-            "label": "Credence Intelligence",
-            "href": "/services/research"
-          },
-          {
-            "label": "Credence Public Affairs",
-            "href": "/services/public-affairs"
-          },
-          {
-            "label": "Credence Enterprise Development",
-            "href": "/services/enterprise-development"
-          },
-          {
-            "label": "Investor briefings with Credence Engage",
-            "href": "https://www.credenceengage.com/services/investor-briefings"
-          }
-        ]
       },
       {
-        "type": "cta",
-        "h2": "Discuss an investment mandate",
-        "p": "Tell us the mandate, sector, market and stage. We will discuss the service and scope that fit.",
-        "links": [
+        h3: "Capital Raising and Financing",
+        rows: [
           {
-            "label": "Book a consultation",
-            "href": "/consult?consult=capital"
+            id: "investor-ready",
+            t: "Investor Ready",
+            d: "Investment Readiness",
+            b: "Prepare your business for an investor, lender or grant maker. Assess the investment proposition, financial records, management information and governance, close readiness gaps and develop a financial model and investment materials.",
           },
           {
-            "label": "Email connect@credence.africa",
-            "href": "mailto:connect@credence.africa"
-          }
-        ]
-      }
-    ]
+            id: "capital-raise",
+            t: "Capital Raise",
+            d: "Capital Mobilisation",
+            b: "Develop and execute a capital raising mandate. Identify suitable funders, prepare investment or credit materials, coordinate investor engagement and diligence and support negotiation and transaction preparation for debt, equity, grants or blended financing.",
+          },
+          {
+            id: "enterprise-growth-capital",
+            t: "Enterprise Growth Capital",
+            d: "Enterprise Financing",
+            b: "Determine the amount, tenor and structure of capital your business needs for growth, equipment, working capital or expansion. Prepare the investment case, financial information and funding approach for suitable capital providers.",
+          },
+          {
+            id: "cooperative-finance",
+            t: "Cooperative Finance",
+            d: "Cooperative Capital",
+            b: "Help SACCOs and cooperatives diversify financing and mobilise member, institutional and other eligible capital. Assess funding needs, financial capacity, governance and financing structures and prepare an actionable financing strategy.",
+            links: [
+              { label: "See the Cooperatives Leadership Academy", href: "https://www.credenceinstitute.ac/pathways/cooperatives-leadership-academy" },
+            ],
+          },
+          {
+            id: "grant-ready",
+            t: "Grant Ready",
+            d: "Grant Funding",
+            b: "Match eligible businesses, projects and institutions with relevant grants and development funding. Assess eligibility, project design and funder fit; prepare concept notes, application materials, budgets and the supporting evidence.",
+          },
+        ],
+      },
+      {
+        h3: "Post Investment Support",
+        rows: [
+          {
+            id: "investor-aftercare",
+            t: "Investor Aftercare",
+            d: "Investor Retention",
+            b: "Resolve operational barriers after establishment, strengthen local supply chains, coordinate regulatory engagement and identify expansion or reinvestment opportunities. Designed for investors with a continuing presence in Kenya or other African markets.",
+          },
+          {
+            id: "portfolio-growth",
+            t: "Portfolio Growth",
+            d: "Portfolio Expansion",
+            b: "Support investee companies with entry into new markets, enterprise growth, working capital and follow-on funding, customer and supplier development, regulatory risk and execution of an agreed growth plan.",
+          },
+          {
+            id: "portfolio-performance-desk",
+            t: "Portfolio Performance Desk",
+            d: "Investor Reporting",
+            b: "Build reliable investor reporting, financial accountability and operating performance reviews. Agree the metrics, reporting timetable, information systems and decision process so portfolio companies and capital providers stay informed.",
+          },
+        ],
+      },
+    ],
+    services: [
+      {
+        id: "deal-origination-and-pipeline-development",
+        t: "Deal origination and pipeline development",
+        b: "Credence Africa sources enterprises and projects on behalf of angel investors, venture capital and private equity funds, private debt and credit funds, family offices, insurers, pension funds, DFIs and strategic corporate investors. We agree geography, sector, investment stage, ticket size and risk and impact criteria; screen available business and project information; and coordinate qualified introductions, meetings, diligence questions and pipeline reporting.",
+      },
+      {
+        id: "investor-support-and-investment-decision-research",
+        t: "Investor support and investment decision research",
+        b: "Investment teams receive commercial research, market and sector assessments, competitive positioning, business model and project economics analysis, political and regulatory risk assessment and evidence for investment committee papers. The work identifies material information gaps, diligence priorities and transaction milestones; the investor retains its investment decision.",
+      },
+      {
+        id: "investment-facilitation-and-establishment",
+        t: "Investment facilitation and establishment",
+        b: "From deciding where to invest to opening operations, we coordinate site and partner identification, business registration, legal and tax structuring, permits, licences, immigration and institutional engagement. In Kenya, relevant routes include KenInvest, the Nairobi International Financial Centre (NIFC), county governments, the Export Processing Zones Authority (EPZA) and Special Economic Zones Authority (SEZA).",
+      },
+      {
+        id: "investment-promotion-and-project-pipeline-development",
+        t: "Investment promotion and project pipeline development",
+        b: "Credence Africa undertakes private sector led investment promotion and originates investment and infrastructure project pipelines. Project promoters, counties, zone developers, investors and development partners receive investment propositions, sector and project profiles, funder mapping and targeted engagement. Opportunities from published PPP and National Infrastructure Fund priorities are assessed against commercial, procurement and eligibility requirements.",
+      },
+      {
+        id: "investment-structuring",
+        t: "Investment structuring",
+        b: "Compare equity, debt, private credit, blended finance, grant capital and suitable project finance structures against cash flows, financing requirements, commercial terms and investor risk allocation. We coordinate qualified legal, tax, finance and regulatory specialists on investment vehicles, documentation, structuring and implementation, as each assignment requires.",
+      },
+      {
+        id: "capital-raising-and-access-to-finance",
+        t: "Capital raising and access to finance",
+        b: "Businesses, SMEs, cooperatives, social enterprises and infrastructure project sponsors receive capital readiness assessments, financial models, investment cases and funder mapping. Support covers institutional capital, bank debt, private credit, equity, development finance, grants, trade finance and project finance; funding depends on eligibility, diligence and issuer or funder approval.",
+      },
+      {
+        id: "post-investment-support-portfolio-development-and-investor-aftercare",
+        t: "Post investment support, portfolio development and investor aftercare",
+        b: "After deployment, investors and portfolio companies receive support with performance reporting, investor relations, regulatory and operating barriers, business growth, supplier development, market access and capital mobilisation for further investment. The mandate tracks implementation milestones and commercial opportunities.",
+      },
+    ],
+    who: "Angel investors, venture capital and private equity funds, private debt and private credit funds, infrastructure funds, family offices, pension funds, insurers, impact investors, development finance institutions and strategic corporate investors. We work with foreign, domestic and diaspora investors, businesses, SMEs, SACCOs, cooperatives, project sponsors, developers, EPC contractors, grant makers and development partners.",
+    approach: "Accessing investment opportunities often requires reliable local information, an understanding of the approval process, suitable partners and a commercially viable plan. Credence Africa undertakes private sector led investment promotion and coordinates introductions to the relevant government and county institutions where appropriate, including KenInvest, NIFC, EPZA, SEZA and the PPP Directorate. We identify relevant opportunities, including published infrastructure priorities and assess bankability, procurement eligibility and financing pathways; we make no claim to preferential procurement access or guaranteed funding.",
+    connected: "Credence Intelligence provides sector and investment research; Credence Public Affairs addresses policy and regulatory barriers; Credence Markets supports business establishment and market access. Credence Engage delivers investor briefings, deal rooms and business forums, while Credence Institute develops investment, governance and cooperative leadership capability.",
+    connectedLinks: [
+      { label: "Investor Briefings", href: "https://www.credenceengage.com/services/investor-briefings" },
+      { label: "Conferences and Summits", href: "https://www.credenceengage.com/services/conferences-summits" },
+      { label: "Cooperatives Leadership Academy", href: "https://www.credenceinstitute.ac/pathways/cooperatives-leadership-academy" },
+    ],
+    faqs: [
+      {
+        q: "How do you source investment opportunities in Kenya and Africa?",
+        a: "We agree the investment criteria, identify prospective enterprises and projects, screen available evidence, prepare an opportunity profile and coordinate management introductions and further diligence.",
+      },
+      {
+        q: "Do you provide infrastructure project finance support?",
+        a: "Project Finance and Bankability assesses project economics, contracted revenues, EPC arrangements, risks and financing readiness. We support project promoters preparing for suitable investors, lenders, DFIs or grants.",
+      },
+      {
+        q: "Can you help a foreign investor establish a business in Kenya?",
+        a: "Invest Kenya and Investment Setup cover market and site assessment, local partners, legal and tax structuring, permits, licensing and engagement with relevant authorities, including KenInvest and the relevant zones where applicable.",
+      },
+      {
+        q: "Do you raise capital for SMEs, SACCOs and cooperatives?",
+        a: "Yes. Investor Ready, Capital Raise, Enterprise Growth Capital and Cooperative Finance address investment readiness, financing strategy, documentation and suitable capital providers.",
+      },
+      {
+        q: "Does Credence Africa provide funding directly?",
+        a: "No. Our service is investment sourcing, structuring and capital mobilisation. Each investor, lender or grant maker makes its own funding decision.",
+      },
+    ],
+    closing: "Invest, establish, raise capital and grow with a structured investment mandate.",
+    closingButtons: [
+      { label: "I want to invest", href: consultHref("capital", capitalTopics[0]) },
+      { label: "I need funding", href: consultHref("capital", capitalTopics[1]) },
+    ],
   },
   "public-affairs": {
-    "name": "Credence Public Affairs",
-    "tagline": "Public Affairs and Policy Advocacy",
-    "summary": "We help corporations, investors and institutions navigate political, legislative and regulatory environments. We provide public affairs strategy, government relations, lobbying, political and regulatory monitoring, crisis and issues management, political communications and policy and legal reform advocacy. Our systems thinking approach addresses barriers to investment, enterprise development and trade. We advise on regulatory affairs, political strategy, public policy and economic reform, with a focus on business and institutional outcomes.",
-    "title": "Public Affairs and Policy Advocacy in Kenya | Credence Africa",
-    "description": "Public affairs strategy, government relations, lobbying, regulatory affairs, political monitoring and policy reform for corporates, investors and institutions.",
-    "hero": {
-      "title": "Credence Public Affairs",
-      "tagline": "Public Affairs and Policy Advocacy",
-      "intro": "Credence Public Affairs helps corporates, regulated businesses, investors and institutions navigate the political, public policy and regulatory environments in which they operate. We provide public affairs strategy, lobbying, government relations, political monitoring, political communications, crisis and issues management and policy advocacy.",
-      "crumbs": [
-        {
-          "label": "Services",
-          "href": "/services"
-        },
-        {
-          "label": "Credence Public Affairs"
-        }
-      ],
-      "btn1": {
-        "label": "Discuss a public affairs mandate",
-        "href": "/consult?consult=public-affairs"
-      },
-      "btn2": {
-        "label": "See our packaged solutions",
-        "href": "#solutions"
-      }
-    },
-    "sections": [
+    name: "Credence Public Affairs",
+    label: "Policy Advocacy",
+    card: "Navigate policy and regulation, engage government, contribute to legislation, manage crises and advance reforms affecting businesses and investment.",
+    consult: "public-affairs",
+    title: "Public Affairs & Policy Advocacy Kenya | Credence Africa",
+    description: "Corporate public affairs, lobbying, government relations, legal and regulatory reform, political monitoring and crisis support in Kenya and Africa.",
+    h1: "Public Affairs and Policy Advocacy in Kenya and Africa",
+    intro: "Credence Africa helps businesses, investors and institutions address the political, regulatory and policy issues affecting operations, investment and growth. Our public affairs practice combines government relations, lobbying, legal and regulatory reform, political intelligence and crisis management. For development institutions and business coalitions, systems thinking informs the design and implementation of reforms that improve market participation and enterprise outcomes.",
+    heroButtons: [
+      { label: "Discuss a Policy Issue", href: consultHref("public-affairs") },
+      { label: "Explore Public Affairs Solutions", href: "#products" },
+    ],
+    leads: ["public-affairs-desk", "advocacy-blueprint", "crisis-response-desk", "regulatory-pathway", "sector-voice"],
+    groups: [
       {
-        "type": "statement",
-        "lead": "We approach public policy through systems thinking.",
-        "rest": "We examine how legislation, institutions, market incentives, administrative processes and stakeholder interests interact. We develop practical reforms and support their implementation, with a focus on business development, investment, trade, enterprise competitiveness, income generation and employment."
-      },
-      {
-        "type": "split",
-        "h2": "Who we work with",
-        "paras": [
-          "We work primarily with corporates, regulated businesses, institutional investors, industry associations, chambers, business coalitions, cooperatives, development finance institutions, development agencies, foundations, philanthropy and NGOs seeking to improve conditions for business and investment. We convene businesses and institutions around shared policy priorities, including where collective industry advocacy needs strengthening. We engage governments and regulators as stakeholders and collaborate with them on selected reform and implementation assignments.",
-          "We help clients address commercial and regulatory barriers, protect business interests and advance practical reforms that support investment, trade, enterprise development and growth. Our corporate public affairs consultancy serves clients in Kenya and across Africa, providing strategic advisory at the intersection of business, politics, regulation and public policy."
+        h3: "Public Affairs and Government Engagement",
+        rows: [
+          {
+            id: "public-affairs-desk",
+            t: "Public Affairs Desk",
+            d: "Ongoing Public Affairs",
+            b: "A dedicated public affairs function for corporates, investors and regulated enterprises. Maintain a live issues register, track political and regulatory developments, prepare executive briefings, coordinate stakeholder engagement and follow agreed milestones.",
+          },
+          {
+            id: "government-relations-gateway",
+            t: "Government Relations Gateway",
+            d: "Government Engagement",
+            b: "Identify the national and county authorities relevant to a business decision, understand their mandates and prepare an engagement plan. Credence Africa coordinates briefings, introductions and substantive meetings through the appropriate channels.",
+          },
+          {
+            id: "crisis-response-desk",
+            t: "Crisis Response Desk",
+            d: "Crisis Management",
+            b: "Respond to a policy, regulatory or stakeholder issue threatening a project, reputation or business continuity. Assess exposure, set response priorities, develop messages and manage coordinated engagement, with a clear record of actions and deadlines.",
+          },
+          {
+            id: "advocacy-blueprint",
+            t: "Advocacy Blueprint",
+            d: "Policy Advocacy",
+            b: "Develop an evidence-based position on a defined policy or legislative issue. Receive an analysis of the decision process, stakeholder map, advocacy materials, public participation submissions and a practical engagement plan.",
+          },
+          {
+            id: "sector-voice",
+            t: "Sector Voice",
+            d: "Industry Advocacy",
+            b: "Turn shared industry challenges into a common policy agenda. Convene affected businesses, document their evidence, agree reform priorities and coordinate submissions and collective engagement with decision makers.",
+          },
         ],
-        "compact": true,
-        "chips": [
-          {
-            "label": "Corporations",
-            "href": "/who-we-work-with/corporations"
-          },
-          {
-            "label": "Industry Associations and Ecosystem Actors",
-            "href": "/who-we-work-with/industry-associations"
-          },
-          {
-            "label": "Nonprofits and Development Organisations",
-            "href": "/who-we-work-with/non-profits"
-          },
-          {
-            "label": "Governments and Public Institutions",
-            "href": "/who-we-work-with/governments-and-public-institutions"
-          }
-        ]
       },
       {
-        "type": "ledger",
-        "id": "services",
-        "h2": "Our services",
-        "groups": [
+        h3: "Policy and Legal Reform",
+        rows: [
           {
-            "rows": [
-              {
-                "id": "corporate-public-affairs-and-government-relations",
-                "t": "Corporate public affairs and government relations",
-                "paras": [
-                  "We advise businesses and investors on how government policy, regulatory institutions and political developments affect their operations, commercial strategy and investment decisions. Our government affairs advisory combines political and commercial strategy, corporate public affairs consulting, political economy analysis and institutional engagement. We advise on engagement with ministries, Parliament, county governments, county assemblies, regulators and other public institutions, including the coordination of government relations across East Africa."
-                ],
-                "points": [
-                  "Public affairs strategy, government and institutional stakeholder mapping, stakeholder engagement planning, government relations and public private dialogue at national and county levels.",
-                  "Political risk assessment, stakeholder and authority analysis, executive briefings, public affairs counsel and coordination of engagement with relevant government and regulatory institutions."
-                ]
-              },
-              {
-                "id": "political-legislative-and-regulatory-monitoring",
-                "t": "Political, legislative and regulatory monitoring",
-                "paras": [
-                  "We help clients identify the policy, legal and regulatory changes affecting their businesses before and during implementation. Our political intelligence includes parliamentary and county assembly monitoring, regulatory horizon scanning, country risk assessments, geopolitical risk advisory, political economy assessments, stakeholder and power mapping, policy foresight and scenario planning. We interpret developments for decision makers and identify implications for commercial strategy, investment and business continuity."
-                ],
-                "points": [
-                  "Political monitoring, legislative tracking, policy and regulatory intelligence, analysis of national and county government developments and commercial implications of proposed legislation, taxes, levies, licensing requirements and sector rules.",
-                  "Issue alerts, political and regulatory risk analysis, policy briefings, assessment of business exposure, impact on operations and investment and monitoring of policy processes and implementation milestones."
-                ]
-              },
-              {
-                "id": "lobbying-and-policy-advocacy",
-                "t": "Lobbying and policy advocacy",
-                "paras": [
-                  "We help corporates, investors, associations and sector coalitions develop evidence based positions and pursue policy changes that improve the conditions for doing business, investment and trade. We deliver corporate policy advocacy, legislative and regulatory lobbying, business and industry advocacy and economic policy advocacy. In Kenya, we support businesses and industry bodies engaging on county legislation, county finance bills, county taxation and levies, business licensing, national tax and excise duty policy and sector regulatory reform. We develop public participation strategies, policy submissions and common positions for engagement with Parliament, county assemblies and regulators."
-                ],
-                "points": [
-                  "Lobbying and strategic advocacy at national and county levels, policy submissions, position papers, legislative engagement, public participation, consultation responses, stakeholder briefings and policy dialogue.",
-                  "Industry and sector advocacy, member consultations, common policy agendas, coalition building, member mobilisation, reform campaigns and coordinated stakeholder engagement.",
-                  "Advocacy addressing legal, administrative and regulatory barriers to enterprise growth, investment and trade, including policy and legal reform coordination and strategic litigation support through appropriately qualified legal counsel."
-                ]
-              },
-              {
-                "id": "crisis-and-issues-management-and-political-communications",
-                "t": "Crisis and issues management and political communications",
-                "paras": [
-                  "We support clients when a political, policy, regulatory or stakeholder issue threatens business continuity, projects, investment, commercial interests or reputation. We advise on policy crises, adverse government decisions, regulatory interventions, government disputes, political risk and regulatory disruption. Our work covers corporate crisis management, regulatory dispute response strategy, risk mitigation, business continuity, reputation risk and stakeholder confidence. Where a challenge requires strategic or public interest litigation, including constitutional or policy challenges, we support the policy research, commercial impact analysis, stakeholder strategy and coordination alongside qualified legal counsel retained for the legal work."
-                ],
-                "points": [
-                  "Rapid issues assessment, commercial exposure and stakeholder analysis, policy and regulatory response strategy, engagement plans, crisis communications, political communications and reputation advisory.",
-                  "Coordination of public affairs response, government and stakeholder communications, response monitoring, escalation planning, follow up and practical resolution of business and regulatory bottlenecks."
-                ]
-              },
-              {
-                "id": "public-policy-design-and-legal-and-regulatory-reform",
-                "t": "Public policy design and legal and regulatory reform",
-                "paras": [
-                  "We work with businesses, investors, sector coalitions, development partners and associations to develop practical policy and reform proposals that improve the business environment and support economic development. We engage governments and regulators on policy design, adoption and implementation and undertake selected institutional mandates. Our public policy consultancy covers economic policy advisory, national policy development, policy review, legislative and regulatory reform and public sector innovation. We evaluate regulatory and economic impacts of proposed legislation, develop evidence based reform proposals and support regulatory harmonisation, administrative reform, policy implementation and government delivery. We also advise on financial sector, industrial, investment and trade policy, national competitiveness and ease of doing business."
-                ],
-                "points": [
-                  "Policy research and analysis, review of existing laws and regulations, regulatory and institutional diagnostics, reform options, evidence and impact assessment, policy design and legislative policy development.",
-                  "Stakeholder consultations, reform recommendations, legislative policy instructions, regulatory and administrative process review, implementation planning and monitoring of the adoption and practical application of reforms."
-                ]
-              },
-              {
-                "id": "systems-transformation-business-environment-and-market-systems-development",
-                "t": "Systems transformation, business environment and market systems development",
-                "paras": [
-                  "We apply systems thinking to understand how policies, institutions, market incentives, administrative processes, value chains and the conduct of market actors shape business and investment outcomes. We design practical interventions that address barriers to the functioning of markets. Our focus includes inclusive economic growth, private sector development, financial inclusion and inclusive finance, MSME policy, entrepreneurship and innovation ecosystems, cooperative development, agricultural market systems and value chains. We advise on gender inclusive market development, women's economic empowerment, youth economic inclusion, jobs and employment strategies, local economic development, digital economy policy and innovation, economic resilience and climate resilient market systems."
-                ],
-                "points": [
-                  "Business environment and investment climate diagnostics, trade and investment policy reform, market systems analysis, value chain assessment, sector constraints, actor and incentive mapping and private sector development.",
-                  "Economic development, industrial and sector strategies, SME and cooperative ecosystems, local economic transformation, access to finance, market participation, enterprise resilience and inclusive employment and livelihoods.",
-                  "Design and support of interventions that improve enterprise competitiveness, market access, investment flows, institutional coordination, income generation and employment, including business oriented initiatives for women and youth owned enterprises."
-                ]
-              },
-              {
-                "id": "institutional-strengthening-development-program-design-and-implementation",
-                "t": "Institutional strengthening, development program design and implementation",
-                "paras": [
-                  "We support development finance institutions, bilateral and multilateral development partners, foundations, philanthropic institutions, industry coalitions and implementing organisations seeking sustained policy, market and enterprise outcomes. We design and lead business oriented interventions and collaborate with public institutions where their involvement supports delivery. We provide development consulting and technical assistance in Kenya and Africa, including multi country program feasibility, program strategy, local implementation partnerships, public sector delivery and private sector engagement. We coordinate development partnerships and multi stakeholder coalitions, map development ecosystems, mobilise implementation partners and support institutional capacity building. Our work connects public policy, market systems and enterprise development with measurable results in market access, investment, trade, income and jobs."
-                ],
-                "points": [
-                  "Institutional capability assessments, governance, operational and administrative processes, institutional coordination, service delivery and public private partnership support.",
-                  "Development program design, theory of change, intervention selection, participant and partner selection, implementation plans, delivery coordination, program management and practical support to implement agreed reforms.",
-                  "Results frameworks, policy implementation monitoring, learning and evaluation, evidence of changes in business conditions, market participation, enterprise performance, income and jobs, working with Credence Intelligence where required."
-                ]
-              },
-              {
-                "id": "regulatory-affairs-and-regulatory-strategy",
-                "t": "Regulatory affairs and regulatory strategy",
-                "paras": [
-                  "We advise regulated businesses, investors and industry bodies on regulatory affairs, regulatory strategy, regulatory engagement and regulatory risk management in Kenya and Africa. We assess the implications of existing and proposed regulations, identify barriers to business operations and investment and develop practical strategies for engaging regulatory institutions and responding to regulatory change.",
-                  "Our work includes regulatory landscape reviews, analysis of regulatory obligations and commercial implications, regulatory reform agendas, consultation responses, engagement with national and county authorities and coordination of regulatory dispute response with appropriately qualified specialists."
-                ]
-              },
-              {
-                "id": "political-and-strategic-communications",
-                "t": "Political and strategic communications",
-                "paras": [
-                  "We provide political communications and strategic communications advisory for businesses, investors, industry coalitions, institutions and development partners. We design public affairs and policy communications strategies, advocacy campaigns, strategic narratives and communications for public awareness, reform initiatives and stakeholder engagement.",
-                  "Our work includes media engagement, corporate spokesperson advisory, issues based communications, crisis and reputation communications, coalition and behaviour change communications, social and political risk communications, community engagement and stakeholder strategies to build and maintain a social licence to operate."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "solutions",
-        "dark": true,
-        "h2": "Our packaged solutions",
-        "paras": [
-          "These are defined public affairs engagements that combine relevant services into a clear scope, deliverables and action plan. We agree the objective, duration and responsibilities with each client. Recurring intelligence products are provided through Credence Intelligence, while customised monitoring and briefings may form part of a public affairs engagement."
+            id: "reform-accelerator",
+            t: "Reform Accelerator",
+            d: "Reform Campaigns",
+            b: "Advance a specific regulatory, legislative or public policy reform through a structured campaign. Develop a coalition, conduct consultations, prepare the evidence and advocacy materials and monitor progress against implementation milestones.",
+          },
+          {
+            id: "policy-reform-blueprint",
+            t: "Policy Reform Blueprint",
+            d: "Legal Reform",
+            b: "Review existing laws, regulations and administrative rules, assess their economic implications and design practical reforms. Credence Africa brings together legal analysis from qualified counsel, legislative proposals and policy implementation planning.",
+          },
         ],
-        "groups": [
-          {
-            "rows": [
-              {
-                "id": "public-affairs-desk",
-                "t": "Public Affairs Desk",
-                "paras": [
-                  "An ongoing public affairs support program for corporates, investors and regulated enterprises. Includes a defined issues register, political and regulatory monitoring, executive briefings, stakeholder engagement plan, agreed engagement activity and regular action reviews."
-                ]
-              },
-              {
-                "id": "government-relations-gateway",
-                "t": "Government Relations Gateway",
-                "paras": [
-                  "A structured national and county government engagement program. We map relevant authorities and decision processes, assess stakeholder interests, prepare briefing materials and coordinate agreed engagements, recording commitments and next steps."
-                ]
-              },
-              {
-                "id": "crisis-response-desk",
-                "t": "Crisis Response Desk",
-                "paras": [
-                  "A coordinated response program for a policy, regulatory, political or stakeholder issue threatening business continuity, projects, investment or reputation. We deliver an issues and exposure assessment, response plan, stakeholder engagement priorities, communications briefs and action tracking."
-                ]
-              },
-              {
-                "id": "advocacy-blueprint",
-                "t": "Advocacy Blueprint",
-                "paras": [
-                  "A defined policy advocacy assignment for a specific commercial or institutional objective. We develop the evidence, policy position, stakeholder map, engagement strategy, consultation submissions and implementation milestones."
-                ]
-              },
-              {
-                "id": "sector-voice",
-                "t": "Sector Voice",
-                "paras": [
-                  "A collective advocacy program for industry bodies, business coalitions and sectors. We convene affected enterprises, identify shared priorities, develop a common position, prepare policy submissions and coordinate collective engagement with decision makers."
-                ]
-              },
-              {
-                "id": "reform-accelerator",
-                "t": "Reform Accelerator",
-                "paras": [
-                  "A structured campaign to advance a defined policy, legislative or regulatory reform. Includes research, coalition development, stakeholder consultations, advocacy materials, reform milestones and progress reviews."
-                ]
-              },
-              {
-                "id": "policy-reform-blueprint",
-                "t": "Policy Reform Blueprint",
-                "paras": [
-                  "A policy and legal reform design package. We assess current rules and their economic impact, identify institutional and commercial barriers, develop reform options, prepare evidence based proposals and an implementation roadmap. Where formal legal work is needed, appropriately qualified legal counsel undertakes it separately."
-                ]
-              },
-              {
-                "id": "business-environment-reset",
-                "t": "Business Environment Reset",
-                "paras": [
-                  "A defined business environment improvement program. We diagnose regulatory, administrative and institutional conditions affecting business establishment, operation, investment and growth, identify reform priorities and coordinate practical process and policy improvements."
-                ]
-              },
-              {
-                "id": "market-systems-catalyst",
-                "t": "Market Systems Catalyst",
-                "paras": [
-                  "A program for development institutions, industry coalitions and investors seeking better functioning markets. We map actors, rules, relationships and incentives, diagnose constraints and design interventions that improve market participation, enterprise performance and sustained economic opportunity."
-                ]
-              },
-              {
-                "id": "institutional-capability-program",
-                "t": "Institutional Capability Program",
-                "paras": [
-                  "A structured institutional improvement package covering governance, administrative and delivery processes, stakeholder coordination, capability gaps and a practical improvement plan where these affect businesses, trade and investment."
-                ]
-              },
-              {
-                "id": "private-sector-growth-program",
-                "t": "Private Sector Growth Program",
-                "paras": [
-                  "A defined development intervention addressing barriers to enterprise, investment and market access. We identify target enterprises and market constraints, design interventions and support delivery and measurement of results."
-                ]
-              },
-              {
-                "id": "economic-growth-blueprint",
-                "t": "Economic Growth Blueprint",
-                "paras": [
-                  "A sector, regional or institutional economic growth strategy. We map competitive opportunities and constraints, develop investment, enterprise, trade and employment priorities and prepare an implementation and monitoring framework."
-                ]
-              },
-              {
-                "id": "development-delivery-program",
-                "t": "Development Delivery Program",
-                "paras": [
-                  "A commissioned development program design and implementation package for development institutions, foundations and business oriented initiatives. We develop a theory of change, workplan, partner and participant framework, delivery arrangements and results measurement."
-                ]
-              },
-              {
-                "id": "regulatory-pathway",
-                "t": "Regulatory Pathway",
-                "paras": [
-                  "A regulatory affairs and regulatory engagement package for regulated enterprises and investors. Includes a regulatory landscape and risk review, an assessment of business implications, engagement priorities, consultation or response materials and implementation coordination with relevant specialists."
-                ]
-              },
-              {
-                "id": "policy-voice",
-                "t": "Policy Voice",
-                "paras": [
-                  "A political and strategic communications package for corporate or institutional policy objectives. We define audiences and narratives, develop advocacy and public awareness messages, prepare spokespersons and media materials and coordinate agreed campaign communications."
-                ]
-              }
-            ]
-          }
-        ],
-        "note": "Our public affairs work supports businesses and institutions pursuing constructive policy engagement and reforms. Where a matter requires formal legal advice or litigation, we work with appropriately qualified legal counsel under a separate engagement."
       },
       {
-        "type": "split",
-        "h2": "Related services",
-        "paras": [
-          "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
+        h3: "Market Systems and Institutional Development",
+        rows: [
+          {
+            id: "business-environment-reset",
+            t: "Business Environment Reset",
+            d: "Business Environment",
+            b: "Diagnose licensing, tax, regulatory, administrative and institutional barriers that constrain enterprise growth or investment. Develop targeted improvements with the affected businesses and responsible institutions.",
+          },
+          {
+            id: "market-systems-catalyst",
+            t: "Market Systems Catalyst",
+            d: "Market Systems",
+            b: "Map market actors, incentives, relationships and constraints. Design practical interventions that strengthen supplier and buyer linkages, enterprise performance, competition and sustained participation in markets.",
+          },
+          {
+            id: "institutional-capability-program",
+            t: "Institutional Capability Program",
+            d: "Institutional Strengthening",
+            b: "Improve governance, administrative processes, delivery systems and coordination. Identify capability gaps, agree an improvement plan and support execution in institutions working on investment, enterprise, trade or development.",
+          },
+          {
+            id: "private-sector-growth-program",
+            t: "Private Sector Growth Program",
+            d: "Private Sector Development",
+            b: "Design targeted initiatives that strengthen business competitiveness, capital access, supply chains and market participation. Define who benefits, the interventions, delivery partners and how commercial outcomes will be measured.",
+          },
+          {
+            id: "economic-growth-blueprint",
+            t: "Economic Growth Blueprint",
+            d: "Economic Development",
+            b: "Develop a sector, regional or institutional economic growth plan grounded in commercial opportunities and market constraints. Set investment, trade, enterprise, employment and implementation priorities.",
+          },
+          {
+            id: "development-delivery-program",
+            t: "Development Delivery Program",
+            d: "Development Programs",
+            b: "Commission an end-to-end development program design and delivery mandate. Build a theory of change, participant selection, partner framework, workplan and results measurement around the intended enterprise or economic outcome.",
+          },
         ],
-        "chips": [
-          {
-            "label": "Credence Intelligence",
-            "href": "/services/research"
-          },
-          {
-            "label": "Credence Markets",
-            "href": "/services/trade-growth"
-          },
-          {
-            "label": "Credible Perspectives",
-            "href": "/services/credible-perspectives"
-          },
-          {
-            "label": "Association events with Credence Engage",
-            "href": "https://www.credenceengage.com/services/association-chamber-events"
-          }
-        ]
       },
       {
-        "type": "cta",
-        "h2": "Discuss a public affairs mandate",
-        "p": "Tell us the policy, regulatory or stakeholder issue and the decision it affects.",
-        "links": [
+        h3: "Regulatory and Political Communications",
+        rows: [
           {
-            "label": "Book a consultation",
-            "href": "/consult?consult=public-affairs"
+            id: "regulatory-pathway",
+            t: "Regulatory Pathway",
+            d: "Regulatory Strategy",
+            b: "Map regulatory obligations, upcoming changes, exposure and engagement priorities for a regulated business or sector. Develop response material, consultation submissions and a practical compliance and implementation plan.",
           },
           {
-            "label": "Email connect@credence.africa",
-            "href": "mailto:connect@credence.africa"
-          }
-        ]
-      }
-    ]
+            id: "policy-voice",
+            t: "Policy Voice",
+            d: "Political Communications",
+            b: "Communicate a defined policy or regulatory issue with the relevant audiences. Develop evidence-based messages, executive communication, spokesperson preparation, media engagement and stakeholder material.",
+          },
+        ],
+      },
+    ],
+    services: [
+      {
+        id: "corporate-public-affairs-and-government-relations",
+        t: "Corporate public affairs and government relations",
+        b: "Help executives understand the public policy, political and regulatory environments in which they operate. Map decision makers across Parliament, national ministries, county governments, county assemblies, regulators and other stakeholders; plan engagement, prepare executive briefings and coordinate appropriate government relations.",
+      },
+      {
+        id: "political-legislative-and-regulatory-monitoring",
+        t: "Political, legislative and regulatory monitoring",
+        b: "Track national and county legislation, parliamentary and regulatory processes, finance bills, proposals, licensing changes and political developments. Credence Intelligence contributes political economy, country and geopolitical risk analysis, stakeholder and power mapping, scenario planning and timely assessments of the commercial consequences.",
+      },
+      {
+        id: "lobbying-and-policy-advocacy",
+        t: "Lobbying and policy advocacy",
+        b: "Develop defensible positions and legislative engagement strategies for corporations, investors, associations and coalitions pursuing change. Scope includes lobbying, public participation, policy submissions and sector advocacy on county laws, levies, licensing, tax, excise, regulation and barriers to investment and trade.",
+      },
+      {
+        id: "crisis-and-issues-management-and-political-communications",
+        t: "Crisis and issues management and political communications",
+        b: "Respond to adverse government decisions, policy change, regulatory interventions, stakeholder conflict and reputational issues affecting business continuity. Agree the exposure, response, decision makers, communications and milestones; where strategic litigation is relevant, we work alongside the client's qualified counsel, adding commercial impact evidence and public affairs strategy.",
+      },
+      {
+        id: "public-policy-design-and-legal-and-regulatory-reform",
+        t: "Public policy design and legal and regulatory reform",
+        b: "Design economic, business and public policy reforms based on regulatory and institutional diagnostics. Assess existing legislation, economic effects and reform options; develop policy and legal proposals, consult affected stakeholders and coordinate practical implementation with the institutions responsible.",
+      },
+      {
+        id: "systems-transformation-business-environment-and-market-systems-development",
+        t: "Systems transformation, business environment and market systems development",
+        b: "Identify how rules, institutions, incentives, administrative processes, value chains and actor relationships constrain markets. Develop systems change interventions that improve the conditions for enterprises, investment and trade, rather than limiting assignments to individual projects. Measure relevant policy and market outcomes.",
+      },
+      {
+        id: "institutional-strengthening-development-program-design-and-implementation",
+        t: "Institutional strengthening, development program design and implementation",
+        b: "Design and deliver business-oriented development interventions for DFIs, NGOs, development agencies, philanthropic foundations and industry bodies. Strengthen institutional capability, governance and delivery processes; coordinate partners, mobilise enterprise participation and track implementation, markets accessed, incomes and employment.",
+      },
+      {
+        id: "regulatory-affairs-and-regulatory-strategy",
+        t: "Regulatory affairs and regulatory strategy",
+        b: "Assess regulatory requirements, exposure and commercial consequences for regulated businesses and investors. Provide regulatory strategy, direct institutional engagement, consultation and response materials, filings and implementation support, working with qualified counsel where legal advice is needed.",
+      },
+      {
+        id: "political-and-strategic-communications",
+        t: "Political and strategic communications",
+        b: "Prepare communication strategies, policy messages, executive briefings, spokesperson material and stakeholder engagement for public policy, political, corporate and institutional issues. Ground communication in the facts, decision process and objectives.",
+      },
+    ],
+    who: "Corporates, regulated enterprises, investors, chambers, industry associations, sector coalitions, DFIs, development agencies, NGOs, foundations and philanthropies pursuing reforms that affect businesses and enterprise. Government institutions and regulators participate as stakeholders in relevant reform and implementation assignments.",
+    approach: "When a county levy, proposed regulation or national policy creates a commercial barrier, the right response begins with understanding the legal decision process, affected businesses and material economic impact. Credence Public Affairs develops the evidence, coordinates positions and engagements and supports legislative and regulatory responses and works alongside qualified counsel where litigation is relevant.",
+    connected: "Credence Intelligence tracks laws, policy, political economy and sector developments. Capital and Investment and Credence Markets address the practical investment and trade implications. Credence Engage convenes industry roundtables, associations and stakeholder forums; Credence Institute develops institutional and leadership capability.",
+    connectedLinks: [
+      { label: "Association and Chamber Events", href: "https://www.credenceengage.com/services/association-chamber-events" },
+      { label: "Development Partner Events", href: "https://www.credenceengage.com/services/ngo-development-events" },
+      { label: "Corporate Training", href: "https://www.credenceinstitute.ac/corporate-training" },
+    ],
+    faqs: [
+      {
+        q: "What does a public affairs consultancy in Kenya do?",
+        a: "Our public affairs practice helps clients understand government and regulatory decisions, engage responsible institutions, advance evidence-based positions, manage issues and support reforms.",
+      },
+      {
+        q: "Do you help businesses engage county governments?",
+        a: "Yes. Our work includes county legislation, finance bills, business licensing, levies, public participation and the regulatory and commercial implications of county decisions.",
+      },
+      {
+        q: "Can you support legal and regulatory reform?",
+        a: "Yes. Policy Reform Blueprint and Regulatory Pathway bring together policy evidence, legal analysis from qualified counsel, reform proposals, submissions, regulatory engagement and implementation support.",
+      },
+      {
+        q: "Do you handle corporate crises and policy disputes?",
+        a: "Crisis Response Desk coordinates exposure assessment, issue priorities, stakeholder engagement and communications, including policy work and coordination with qualified counsel where appropriate.",
+      },
+      {
+        q: "Do you work with development partners and industry associations?",
+        a: "Yes. We support collective business advocacy, private sector development, institutional strengthening and market systems interventions that improve the conditions in which enterprises operate.",
+      },
+    ],
+    closing: "Commission public affairs, policy advocacy or regulatory support around a defined commercial or institutional objective.",
+    closingButtons: [
+      { label: "Discuss a Policy Issue", href: consultHref("public-affairs") },
+    ],
   },
   "trade-growth": {
-    "name": "Credence Markets",
-    "tagline": "Trade and Market Access",
-    "summary": "We help international businesses access Kenya and African markets through market entry, customer and partner sourcing, distribution development and commercial establishment. We also support African businesses expanding within Africa, accessing global export markets and trading across African borders through market linkages, export readiness, export processing, import and export support, trade facilitation and international sourcing. Our work also covers export development and promotion, trade information, international market development and regional integration.",
-    "title": "Trade and Market Access in Kenya and Africa | Credence Africa",
-    "description": "Market entry, regional expansion, export readiness, trade facilitation and international sourcing for businesses entering Kenya and trading across Africa.",
-    "hero": {
-      "title": "Credence Markets",
-      "tagline": "Trade and Market Access",
-      "intro": "Credence Markets helps international businesses enter and grow in Kenya and across Africa. We support foreign companies, investors, manufacturers and suppliers seeking African customers, distribution partners, local agents, commercial relationships and operating opportunities. We help clients assess demand and competition, understand local market conditions and establish a commercially viable route to market.",
-      "crumbs": [
-        {
-          "label": "Services",
-          "href": "/services"
-        },
-        {
-          "label": "Credence Markets"
-        }
-      ],
-      "btn1": {
-        "label": "Discuss your target market",
-        "href": "/consult?consult=trade"
-      },
-      "btn2": {
-        "label": "See our packaged solutions",
-        "href": "#solutions"
-      }
-    },
-    "sections": [
+    name: "Credence Markets",
+    label: "Market Access",
+    card: "Enter, establish and grow in African markets; expand across Africa, structure trade, source buyers and suppliers and export to global markets.",
+    consult: "trade",
+    title: "Market Entry & Trade Support Kenya | Credence Africa",
+    description: "Enter, grow and trade across African markets. Find buyers, distributors and suppliers, structure trade, prepare exports and reach global markets.",
+    h1: "Market Entry and Trade Support in Kenya and Africa",
+    intro: "Credence Markets helps international businesses establish, grow and scale in Kenya and African markets. We support African businesses expanding across the continent, exporters seeking global markets and buyers and suppliers trading across borders. Market entry, trade structuring, commercial establishment, buyer and distributor sourcing and export support are delivered through four distinct solutions.",
+    heroButtons: [
+      { label: "Discuss Market Entry or Trade", href: consultHref("trade") },
+      { label: "Explore Market Solutions", href: "#products" },
+    ],
+    groups: [
       {
-        "type": "statement",
-        "lead": "We also help Kenyan and African businesses expand into other African markets, access international export markets outside Africa and trade within Africa.",
-        "rest": "We develop the market linkages, export readiness, commercial relationships, distribution and supply chain arrangements required to compete internationally."
-      },
-      {
-        "type": "split",
-        "h2": "Who we work with",
-        "paras": [
-          "We work with international businesses, multinational companies, investors, manufacturers, exporters, importers, distributors, retailers, SMEs, agricultural enterprises and cooperatives. We build buyer and supplier networks, develop market linkages, convene trade delegations and undertake trade promotion initiatives directly. We also partner with financial institutions, development partners, chambers, industry associations and trade promotion institutions to improve market access and trade performance."
+        id: "access-africa",
+        h3: "Access Africa",
+        d: "Looking to do business in Africa? Start from Kenya.",
+        rows: [
+          {
+            id: "market-entry-blueprint",
+            t: "Market Entry Blueprint",
+            d: "Market Entry Planning",
+            b: "Determine where to enter, how to reach customers and which regulations, costs and partners shape your entry strategy. Receive a market entry plan with target segments, buyer and partner mapping, route options and next steps.",
+          },
+          {
+            id: "market-setup-system",
+            t: "Market Setup System",
+            d: "Local Establishment",
+            b: "Set up a viable operating presence in your chosen African market. Assess the entity, licences, distributor or local partner model, premises and supply chain arrangements and prepare the establishment roadmap.",
+          },
+          {
+            id: "market-launch-engine",
+            t: "Market Launch Engine",
+            d: "Commercial Launch",
+            b: "Turn a market entry plan into buyer meetings, introduction opportunities and launch activities. Coordinate target customers, local partners, distribution relationships and the first stages of commercial activation.",
+          },
+          {
+            id: "market-command",
+            t: "Market Command",
+            d: "Market Management",
+            b: "Maintain an active presence after launch. Receive ongoing local intelligence, commercial relationship support, distribution development and practical responses to market or regulatory changes.",
+          },
         ],
-        "chips": [
-          {
-            "label": "Foreign Investors",
-            "href": "/who-we-work-with/foreign-investors"
-          },
-          {
-            "label": "Corporations",
-            "href": "/who-we-work-with/corporations"
-          },
-          {
-            "label": "Growth-Stage SMEs and Enterprises",
-            "href": "/who-we-work-with/growth-stage-smes"
-          },
-          {
-            "label": "Cooperatives",
-            "href": "/who-we-work-with/cooperatives"
-          }
-        ]
       },
       {
-        "type": "ledger",
-        "id": "services",
-        "h2": "Our services",
-        "groups": [
+        id: "scale-africa",
+        h3: "Scale Africa",
+        d: "Already doing business in Africa? Expand across Africa.",
+        rows: [
           {
-            "rows": [
-              {
-                "id": "market-access-for-international-businesses-entering-africa",
-                "t": "Market access for international businesses entering Africa",
-                "paras": [
-                  "We help foreign businesses establish a commercially viable presence in Kenya and other African markets. We assess where and how the business should enter, how to reach customers and which local relationships and operational requirements are material to market success. Our Africa market access and market entry advisory includes trade information, business establishment coordination and local partner sourcing. We connect international companies with commercial counterparts and advise on the local regulatory environment, market requirements and entry barriers."
-                ],
-                "points": [
-                  "Market entry strategy, market and demand assessment, competition, customer segments, pricing and route to market, identification of viable locations and regulatory and commercial entry requirements.",
-                  "Local buyer, agent, distributor and commercial partner identification and assessment, business matchmaking, buyer and partner meetings, market setup, distribution development and relationship management.",
-                  "Market activation, customer discovery, sales and commercial development, local supply chain coordination, launch support, ongoing market intelligence and commercial follow up."
-                ]
-              },
-              {
-                "id": "business-expansion-within-africa",
-                "t": "Business expansion within Africa",
-                "paras": [
-                  "We help Kenyan and African enterprises and international businesses operating in Africa, expand into new African markets and develop sustainable regional operations. We support cross border expansion, regional market development and trade facilitation, identifying commercial and regulatory obstacles to expansion within Africa and coordinating solutions with the relevant partners."
-                ],
-                "points": [
-                  "Regional expansion readiness, market selection and prioritisation, comparative market assessment, expansion strategy, sector and country conditions, commercial risk and operating requirements.",
-                  "Regional partner, buyer, distributor and supplier development, local market entry and commercial setup, cross border market expansion, market development and performance tracking.",
-                  "Trade missions, business matchmaking, commercial meetings, supply chain development, local supplier development and support for establishing viable multi market operations."
-                ]
-              },
-              {
-                "id": "global-market-access-for-african-exporters",
-                "t": "Global market access for African exporters",
-                "paras": [
-                  "We help Kenyan and African enterprises access export markets outside Africa. Our work covers export readiness, identifying international markets, sourcing suitable overseas buyers and distributors, product preparation and supporting commercial export relationships. Our export development and promotion services cover international market development, trade information, market linkages and buyer sourcing. We support processing, value addition and preparation for international buyers, from assessing export potential to developing sustained trading relationships."
-                ],
-                "points": [
-                  "Export potential and readiness assessment, export market prioritisation, market research, overseas buyer and distributor profiling, international market development, export strategy and export action plans.",
-                  "Product adaptation, quality and standards requirements, certifications and documentation readiness, packaging and labelling, pricing, commercial terms and preparation for market specific requirements.",
-                  "Export processing and value addition, aggregation, processing capacity, product preparation, packaging, storage, cold chain where relevant, transport and shipment coordination through qualified providers.",
-                  "Overseas buyer sourcing, introductions, commercial meetings, distributor relationships, export promotion, inward buyer meetings, trade missions, order follow up and ongoing export support."
-                ]
-              },
-              {
-                "id": "intra-african-trade-import-support-and-international-sourcing",
-                "t": "Intra African trade, import support and international sourcing",
-                "paras": [
-                  "We support businesses trading goods and services within Africa and businesses sourcing products and suppliers from international markets. We help clients assess commercially viable sourcing and trade arrangements, trade requirements and reliable supply and distribution relationships. Our trade advisory includes practical trade facilitation, regional integration, access to regional markets and identification and resolution of trade barriers. We support importers and exporters in understanding applicable trade requirements, border processes and market access conditions and engage with relevant trade institutions where policy or administrative reform is required."
-                ],
-                "points": [
-                  "Cross border trade facilitation, regional and international trade arrangements, rules of origin readiness, trade documentation, trade barriers, approvals and coordination with appropriately qualified customs and logistics specialists.",
-                  "International supplier and product sourcing, supplier assessment and verification of available information, procurement planning, pricing, landed cost analysis, import requirements, customs and logistics coordination.",
-                  "Buyer and supplier matching, commercial terms, trade routes, distribution channels, supply capacity, warehousing and transport readiness, trade finance readiness and coordination of commercial contracting through relevant specialists."
-                ]
-              },
-              {
-                "id": "institutional-trade-and-exporter-development-programs",
-                "t": "Institutional trade and exporter development programs",
-                "paras": [
-                  "We originate, design and deliver trade and market access programs that strengthen local and international trade. We connect exporters, buyers, suppliers and distributors, develop trade information, build export pipelines and organise targeted trade missions and business matchmaking. We work with corporates, financial institutions, industry associations, development partners and enterprise networks, collaborating with trade promotion institutions and public authorities where their involvement is needed. Our programs address export development, export promotion, international market development, regional integration and barriers to trade."
-                ],
-                "points": [
-                  "Exporter recruitment and readiness diagnostics, export skills and technical support, product development and adaptation, value chain and supplier development, buyer linkage and export promotion programs for SMEs, cooperatives and manufacturers.",
-                  "Programs supporting women and youth owned enterprises, agricultural value chains, export processing and value addition, local supplier inclusion, regional trade, export competitiveness and business participation.",
-                  "Tracking the development of exporter capabilities, commercial buyer and supplier relationships, market linkages, orders and contracts, export shipments, repeat sales and export performance."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "solutions",
-        "dark": true,
-        "h2": "Our packaged solutions",
-        "groups": [
-          {
-            "id": "access-africa",
-            "h3": "ACCESS AFRICA",
-            "paras": [
-              "For international businesses outside Africa seeking to enter Kenyan and other African markets. We help clients assess demand, competition, regulation, routes to market and local partner options. We support the choice of market, commercial setup, launch and continuing market development."
-            ],
-            "rows": [
-              {
-                "id": "market-entry-blueprint",
-                "t": "Market Entry Blueprint",
-                "paras": [
-                  "Establishes where and how to enter a target market through market assessment, commercial opportunities, buyer and partner mapping, regulatory considerations, entry options and an action plan."
-                ]
-              },
-              {
-                "id": "market-setup-system",
-                "t": "Market Setup System",
-                "paras": [
-                  "Supports the practical establishment of the commercial presence, including partner identification, distribution model, operational planning and coordination of relevant establishment requirements."
-                ]
-              },
-              {
-                "id": "market-launch-engine",
-                "t": "Market Launch Engine",
-                "paras": [
-                  "Supports initial market activation through targeted introductions, customer development, commercial partnerships, launch activities and conversion tracking."
-                ]
-              },
-              {
-                "id": "market-command",
-                "t": "Market Command",
-                "paras": [
-                  "Provides ongoing market intelligence, commercial development, relationship management and support in responding to market and regulatory developments."
-                ]
-              }
-            ]
+            id: "regional-scaling-blueprint",
+            t: "Regional Scaling Blueprint",
+            d: "Regional Expansion",
+            b: "Select the next African markets using demand, competition, entry costs, operating requirements and risk. Develop a prioritised expansion plan with the decisions and capabilities needed to enter each market.",
           },
           {
-            "id": "scale-africa",
-            "h3": "SCALE AFRICA",
-            "paras": [
-              "For African businesses and international businesses already operating in Africa that seek to expand into additional African markets. We assess regional demand and expansion readiness, identify priority markets, build local commercial relationships, support implementation and help clients manage the growth of their regional operations."
-            ],
-            "rows": [
-              {
-                "id": "regional-scaling-blueprint",
-                "t": "Regional Scaling Blueprint",
-                "paras": [
-                  "Assesses expansion readiness, market opportunities, geographic priorities, operational requirements and commercial risks."
-                ]
-              },
-              {
-                "id": "multi-market-expansion-system",
-                "t": "Multi Market Expansion System",
-                "paras": [
-                  "Develops the market entry and operational plan for several African markets, including distribution, partners, establishment requirements and coordination of local resources."
-                ]
-              },
-              {
-                "id": "market-development-engine",
-                "t": "Market Development Engine",
-                "paras": [
-                  "Supports market growth through buyer and partner engagement, distribution development, local commercial opportunities and expansion execution."
-                ]
-              },
-              {
-                "id": "growth-command",
-                "t": "Growth Command",
-                "paras": [
-                  "Provides ongoing coordination of the company's multi market growth plan, market performance, commercial relationships and emerging expansion opportunities."
-                ]
-              }
-            ]
+            id: "multi-market-expansion-system",
+            t: "Multi Market Expansion System",
+            d: "Multi Market Setup",
+            b: "Plan operations, distributors, local partners, regulatory arrangements and supply routes for expansion across several African markets. Sequence establishment and implementation according to resources and commercial priorities.",
           },
           {
-            "id": "go-global",
-            "h3": "GO GLOBAL",
-            "paras": [
-              "For Kenyan and African businesses seeking buyers and distribution opportunities in international markets outside Africa. We support export strategy, international market selection, product and standards readiness, overseas buyers and distributors, export promotion and the development of sustainable international commercial relationships."
-            ],
-            "rows": [
-              {
-                "id": "global-markets-blueprint",
-                "t": "Global Markets Blueprint",
-                "paras": [
-                  "Identifies suitable international markets, assesses export potential and competitive positioning and develops a market entry and export strategy."
-                ]
-              },
-              {
-                "id": "global-structuring-framework",
-                "t": "Global Structuring Framework",
-                "paras": [
-                  "Supports international commercial and distribution arrangements, export readiness, pricing, market requirements and coordination of specialist advice."
-                ]
-              },
-              {
-                "id": "global-access-engine",
-                "t": "Global Access Engine",
-                "paras": [
-                  "Identifies and engages appropriate overseas buyers, distributors, agents and market partners and supports the establishment of commercial linkages."
-                ]
-              },
-              {
-                "id": "global-command",
-                "t": "Global Command",
-                "paras": [
-                  "Provides ongoing international market development, export support, business relationship management and market intelligence."
-                ]
-              }
-            ]
+            id: "market-development-engine",
+            t: "Market Development Engine",
+            d: "Market Development",
+            b: "Grow sales and commercial partnerships in new African markets. Identify qualified buyers, distributors and market opportunities and support conversion, account development and regional execution.",
           },
           {
-            "id": "trade-africa",
-            "h3": "TRADE AFRICA",
-            "paras": [
-              "For Kenyan and African businesses seeking to export, import and expand trade within Africa. We help clients structure viable trade relationships, identify counterparties, assess commercial and logistics requirements and develop reliable channels for buying, selling and distributing goods or services across African borders."
-            ],
-            "rows": [
-              {
-                "id": "trade-structuring-framework",
-                "t": "Trade Structuring Framework",
-                "paras": [
-                  "Assesses trade routes, transaction requirements, commercial terms, supply capacity, trade procedures and risks."
-                ]
-              },
-              {
-                "id": "supply-chain-system",
-                "t": "Supply Chain System",
-                "paras": [
-                  "Supports supplier and logistics partner sourcing, supply chain planning, product movement, trade documentation workflows and operational readiness."
-                ]
-              },
-              {
-                "id": "trade-activation-engine",
-                "t": "Trade Activation Engine",
-                "paras": [
-                  "Connects businesses with relevant buyers, suppliers and distributors, supports trade meetings and coordinates commercial follow up."
-                ]
-              },
-              {
-                "id": "trade-command",
-                "t": "Trade Command",
-                "paras": [
-                  "Provides continuing trade support, commercial relationship development, issue resolution, market intelligence and trade performance monitoring."
-                ]
-              }
-            ]
+            id: "growth-command",
+            t: "Growth Command",
+            d: "Regional Growth",
+            b: "Coordinate multi market performance, relationships, pipeline development and emerging opportunities from a continuing expansion mandate.",
           },
-          {
-            "id": "specialised-trade-solutions",
-            "h3": "Specialised trade solutions",
-            "rows": [
-              {
-                "id": "export-ready",
-                "t": "Export Ready",
-                "paras": [
-                  "An exporter assessment, target market selection, product and standards gap analysis, export action plan and support to prepare for international trade."
-                ]
-              },
-              {
-                "id": "trade-connect",
-                "t": "Trade Connect",
-                "paras": [
-                  "Identification and assessment of relevant buyers, suppliers, distributors and business partners, followed by introductions, commercial meetings and relationship development."
-                ]
-              },
-              {
-                "id": "export-operations",
-                "t": "Export Operations",
-                "paras": [
-                  "Support for enterprises preparing products for export, including value addition, processing, packaging, standards, documentation and coordination of shipment and logistics specialists."
-                ]
-              },
-              {
-                "id": "source-global",
-                "t": "Source Global",
-                "paras": [
-                  "Support for businesses sourcing products and suppliers outside their home markets. We assess supplier suitability, import requirements, commercial terms, landed costs and operational arrangements."
-                ]
-              },
-              {
-                "id": "exporter-development-program",
-                "t": "Exporter Development Program",
-                "paras": [
-                  "Institutional programs supporting enterprise cohorts through export readiness assessments, trade advisory, buyer linkages, export development and results measurement."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "split",
-        "h2": "Related services",
-        "paras": [
-          "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
         ],
-        "chips": [
-          {
-            "label": "Credence Capital and Investment",
-            "href": "/services/capital-raising"
-          },
-          {
-            "label": "Credence Public Affairs",
-            "href": "/services/public-affairs"
-          },
-          {
-            "label": "Credence Intelligence",
-            "href": "/services/research"
-          },
-          {
-            "label": "Exhibitions and expos with Credence Engage",
-            "href": "https://www.credenceengage.com/services/exhibitions-expos"
-          }
-        ]
       },
       {
-        "type": "cta",
-        "h2": "Discuss your target market",
-        "p": "Tell us the product or service, the market and the stage you have reached.",
-        "links": [
+        id: "go-global",
+        h3: "Go Global",
+        d: "Ready to reach global markets? Export beyond Africa.",
+        rows: [
           {
-            "label": "Book a consultation",
-            "href": "/consult?consult=trade"
+            id: "global-markets-blueprint",
+            t: "Global Markets Blueprint",
+            d: "Export Strategy",
+            b: "Identify international markets beyond Africa with viable demand, channel and pricing opportunities. Develop an export strategy covering customer profiles, compliance requirements, competitiveness and routes to market.",
           },
           {
-            "label": "Email connect@credence.africa",
-            "href": "mailto:connect@credence.africa"
-          }
-        ]
-      }
-    ]
+            id: "global-structuring-framework",
+            t: "Global Structuring Framework",
+            d: "Export Structuring",
+            b: "Prepare commercial, distribution and contracting structures for international trade. Consider pricing, product standards, export readiness, documentation, tax and regulatory requirements and delivery models.",
+          },
+          {
+            id: "global-access-engine",
+            t: "Global Access Engine",
+            d: "Global Buyers",
+            b: "Source and screen suitable international buyers, agents, distributors and commercial partners. Coordinate credible introductions, business meetings and follow-up around the agreed product and market.",
+          },
+          {
+            id: "global-command",
+            t: "Global Command",
+            d: "Export Growth",
+            b: "Develop and sustain overseas commercial relationships through continuing export support, market intelligence, distribution development and expansion planning.",
+          },
+        ],
+      },
+      {
+        id: "trade-africa",
+        h3: "Trade Africa",
+        d: "Trading within Africa? Reach new African buyers and suppliers.",
+        rows: [
+          {
+            id: "trade-structuring-framework",
+            t: "Trade Structuring Framework",
+            d: "Trade Structuring",
+            b: "Assess the commercial terms, import and export requirements, trade routes, supply capacity, documentation and transaction risks for cross-border trade. Prepare a practical trade plan before committing inventory or capital.",
+          },
+          {
+            id: "supply-chain-system",
+            t: "Supply Chain System",
+            d: "Supplier Networks",
+            b: "Source suitable suppliers, freight and logistics partners and design a viable supply chain. Assess landed costs, operational readiness, warehousing, transport and trade documentation.",
+          },
+          {
+            id: "trade-activation-engine",
+            t: "Trade Activation Engine",
+            d: "Trade Connections",
+            b: "Identify buyers, suppliers and distributors for defined regional or international trade requirements. Coordinate meetings and commercial follow-up to help enterprises establish new trading relationships.",
+          },
+          {
+            id: "trade-command",
+            t: "Trade Command",
+            d: "Trade Operations",
+            b: "Maintain trading relationships, monitor trade performance and address operational impediments, supply disruptions and evolving market requirements.",
+          },
+        ],
+      },
+      {
+        id: "specialised-trade-solutions",
+        h3: "Specialised Trade Solutions",
+        rows: [
+          {
+            id: "export-ready",
+            t: "Export Ready",
+            d: "Export Readiness",
+            b: "Assess a business's products, standards, packaging, production capacity, pricing and target markets. Prepare a practical export readiness and market access plan.",
+          },
+          {
+            id: "trade-connect",
+            t: "Trade Connect",
+            d: "Business Matchmaking",
+            b: "Find relevant buyers, suppliers, distributors and commercial partners for a specified product and geography. Receive a screened counterpart list and coordinated commercial introductions.",
+          },
+          {
+            id: "export-operations",
+            t: "Export Operations",
+            d: "Export Processing",
+            b: "Coordinate the processing, value addition, packaging, standards, certification and documentation that goods need for export. Plan the steps required for shipment, customs and logistics.",
+          },
+          {
+            id: "source-global",
+            t: "Source Global",
+            d: "International Sourcing",
+            b: "Identify and assess suitable international suppliers. Compare product fit, production capability, pricing, payment terms, import requirements and landed cost before establishing supply arrangements.",
+          },
+          {
+            id: "exporter-development-program",
+            t: "Exporter Development Program",
+            d: "Exporter Development",
+            b: "Design and deliver export promotion and development programs for groups of enterprises, covering diagnostics, export readiness, market intelligence, business coaching, buyer linkages and measurable commercial outcomes.",
+          },
+        ],
+      },
+    ],
+    services: [
+      {
+        id: "market-access-for-international-businesses-entering-africa",
+        t: "Market access for international businesses entering Africa",
+        b: "International manufacturers, suppliers, investors and service companies entering Kenya or Africa receive market entry research, demand and competition analysis, buyer and distributor sourcing, local partner assessment, establishment support, distribution planning and launch execution. Identify the right market, commercial model and resources before committing capital.",
+      },
+      {
+        id: "business-expansion-within-africa",
+        t: "Business expansion within Africa",
+        b: "Enter and grow in new African markets with a regional expansion plan that identifies market priorities, sector and demand conditions, local partnerships, distribution channels, commercial establishment, operating requirements and implementation milestones. Support multi-country execution and ongoing market development.",
+      },
+      {
+        id: "global-market-access-for-african-exporters",
+        t: "Global market access for African exporters",
+        b: "Help Kenyan and African exporters reach buyers outside Africa. Assess export readiness, overseas demand, target markets, product standards, packaging, documentation, pricing and trade economics; source buyers and distributors and coordinate export processing, value addition, shipment preparation and market development.",
+      },
+      {
+        id: "intra-african-trade-import-support-and-international-sourcing",
+        t: "Intra African trade, import support and international sourcing",
+        b: "Connect African buyers, suppliers and distributors across borders. Assess trade terms, routes, import/export requirements, landed cost, supplier capacity, warehousing, freight, rules of origin and documentation; address trade barriers and supply chain arrangements, including sourcing from markets outside Africa.",
+      },
+      {
+        id: "institutional-trade-and-exporter-development-programs",
+        t: "Institutional trade and exporter development programs",
+        b: "Design and deliver private sector trade promotion, export development and supplier-linkage programs with businesses, chambers, associations, development partners and trade institutions. Combine export readiness, trade intelligence, partner sourcing, trade delegations, buyer meetings and practical follow-up; track orders, contracts and repeat trade.",
+      },
+    ],
+    who: "International companies, multinational market-entry teams, investors, manufacturers, exporters, importers, distributors, buyers, agricultural enterprises, SMEs and cooperatives. Institutional mandates include business chambers, trade associations, development partners, financial institutions and exporter development programs.",
+    approach: "Successful entry into a new market depends on demand, price, distribution, customer access, regulatory requirements and the economics of moving products across borders. Credence Africa develops commercial linkages and coordinates market entry, export promotion, trade delegations, supply chain and partner engagement using appropriate channels, including relevant trade and investment institutions.",
+    connected: "Credence Intelligence supplies market entry studies and trade intelligence. Capital and Investment supports trade financing readiness and investor establishment; Public Affairs addresses regulatory barriers. Credence Engage organises trade delegations, exhibitions and buyer meetings. Credence Institute develops distribution, export and regional trade capability.",
+    connectedLinks: [
+      { label: "Exhibitions and Expos", href: "https://www.credenceengage.com/services/exhibitions-expos" },
+      { label: "Product Launches", href: "https://www.credenceengage.com/services/product-launches" },
+      { label: "Africa Distribution Playbook", href: "https://www.credenceinstitute.ac/programs/africa-distribution-playbook" },
+    ],
+    faqs: [
+      {
+        q: "How do foreign companies enter Kenya and African markets?",
+        a: "Access Africa supports country and sector assessment, buyer and partner sourcing, commercial establishment, distribution, regulatory requirements and market launch.",
+      },
+      {
+        q: "How can an African business expand into other African countries?",
+        a: "Scale Africa develops a regional expansion plan, assesses markets, sources local partners and coordinates market development and multi market operations.",
+      },
+      {
+        q: "Do you find export buyers outside Africa?",
+        a: "Go Global and Global Access Engine identify target markets, suitable buyers, distributors and agents and support commercial introductions and export readiness.",
+      },
+      {
+        q: "Can you assist with imports and cross-border trade?",
+        a: "Trade Africa supports intra African trade and international sourcing, trade structuring, supplier and buyer matching, documentation and logistics coordination.",
+      },
+      {
+        q: "Do you implement exporter development programs?",
+        a: "Yes. Exporter Development Program combines enterprise diagnostics, export readiness, market intelligence, buyer linkages and results measurement for a defined cohort.",
+      },
+    ],
+    closing: "Choose the market solution that fits your stage of growth.",
+    closingButtons: [
+      { label: "Discuss Market Entry or Trade", href: consultHref("trade") },
+    ],
   },
   "enterprise-development": {
-    "name": "Credence Enterprise Development",
-    "tagline": "Enterprise Transformation and Growth",
-    "summary": "We develop and deliver enterprise and entrepreneurship support programs, accelerators, incubators and fellowships. We help businesses, entrepreneurs and business leaders improve performance, build viable business models, commercialise products and ideas, access markets, develop suppliers and grow competitive and resilient enterprises.",
-    "title": "Enterprise Development Programs in Africa | Credence Africa",
-    "description": "Accelerators, incubators, fellowships, supplier development and growth advisory for institutions, SMEs, cooperatives and entrepreneurs in Kenya and Africa.",
-    "hero": {
-      "title": "Credence Enterprise Development",
-      "tagline": "Enterprise Transformation and Growth",
-      "intro": "We develop and implement accelerators, incubators and fellowships, supplier development programs and enterprise readiness and growth interventions. Our approach combines practical business advisory, structured enterprise programs, mentorship and implementation support.",
-      "crumbs": [
-        {
-          "label": "Services",
-          "href": "/services"
-        },
-        {
-          "label": "Credence Enterprise Development"
-        }
-      ],
-      "btn1": {
-        "label": "Discuss an enterprise program",
-        "href": "/consult?consult=enterprise-development"
-      },
-      "btn2": {
-        "label": "See our packaged solutions",
-        "href": "#solutions"
-      }
-    },
-    "sections": [
+    name: "Credence Enterprise Development",
+    label: "Enterprise Growth",
+    card: "Design enterprise support programs, accelerators, incubators and fellowships; develop business models, suppliers, management capability and commercial growth. We also support SACCOs and cooperatives to grow.",
+    consult: "enterprise",
+    title: "Enterprise Development Programs Kenya | Credence Africa",
+    description: "Deliver enterprise development programs, accelerators, incubators, fellowships and supplier development. Support SME growth, capital and market readiness.",
+    h1: "Enterprise Development Programs in Kenya and Africa",
+    intro: "Credence Africa develops and delivers enterprise and entrepreneurship support programs, accelerators, incubators, fellowships and supplier development initiatives. Companies, investors and development partners commission structured interventions that help entrepreneurs and business leaders improve operations, commercialise ideas, access investment and markets and scale competitive enterprises.",
+    heroButtons: [
+      { label: "Commission an Enterprise Program", href: consultHref("enterprise") },
+      { label: "Explore Enterprise Products", href: "#products" },
+    ],
+    groups: [
       {
-        "type": "statement",
-        "lead": "We help investee and portfolio companies, SMEs, businesses, entrepreneurs, business leaders, cooperatives and social enterprises improve performance, build viable business models, commercialise ideas, develop competitive products and services, access markets and grow."
-      },
-      {
-        "type": "split",
-        "h2": "Who we work with",
-        "paras": [
-          "Credence Enterprise Development works with corporates, investors, financial institutions, development finance institutions, foundations, corporate foundations, development agencies and business associations seeking to design and deliver enterprise and entrepreneurship support programs."
+        h3: "Enterprise Support and Entrepreneurship Programs",
+        rows: [
+          {
+            id: "enterprise-impact-program",
+            t: "Enterprise Impact Program",
+            d: "Enterprise Programs",
+            b: "Design and deliver enterprise support programs around identified market, management and financing barriers. Recruit participants, diagnose business needs, implement targeted support, coordinate mentors and partners and report progress against agreed outcomes.",
+          },
+          {
+            id: "enterprise-launchpad",
+            t: "Enterprise Launchpad",
+            d: "Business Incubation",
+            b: "Help founders validate a business model, test demand, develop products, establish operating and commercial systems and prepare for launch through structured incubation, coaching and market testing.",
+          },
+          {
+            id: "business-leadership-fellowship",
+            t: "Business Leadership Fellowship",
+            d: "Entrepreneur Leadership",
+            b: "Develop fellowships for business owners and leaders combining practical business learning, mentorship, peer exchange, commercial problem solving and an enterprise growth agenda.",
+          },
+          {
+            id: "investment-ready-accelerator",
+            t: "Investment Ready Accelerator",
+            d: "Capital Readiness",
+            b: "Run cohorts for businesses preparing for investment or scale. Diagnose growth and financing barriers, build financial and business plans, strengthen management capability and coordinate relevant market and investor introductions.",
+          },
         ],
-        "chips": [
-          {
-            "label": "Nonprofits and Development Organisations",
-            "href": "/who-we-work-with/non-profits"
-          },
-          {
-            "label": "Corporations",
-            "href": "/who-we-work-with/corporations"
-          },
-          {
-            "label": "Growth-Stage SMEs and Enterprises",
-            "href": "/who-we-work-with/growth-stage-smes"
-          },
-          {
-            "label": "Startups and Innovators",
-            "href": "/who-we-work-with/startups-and-innovators"
-          },
-          {
-            "label": "Cooperatives",
-            "href": "/who-we-work-with/cooperatives"
-          }
-        ]
       },
       {
-        "type": "ledger",
-        "id": "services",
-        "h2": "Our services",
-        "groups": [
+        h3: "Supplier and Business Growth",
+        rows: [
           {
-            "rows": [
-              {
-                "id": "enterprise-and-entrepreneurship-support-programs",
-                "t": "Enterprise and entrepreneurship support programs",
-                "paras": [
-                  "We work with institutional clients to design, manage and deliver enterprise support programs that address the practical constraints facing entrepreneurs and businesses. We support private sector development, entrepreneurial innovation ecosystems, economic inclusion and sustainable livelihoods, including programs for agricultural market systems, women and youth economic empowerment and inclusive enterprise participation."
-                ],
-                "points": [
-                  "Enterprise needs and ecosystem assessment, program design, target participant profiles, recruitment and selection, enterprise diagnostics, individual growth plans and intervention design.",
-                  "Training, business advisory, coaching, mentoring, technical assistance, implementation coordination, partner and resource mobilisation, participant progression and program results measurement.",
-                  "Design of programs for SMEs, cooperatives, social enterprises, early stage and growing businesses, women and youth owned enterprises, supplier development, climate resilient enterprises and inclusive livelihoods through enterprise and income generation."
-                ]
-              },
-              {
-                "id": "incubators-accelerators-and-fellowships",
-                "t": "Incubators, accelerators and fellowships",
-                "paras": [
-                  "We design and deliver structured entrepreneurship incubators, business accelerators and business leadership fellowships. We combine enterprise diagnostics, practical learning, mentorship, peer networks and ongoing advisory support."
-                ],
-                "points": [
-                  "Incubation programs covering idea and opportunity assessment, customer discovery, business model development, commercial validation, early product and service development and market testing.",
-                  "Acceleration programs covering growth strategy, operational readiness, financial readiness, commercial performance, market and investor linkages, implementation milestones and business growth.",
-                  "Entrepreneurship and business leadership fellowships covering practical business capabilities, leadership development, mentorship, professional networks, growth planning and measurable progress."
-                ]
-              },
-              {
-                "id": "business-growth-and-expansion",
-                "t": "Business growth and expansion",
-                "paras": [
-                  "We help established and growing enterprises identify and execute growth opportunities, strengthen business performance and expand into new customer segments and markets."
-                ],
-                "points": [
-                  "Growth and scale diagnostics, business strategy, strategic planning, expansion priorities, customer and channel development, market positioning, revenue growth, commercial partnerships and implementation plans.",
-                  "Performance review, financial and operational resource requirements, expansion readiness, management indicators and progress monitoring."
-                ]
-              },
-              {
-                "id": "business-model-development-and-commercialisation",
-                "t": "Business model development and commercialisation",
-                "paras": [
-                  "We support entrepreneurs and businesses to turn ideas, knowledge, products and services into commercially viable propositions."
-                ],
-                "points": [
-                  "Business model design and validation, customer needs, value proposition, commercial feasibility, competitive positioning, pricing, unit economics, revenue models, business plans and commercial launch strategy.",
-                  "Commercialisation strategy, product and service development, market validation, customer acquisition and market access planning."
-                ]
-              },
-              {
-                "id": "product-and-service-innovation",
-                "t": "Product and service innovation",
-                "paras": [
-                  "We support businesses developing new products and services or improving existing propositions in response to customer needs and market opportunities."
-                ],
-                "points": [
-                  "Product and service design, customer research, opportunity assessment, product testing and commercial validation, product positioning, pricing models, launch planning and implementation support."
-                ]
-              },
-              {
-                "id": "enterprise-performance-operational-capability-and-resilience",
-                "t": "Enterprise performance, operational capability and resilience",
-                "paras": [
-                  "We help businesses improve their commercial and institutional capabilities so they are better equipped to operate, grow and manage change."
-                ],
-                "points": [
-                  "Financial management, commercial performance, operating models, processes, organisational efficiency, management systems, performance indicators, cost and revenue analysis, governance and enterprise resilience.",
-                  "Business process and operating improvement, formalisation coordination, leadership and management capability and practical implementation support."
-                ]
-              },
-              {
-                "id": "supplier-development-cooperative-enterprise-development-and-market-readiness",
-                "t": "Supplier development, cooperative enterprise development and market readiness",
-                "paras": [
-                  "We help corporates, investors, institutions and enterprises develop stronger local supply chains, develop cooperative enterprises and improve participation in markets. Our supplier and cooperative programs address value chain development, financial inclusion, access to markets and sustainable, climate resilient enterprise growth."
-                ],
-                "points": [
-                  "Supplier assessment, procurement readiness, qualification requirements, capability development, commercial linkages and supply chain participation.",
-                  "Cooperative enterprise strategy, member value proposition, product and service development, commercial performance, governance, market linkages and growth strategies.",
-                  "Enterprise investment and market readiness, support to prepare for capital access, buyer and investor linkages, value chain participation, commercial partnerships and program outcome tracking."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "solutions",
-        "dark": true,
-        "h2": "Our packaged solutions",
-        "groups": [
+            id: "supplier-growth-program",
+            t: "Supplier Growth Program",
+            d: "Local Suppliers",
+            b: "Identify, diagnose and develop suppliers able to meet institutional and corporate requirements. Strengthen production, standards, procurement readiness and commercial linkages with potential buyers.",
+          },
           {
-            "rows": [
-              {
-                "id": "enterprise-impact-program",
-                "t": "Enterprise Impact Program",
-                "paras": [
-                  "A designed and delivered enterprise support program for development institutions, foundations, corporates, investors and sector networks. We assess needs, design targeted interventions, recruit participants, deliver advisory and coaching, support implementation and report progress."
-                ]
-              },
-              {
-                "id": "enterprise-launchpad",
-                "t": "Enterprise Launchpad",
-                "paras": [
-                  "Structured programs for early stage entrepreneurs and growth enterprises, bringing together business model validation, product development, coaching, market testing, financial and investment readiness and enterprise growth support."
-                ]
-              },
-              {
-                "id": "business-leadership-fellowship",
-                "t": "Business Leadership Fellowship",
-                "paras": [
-                  "Design and delivery of fellowships for entrepreneurs and business leaders, combining practical learning, mentoring, peer networks and support for enterprise growth and leadership development."
-                ]
-              },
-              {
-                "id": "investment-ready-accelerator",
-                "t": "Investment Ready Accelerator",
-                "paras": [
-                  "Structured support for enterprise cohorts preparing to grow, access markets and raise capital. We combine business diagnostics, growth advisory, financial readiness, coaching and appropriate market or investor introductions."
-                ]
-              },
-              {
-                "id": "supplier-growth-program",
-                "t": "Supplier Growth Program",
-                "paras": [
-                  "Support for institutions and corporates developing qualified local suppliers. We assess supplier capabilities, address readiness gaps, support procurement participation and strengthen commercial linkages."
-                ]
-              },
-              {
-                "id": "growth-blueprint",
-                "t": "Growth Blueprint",
-                "paras": [
-                  "A business growth assessment and practical expansion strategy covering commercial opportunities, performance, operating requirements, financial resources and implementation priorities."
-                ]
-              },
-              {
-                "id": "commercialisation-lab",
-                "t": "Commercialisation Lab",
-                "paras": [
-                  "Support for founders and enterprises to develop viable business models, validate demand, define pricing, strengthen revenue strategies and commercialise products or services."
-                ]
-              },
-              {
-                "id": "product-innovation-lab",
-                "t": "Product Innovation Lab",
-                "paras": [
-                  "Development and assessment of new products and services, customer needs, commercial viability, positioning and launch arrangements."
-                ]
-              },
-              {
-                "id": "enterprise-performance-program",
-                "t": "Enterprise Performance Program",
-                "paras": [
-                  "Assessment of operating models, business processes, management systems and performance barriers, with practical improvement plans and implementation support."
-                ]
-              },
-              {
-                "id": "cooperative-growth-program",
-                "t": "Cooperative Growth Program",
-                "paras": [
-                  "Support for cooperatives seeking to improve member value, develop products and services, strengthen governance and operations, create commercial opportunities and grow."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "split",
-        "h2": "Related services",
-        "paras": [
-          "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
+            id: "growth-blueprint",
+            t: "Growth Blueprint",
+            d: "Growth Planning",
+            b: "Identify the commercial opportunities, markets, operating improvements and capital required to grow a business. Develop a practical expansion agenda with responsibilities, resources and performance measures.",
+          },
+          {
+            id: "commercialisation-lab",
+            t: "Commercialisation Lab",
+            d: "Business Commercialisation",
+            b: "Test customer needs and demand, validate business models, refine pricing and revenue strategies and prepare products or services for commercial launch.",
+          },
+          {
+            id: "product-innovation-lab",
+            t: "Product Innovation Lab",
+            d: "Product Innovation",
+            b: "Improve or develop a product or service using customer evidence, feasibility assessment, commercial testing, positioning and launch planning.",
+          },
+          {
+            id: "enterprise-performance-program",
+            t: "Enterprise Performance Program",
+            d: "Operating Performance",
+            b: "Assess operating models, systems, management practices and performance bottlenecks. Develop a practical plan to improve productivity, resilience and commercial performance.",
+          },
         ],
-        "chips": [
-          {
-            "label": "Credence Capital and Investment",
-            "href": "/services/capital-raising"
-          },
-          {
-            "label": "Credence Markets",
-            "href": "/services/trade-growth"
-          },
-          {
-            "label": "Credence Intelligence",
-            "href": "/services/research"
-          },
-          {
-            "label": "Corporate training with Credence Institute",
-            "href": "https://www.credenceinstitute.ac/corporate-training"
-          }
-        ]
       },
       {
-        "type": "cta",
-        "h2": "Discuss an enterprise program",
-        "p": "Tell us who the program or business serves, where it operates and the outcomes you need.",
-        "links": [
+        h3: "Cooperative Development",
+        rows: [
           {
-            "label": "Book a consultation",
-            "href": "/consult?consult=enterprise-development"
+            id: "cooperative-growth-program",
+            t: "Cooperative Growth Program",
+            d: "Cooperative Growth",
+            b: "Help SACCOs and cooperatives improve member value, product and service design, financing capability, governance, market linkages and commercial growth.",
           },
           {
-            "label": "Email connect@credence.africa",
-            "href": "mailto:connect@credence.africa"
-          }
-        ]
-      }
-    ]
+            id: "cooperatives-leadership-academy",
+            t: "Cooperatives Leadership Academy",
+            d: "Cooperative Leadership Training",
+            b: "A specialist professional education and leadership offering through Credence Institute for SACCO and cooperative boards, executives and departmental leaders. Programs strengthen governance, leadership, enterprise performance, capital mobilisation and institutional capability.",
+            links: [
+              { label: "Explore Cooperatives Leadership Academy", href: "https://www.credenceinstitute.ac/pathways/cooperatives-leadership-academy" },
+            ],
+          },
+        ],
+      },
+    ],
+    services: [
+      {
+        id: "enterprise-and-entrepreneurship-support-programs",
+        t: "Enterprise and entrepreneurship support programs",
+        b: "Commission enterprise support and entrepreneurship programs for a specific group of businesses. Define outcomes and participant criteria, conduct business diagnostics, develop growth plans, coordinate technical assistance, mentors and commercial connections, monitor progress and report measurable results.",
+      },
+      {
+        id: "incubators-accelerators-and-fellowships",
+        t: "Incubators, accelerators and fellowships",
+        b: "Develop and deliver incubators, accelerators and business leadership fellowships for founders and entrepreneurs. Combine practical learning, business advisory, mentoring, peer networks, demand testing and implementation support around participant needs, with relevant market and financing pathways.",
+      },
+      {
+        id: "business-growth-and-expansion",
+        t: "Business growth and expansion",
+        b: "Assess the growth opportunities, business model, operating requirements and investment needed to expand. Develop a prioritised growth plan that covers customer acquisition, market entry, capital, commercial relationships, management systems and performance tracking.",
+      },
+      {
+        id: "business-model-development-and-commercialisation",
+        t: "Business model development and commercialisation",
+        b: "Build commercially viable business models and take promising ideas, intellectual property, products and services to market. Test demand, define customer profiles, pricing and revenue models, assess costs and channels and prepare practical market launch and commercialisation plans.",
+      },
+      {
+        id: "product-and-service-innovation",
+        t: "Product and service innovation",
+        b: "Use evidence about customer needs and market opportunities to develop or improve products and services. Assess feasibility, operating requirements, competitive positioning, costs, pricing and value proposition, test with prospective users and prepare a launch plan.",
+      },
+      {
+        id: "enterprise-performance-operational-capability-and-resilience",
+        t: "Enterprise performance, operational capability and resilience",
+        b: "Diagnose operating and management barriers that affect productivity, commercial performance and resilience. Strengthen systems, processes, management reporting, service delivery and capacity to pursue growth and manage changing market conditions.",
+      },
+      {
+        id: "supplier-development-cooperative-enterprise-development-and-market-readiness",
+        t: "Supplier development, cooperative enterprise development and market readiness",
+        b: "Develop capable local suppliers and cooperative enterprises. Support supplier qualification, procurement readiness, market linkages, product and service development, member value, business governance and enterprise growth. The Cooperatives Leadership Academy at Credence Institute builds the management and governance capability needed to implement these improvements.",
+      },
+    ],
+    who: "Corporates, foundations, DFIs, banks and other financial institutions, investors, portfolio companies, development agencies, NGOs, industry associations, entrepreneurs, SMEs, SACCOs, cooperatives and business leaders.",
+    approach: "Enterprise support programs deliver value when they address the actual barriers to business performance. Diagnostics, targeted management support, commercial linkages and capital readiness are built into the program, with a clear view of participant outcomes such as sales, new markets, contracts, income and jobs.",
+    connected: "Credence Capital and Investment develops financing readiness and capital mobilisation; Credence Markets supports buyer and supplier linkages; Credence Intelligence researches program outcomes. Credence Institute delivers professional learning, executive education and Cooperatives Leadership Academy programs. Credence Engage convenes enterprise showcases, business forums and stakeholder events.",
+    connectedLinks: [
+      { label: "Entrepreneurship Academy", href: "https://www.credenceinstitute.ac/pathways/entrepreneurship-academy" },
+      { label: "Cooperatives Leadership Academy", href: "https://www.credenceinstitute.ac/pathways/cooperatives-leadership-academy" },
+      { label: "Executive Education and Leadership", href: "https://www.credenceinstitute.ac/pathways/executive-education-and-leadership-academy" },
+      { label: "Exhibitions and Expos", href: "https://www.credenceengage.com/services/exhibitions-expos" },
+    ],
+    faqs: [
+      {
+        q: "Do you design and implement enterprise development programs in Kenya?",
+        a: "Yes. Enterprise Impact Program covers program design, participant recruitment, assessments, coaching, technical assistance, partner coordination, implementation and results measurement.",
+      },
+      {
+        q: "Can you run an accelerator or incubator for a corporate or development partner?",
+        a: "Enterprise Launchpad and Investment Ready Accelerator are designed around enterprise stage, intended outcomes, funding needs and market readiness.",
+      },
+      {
+        q: "Do you work with established businesses?",
+        a: "Growth Blueprint, Commercialisation Lab, Product Innovation Lab and Enterprise Performance Program support established businesses and portfolio companies seeking practical growth and operational improvement.",
+      },
+      {
+        q: "Do you support SACCO and cooperative growth?",
+        a: "Cooperative Growth Program helps SACCOs and cooperatives develop products, improve member value, strengthen operations and expand markets. Cooperatives Leadership Academy complements this through leadership and governance training.",
+      },
+      {
+        q: "Can programs connect participants to finance and markets?",
+        a: "Yes. Appropriate capital readiness, buyer and supplier linkages and investment or trade work can be included in the program design through the complementary Credence practices.",
+      },
+    ],
+    closing: "Develop an enterprise program or business growth mandate with clear commercial outcomes.",
+    closingButtons: [
+      { label: "Commission an Enterprise Program", href: consultHref("enterprise") },
+    ],
   },
-  "research": {
-    "name": "Credence Intelligence",
-    "tagline": "Research and Market Intelligence",
-    "summary": "We provide research and market intelligence, sector and investment research, political and regulatory intelligence, feasibility studies, market assessments, data analysis, monitoring and evaluation and impact research to inform business, investment, policy and institutional decisions in Kenya and Africa. Our intelligence includes political economy, country and geopolitical risk, legislative and parliamentary developments and sector and trade intelligence. Our owned intelligence products provide recurring access to market, sector, investment and policy research, data and opportunity information.",
-    "title": "Research and Market Intelligence in Africa | Credence Africa",
-    "description": "Market research, investment and policy intelligence, feasibility studies, impact research and data products for decisions in Kenya and across Africa.",
-    "hero": {
-      "title": "Credence Intelligence",
-      "tagline": "Research and Market Intelligence",
-      "intro": "Credence Intelligence is our research and market intelligence practice. We provide business leaders, investors, policymakers and institutions with evidence to understand markets, assess commercial opportunities, manage exposure, develop strategy and evaluate performance.",
-      "crumbs": [
-        {
-          "label": "Services",
-          "href": "/services"
-        },
-        {
-          "label": "Credence Intelligence"
-        }
-      ],
-      "btn1": {
-        "label": "Commission research",
-        "href": "/consult?consult=research"
-      },
-      "btn2": {
-        "label": "See our intelligence products",
-        "href": "#solutions"
-      }
-    },
-    "sections": [
+  research: {
+    name: "Credence Intelligence",
+    label: "Market Intelligence",
+    card: "Commission market and investment research, sector reports, policy monitoring, feasibility studies, program evaluation and recurring intelligence products.",
+    consult: "research",
+    title: "Market Research & Intelligence Kenya | Credence Africa",
+    description: "Commission market research, sector and investment intelligence, policy monitoring, feasibility studies or evaluation in Kenya and African markets.",
+    h1: "Market Research and Intelligence in Kenya and Africa",
+    intro: "Credence Intelligence by Credence Africa turns research, data and analysis into defined products for businesses, investors and institutions. You can commission research, order reports and data or subscribe to our intelligence products. Our work covers capital markets, financial sectors, market access, trade, policy and regulation, enterprise growth and development outcomes. Kenya is our research base. For any other market, we agree the coverage and sources before work starts.",
+    heroButtons: [
+      { label: "Commission Research", href: consultHref("research") },
+      { label: "Explore Intelligence Products", href: "#products" },
+    ],
+    leads: ["credence-policy-and-markets", "credence-financing-sector", "entrepreneur-perspectives", "africa-intel-kenya"],
+    groups: [
       {
-        "type": "statement",
-        "lead": "Our owned intelligence products provide recurring access to market, sector, investment and policy research, data and opportunity information.",
-        "rest": "Our intelligence includes political economy, country and geopolitical risk, legislative and parliamentary developments and sector and trade intelligence."
-      },
-      {
-        "type": "split",
-        "h2": "Who we work with",
-        "paras": [
-          "We work primarily with institutional investors, fund managers, development finance institutions, corporates, private enterprises, development agencies, foundations, industry associations, NGOs and program implementers seeking evidence and intelligence to inform important decisions. We undertake selected public institution research assignments where they advance investment, enterprise, trade or development outcomes."
+        h3: "Our Research Collections",
+        rows: [
+          {
+            id: "credence-policy-and-markets",
+            t: "Credence Policy and Markets",
+            d: "Policy Intelligence",
+            b: "Follow policy, legislation, political economy, regulation, economic conditions and changes affecting markets. The collection includes policy alerts, reports and research on barriers to investment, trade and enterprise.",
+          },
+          {
+            id: "credence-financing-sector",
+            t: "Credence Financing Sector",
+            d: "Capital and Finance",
+            b: "Explore banking, fintech, payments, insurance, cooperative finance, private markets, capital raising, institutional investment and capital markets in Kenya and African markets. Research focuses on financing conditions, products, regulation, capital providers and investment opportunities.",
+          },
+          {
+            id: "entrepreneur-perspectives",
+            t: "Entrepreneur Perspectives",
+            d: "Growing and Scaling",
+            b: "Understand how African enterprises start, trade, access capital, innovate, enter markets and scale. Research covers entrepreneurship, growth pathways, commercialisation, value chains and cooperative enterprise. Explore corresponding founder conversations and enterprise features on Credible Perspectives.",
+            links: [
+              { label: "Explore Credible Perspectives", href: "https://perspectives.credence.africa/" },
+            ],
+          },
         ],
-        "chips": [
-          {
-            "label": "Investors and Capital Platforms",
-            "href": "/who-we-work-with/investors-and-capital-platforms"
-          },
-          {
-            "label": "Corporations",
-            "href": "/who-we-work-with/corporations"
-          },
-          {
-            "label": "Nonprofits and Development Organisations",
-            "href": "/who-we-work-with/non-profits"
-          },
-          {
-            "label": "Industry Associations and Ecosystem Actors",
-            "href": "/who-we-work-with/industry-associations"
-          }
-        ]
       },
       {
-        "type": "ledger",
-        "id": "services",
-        "h2": "Our services",
-        "groups": [
+        h3: "Shared Research, Publications and Intelligence",
+        rows: [
           {
-            "rows": [
-              {
-                "id": "capital-markets-and-investment-intelligence",
-                "t": "Capital markets and investment intelligence",
-                "paras": [
-                  "We provide investors, financial institutions, fund managers and investment promotion institutions with evidence to support capital deployment, investment strategy and opportunity assessment. Our research also covers financial services investment, international financial institutions, development finance, private capital mobilisation, the financial and regulatory environment and opportunities for investment in African SMEs. An Investor Sector Screen provides a scoped company landscape and shortlist against the investor's screening criteria."
-                ],
-                "points": [
-                  "Country and investment climate intelligence, capital markets and funding landscape research, investment opportunity mapping, sector and market intelligence, commercial opportunity analysis and investment research.",
-                  "Investment pipeline research, sector profiles, investor mandate relevant evidence, investment decision briefs, market and commercial due diligence research and analysis of financing conditions."
-                ]
-              },
-              {
-                "id": "market-sector-and-competitive-intelligence",
-                "t": "Market, sector and competitive intelligence",
-                "paras": [
-                  "We help business leaders and institutions understand markets, demand, industry structure and commercial opportunities. We produce trade information and research on market linkages, export potential, international market development, regional integration, market access and barriers to trade. Clients may commission a Focused Market Scan for a defined commercial question or a Market Entry Study for a more detailed assessment."
-                ],
-                "points": [
-                  "Market sizing and market research, sector and industry analysis, competitor and customer analysis, market trends, consumer and enterprise behaviour, demand assessment and value chain mapping.",
-                  "Market entry, trade and expansion research, supplier and buyer landscape research, enterprise needs assessments, commercial opportunity studies and executive intelligence reports."
-                ]
-              },
-              {
-                "id": "political-public-policy-economic-and-regulatory-intelligence",
-                "t": "Political, public policy, economic and regulatory intelligence",
-                "paras": [
-                  "We monitor changes in the policy, political, regulatory and economic environment and explain the implications for businesses, sectors, investors and institutions. Our political intelligence reports cover political economy analysis, country and geopolitical risk, legislative and parliamentary monitoring, regulatory horizon scanning, stakeholder and power mapping, policy foresight, political scenario planning and regulatory scenario analysis."
-                ],
-                "points": [
-                  "Political, legislative, regulatory and policy monitoring, national and county government developments, economic trends, emerging commercial risks, policy and regulatory exposure and executive alerts and briefings.",
-                  "Public policy research, legal and regulatory landscape analysis, investment climate research, sector policy assessment, business environment evidence and research supporting advocacy and institutional reform."
-                ]
-              },
-              {
-                "id": "commissioned-research-feasibility-and-market-assessments",
-                "t": "Commissioned research, feasibility and market assessments",
-                "paras": [
-                  "We undertake research assignments tailored to the decisions or evidence needs of a client. We also carry out economic impact assessments of legislation, regulatory impact assessments, policy effectiveness studies, institutional and development ecosystem research and evidence reviews for program and reform design."
-                ],
-                "points": [
-                  "Research design and methodology, desk research, surveys, interviews, stakeholder consultations, data collection and analysis, qualitative and quantitative research, validation and synthesis of findings.",
-                  "Feasibility studies, market and project assessments, commercial viability research, enterprise needs assessments, sector and value chain studies and research informing program and investment design."
-                ]
-              },
-              {
-                "id": "monitoring-evaluation-learning-and-impact-research",
-                "t": "Monitoring, evaluation, learning and impact research",
-                "paras": [
-                  "We help development institutions, investors, foundations, corporates and implementers understand project, investment and program performance and the outcomes achieved. We assess development, policy and market systems interventions using evidence of changes in firm capability, investment and capital mobilisation, trade facilitation, market access, income generation and employment, with attribution and limitations made clear."
-                ],
-                "points": [
-                  "Baseline and endline research, monitoring and results frameworks, indicator design, data collection, beneficiary and enterprise assessments, performance evaluations, impact research and learning reports.",
-                  "Tracking investment, financing, enterprise growth, trade, market access, policy implementation, jobs and income outcomes, supported by defined evidence sources and appropriate methods."
-                ]
-              },
-              {
-                "id": "data-products-publications-and-intelligence-subscriptions",
-                "t": "Data products, publications and intelligence subscriptions",
-                "paras": [
-                  "We develop bespoke intelligence desks, recurring research and data services for institutions and business leaders requiring evidence specific to their operating environment. We agree the monitoring questions, geographic and sector coverage, delivery schedule and review requirements. Our Institutional Intelligence Desk supplies client specific briefings and analysis; our standard intelligence subscriptions and publications are listed separately as products."
-                ],
-                "points": [
-                  "Commissioned executive briefings, sector monitoring, regulatory alerts, bespoke dashboards, research datasets, company mapping and business and investment opportunity tracking.",
-                  "Clear research scope, source documentation, verification of available information, methodology, coverage, update cadence and material assumptions and limitations, subject to applicable data and usage rights."
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "solutions",
-        "dark": true,
-        "h2": "Our intelligence products",
-        "paras": [
-          "We develop owned, repeatable knowledge and data products for investors, businesses and institutions that need continuing access to evidence on African markets. These products are distributed as standard publications, defined subscriptions or data collections, with coverage, frequency, methodology and access specified for each release. Bespoke studies, feasibility assessments and evaluations remain commissioned research services."
+            id: "africa-intel-kenya",
+            t: "Africa Intel Kenya",
+            d: "Monthly Intelligence",
+            b: "A shared monthly intelligence edition covering enterprise finance, market entry, trade and a rotating sector module, organised through the three research collections. Request a sample edition or an institutional subscription. The three-month Quarterly Intelligence Pilot is an access term of Africa Intel, not a separate publication.",
+            buttons: [
+              { label: "Request a subscription", href: consultHref("research", "Africa Intel Kenya") },
+            ],
+          },
+          {
+            id: "credence-intelligence-briefs",
+            t: "Credence Intelligence Briefs",
+            d: "Executive Intelligence",
+            b: "Request a concise decision brief on a defined market, policy, investment or sector question. Receive the relevant evidence, implications, material gaps and practical questions for management.",
+          },
+          {
+            id: "credence-sector-reports",
+            t: "Credence Sector Reports",
+            d: "Sector Research",
+            b: "Order sector reports covering demand, market structure, value chains, competition, commercial economics, regulation and opportunities. Each available edition states its market, period and research method.",
+            buttons: [
+              { label: "Request to buy", href: consultHref("research", "Credence Sector Reports") },
+            ],
+          },
+          {
+            id: "credence-market-pulse",
+            t: "Credence Market Pulse",
+            d: "Market Signals",
+            b: "Follow changes in demand, competition, market conditions, business developments and trade across a defined geography. Product editions identify the signals monitored and their relevance to commercial decisions.",
+            buttons: [
+              { label: "Request a subscription", href: consultHref("research", "Credence Market Pulse") },
+            ],
+          },
+          {
+            id: "credence-policy-monitor",
+            t: "Credence Policy Monitor",
+            d: "Policy Monitoring",
+            b: "Follow national and county legislation, regulatory changes, public policy and political developments affecting investment, trade and businesses. Monitor the status, timing and likely commercial implications of each development.",
+            buttons: [
+              { label: "Request a subscription", href: consultHref("research", "Credence Policy Monitor") },
+            ],
+          },
+          {
+            id: "credence-capital-monitor",
+            t: "Credence Capital Monitor",
+            d: "Investment Intelligence",
+            b: "Track capital providers, investment activity, financing conditions, sector trends and opportunities. Coverage supports institutional research and investment committee decisions.",
+            buttons: [
+              { label: "Request a subscription", href: consultHref("research", "Credence Capital Monitor") },
+            ],
+          },
+          {
+            id: "credence-market-data",
+            t: "Credence Market Data",
+            d: "Market Data",
+            b: "Access curated datasets, industry directories, sector maps and evidence tables where available and licensed, with clear source dates, definitions and coverage.",
+            buttons: [
+              { label: "Request to buy", href: consultHref("research", "Credence Market Data") },
+            ],
+          },
+          {
+            id: "credence-opportunity-tracker",
+            t: "Credence Opportunity Tracker",
+            d: "Opportunity Intelligence",
+            b: "Track relevant investment, financing, procurement, trade, development funding and commercial opportunities, with source links, eligibility, dates and available information.",
+            buttons: [
+              { label: "Request a subscription", href: consultHref("research", "Credence Opportunity Tracker") },
+            ],
+          },
         ],
-        "groups": [
-          {
-            "rows": [
-              {
-                "id": "credence-intelligence-briefs",
-                "t": "Credence Intelligence Briefs",
-                "paras": [
-                  "Concise research led executive briefings on a defined market, sector, policy development or business issue, providing evidence, context and implications for decision makers."
-                ],
-                "links": [
-                  {
-                    "label": "Register for briefings",
-                    "href": "#briefings"
-                  }
-                ]
-              },
-              {
-                "id": "credence-sector-reports",
-                "t": "Credence Sector Reports",
-                "paras": [
-                  "In depth published sector intelligence on demand, market size, industry structure, companies, value chains, competition, regulation and investment or growth opportunities."
-                ]
-              },
-              {
-                "id": "credence-market-pulse",
-                "t": "Credence Market Pulse",
-                "paras": [
-                  "Subscription access to recurring market and business intelligence, tracking market trends, commercial developments, sector opportunities and material changes across the covered geographies."
-                ]
-              },
-              {
-                "id": "credence-policy-monitor",
-                "t": "Credence Policy Monitor",
-                "paras": [
-                  "Subscription access to political, legislative, parliamentary, county, policy and regulatory developments, with timely intelligence briefs and analysis of business implications."
-                ]
-              },
-              {
-                "id": "credence-capital-monitor",
-                "t": "Credence Capital Monitor",
-                "paras": [
-                  "A recurring investment and capital markets intelligence product covering investment activity, capital providers, financing conditions, sector opportunities and trends relevant to African investment mandates."
-                ]
-              },
-              {
-                "id": "credence-market-data",
-                "t": "Credence Market Data",
-                "paras": [
-                  "Curated datasets, industry and company directories, sector maps and data tables on defined markets, with documented sources, coverage and material limitations."
-                ]
-              },
-              {
-                "id": "credence-opportunity-tracker",
-                "t": "Credence Opportunity Tracker",
-                "paras": [
-                  "A maintained information product tracking relevant investment, enterprise financing, trade, procurement, development funding and commercial opportunities across defined sectors and markets. Each collection records source, eligibility or mandate criteria and available information."
-                ]
-              }
-            ]
-          }
-        ],
-        "note": "Approved public reports, research publications and selected findings are made available through Credible Insights. Research remains subject to the applicable source licences, client confidentiality, permissions and publication arrangements."
       },
       {
-        "type": "split",
-        "h2": "Related services",
-        "paras": [
-          "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
+        h3: "Commissioned Research and Intelligence Solutions",
+        rows: [
+          {
+            id: "focused-market-scan",
+            t: "Focused Market Scan",
+            d: "Decision Research",
+            b: "Resolve a defined market question before committing to a full study. Receive a bounded market and competitor overview, evidence table, decision memo and briefing.",
+          },
+          {
+            id: "market-entry-study-and-blueprint",
+            t: "Market Entry Study and Blueprint",
+            d: "Entry Evidence",
+            b: "Compare customer segments, channel options, costs, competitor position and service requirements. Receive an evidence-led market entry blueprint for the named market and audience.",
+          },
+          {
+            id: "trade-intelligence-brief",
+            t: "Trade Intelligence Brief",
+            d: "Trade Economics",
+            b: "Assess a defined product and origin-to-destination corridor, using trade flows, buyer and channel mapping, route costs, access conditions and commercial options.",
+          },
+          {
+            id: "investor-sector-screen",
+            t: "Investor Sector Screen",
+            d: "Investment Evidence",
+            b: "Map the company universe and industry conditions against a fund's investment thesis. Receive a sector assessment, evidence matrix, commercial risks and priority diligence questions.",
+          },
+          {
+            id: "customer-and-competitive-intelligence-study",
+            t: "Customer and Competitive Intelligence Study",
+            d: "Customer Insights",
+            b: "Examine a defined customer, competitor, pricing, procurement or operating decision with agreed data and interview scope. Receive comparison evidence, alternatives and recommended management actions.",
+          },
+          {
+            id: "policy-and-markets-briefing",
+            t: "Policy and Markets Briefing",
+            d: "Policy Analysis",
+            b: "Commission analysis of a defined legal, policy, regulatory, market or institutional question. Receive a status and date check, evidence synthesis, commercial implications, options and an executive briefing. Policy Alert and Policy Brief are shorter formats.",
+          },
+          {
+            id: "research-commission",
+            t: "Research Commission",
+            d: "Commissioned Research",
+            b: "Commission sector, feasibility, baseline, evaluation or policy research, with an agreed protocol, source and evidence collection, structured analysis, report and decision brief.",
+          },
+          {
+            id: "research-outsourcing-sprint",
+            t: "Research Outsourcing Sprint",
+            d: "Research Delivery",
+            b: "Engage a defined research work package for a consultancy, research organisation or development contractor. Commission desk evidence, interview synthesis, data analysis, survey support or a publication component.",
+          },
+          {
+            id: "data-and-evidence-sprint",
+            t: "Data and Evidence Sprint",
+            d: "Data Analysis",
+            b: "Turn a bounded dataset into usable evidence through cleaning, coding, quality checks, source documentation, analysis, a handover file and interpretation.",
+          },
+          {
+            id: "corporate-research-publication",
+            t: "Corporate Research Publication",
+            d: "Original Research",
+            b: "Commission a research-based corporate report or sector publication with a method, executive summary, reviewed charts and approved extracts. Sponsored work is disclosed and defined by agreed research and publication rights.",
+          },
+          {
+            id: "institutional-intelligence-desk",
+            t: "Institutional Intelligence Desk",
+            d: "Bespoke Intelligence",
+            b: "Set recurring coverage questions, geographies and reporting cadence for your management or investment team. Receive bespoke briefings, a dated change log, agreed questions and executive discussions.",
+          },
+          {
+            id: "report-licence",
+            t: "Report Licence",
+            d: "Licensed Publications",
+            b: "Request a cleared, completed report edition and licence appropriate to the team's intended use. Available reports identify their coverage, method and internal circulation terms.",
+            buttons: [
+              { label: "Request a licence", href: consultHref("research", "Report Licence") },
+            ],
+          },
+          {
+            id: "data-licence-and-api",
+            t: "Data Licence and API",
+            d: "Data Access",
+            b: "Request licensed, maintained data. Specify the required records, fields, refresh and usage rights. API access is not available yet. Register interest and future access will depend on dataset coverage and rights.",
+            buttons: [
+              { label: "Request a data licence", href: consultHref("research", "Data Licence") },
+              { label: "Register interest", href: consultHref("research", "API access") },
+            ],
+          },
         ],
-        "chips": [
-          {
-            "label": "Credence Capital and Investment",
-            "href": "/services/capital-raising"
-          },
-          {
-            "label": "Credence Public Affairs",
-            "href": "/services/public-affairs"
-          },
-          {
-            "label": "Credible Perspectives",
-            "href": "/services/credible-perspectives"
-          },
-          {
-            "label": "Report launches with Credence Engage",
-            "href": "https://www.credenceengage.com/services/book-report-launches"
-          }
-        ]
+      },
+    ],
+    services: [
+      {
+        id: "capital-markets-and-investment-intelligence",
+        t: "Capital markets and investment intelligence",
+        b: "Understand sectors, prospective investees and capital providers before an investment or financing decision. Research company universes, demand, industry economics, capital markets, investment criteria and financing conditions; map opportunities and evidence needed before diligence or capital allocation.",
       },
       {
-        "type": "cta",
-        "h2": "Commission research or intelligence",
-        "p": "Tell us the decision, the question and the market you need to understand.",
-        "links": [
-          {
-            "label": "Book a consultation",
-            "href": "/consult?consult=research"
-          },
-          {
-            "label": "Email connect@credence.africa",
-            "href": "mailto:connect@credence.africa"
-          }
-        ]
-      }
-    ]
+        id: "market-sector-and-competitive-intelligence",
+        t: "Market, sector and competitive intelligence",
+        b: "Commission market, sector, competitor and customer research. Analyse market size, demand, industry structure, pricing, value chains, competitors, channels, trade flows, suppliers and customer behaviour. Use findings to assess commercial viability, market entry and growth choices.",
+      },
+      {
+        id: "political-public-policy-economic-and-regulatory-intelligence",
+        t: "Political, public policy, economic and regulatory intelligence",
+        b: "Track national and county public policy, legislative, regulatory, political and economic developments. Prepare country risk, geopolitical and political economy analysis, stakeholder mapping, investment climate research and regulatory assessments that explain material commercial consequences.",
+      },
+      {
+        id: "commissioned-research-feasibility-and-market-assessments",
+        t: "Commissioned research, feasibility and market assessments",
+        b: "Commission feasibility studies, market assessments, economic and policy impact analysis, data collection and sector research against a defined question. Agree geography, population, source coverage and method; receive evidence, analysis, reports and actionable decision briefs.",
+      },
+      {
+        id: "monitoring-evaluation-learning-and-impact-research",
+        t: "Monitoring, evaluation, learning and impact research",
+        b: "Develop baselines, monitoring and evaluation frameworks, impact research, learning studies and delivery evidence for development, enterprise and investment programs. Document indicators, methods, assumptions and limitations; distinguish measured results from estimates and interpretation.",
+      },
+      {
+        id: "data-products-publications-and-intelligence-subscriptions",
+        t: "Data products, publications and intelligence subscriptions",
+        b: "Commission an intelligence desk or choose licensed reports and shared subscriptions on markets, policy, investment or enterprise. Credence Intelligence documents sources, coverage, refresh schedules and licence terms; public research may be published through Credible Perspectives.",
+      },
+    ],
+    who: "Investment teams, fund managers, banks, fintechs, corporate strategy and expansion teams, development agencies, foundations, DFIs, industry associations, NGOs and research organisations seeking evidence for a defined decision, publication or program.",
+    approach: "Before a company makes an investment, chooses a distributor or enters a new market, the information it needs must fit the decision. Credence Intelligence defines the question, geography, evidence, research method and deliverables. Published research identifies sources, dates, coverage and material limitations; commissioned research follows agreed confidentiality and publication terms.",
+    connected: "Credible Perspectives publishes cleared research and analysis for its editorial audiences. Credence Engage supports public report launches, business forums and research-led discussions. Credence Institute develops research and data capability. Capital and Investment, Public Affairs, Markets and Enterprise Development use commissioned intelligence to inform practical mandates.",
+    connectedLinks: [
+      { label: "Credible Perspectives", href: "https://perspectives.credence.africa/" },
+      { label: "Book and Report Launches", href: "https://www.credenceengage.com/services/book-report-launches" },
+      { label: "Conferences and Summits", href: "https://www.credenceengage.com/services/conferences-summits" },
+      { label: "Certified Data Analyst Professional", href: "https://www.credenceinstitute.ac/programs/certified-data-analyst-professional-cdap" },
+    ],
+    faqs: [
+      {
+        q: "What types of market research do you conduct?",
+        a: "Market entry, customer and competitor research, sector studies, trade intelligence, investment screening, feasibility research, primary research and policy and program studies are scoped around the decision and geography.",
+      },
+      {
+        q: "What is the difference between a commissioned study and a subscription?",
+        a: "A commissioned study answers a particular client question using agreed methods and deliverables. Shared publications and subscriptions provide defined coverage and edition access; the Institutional Intelligence Desk supports bespoke recurring needs.",
+      },
+      {
+        q: "What does Credence Policy and Markets cover?",
+        a: "Policy, legislative and regulatory developments, political economy, market conditions and the implications of reforms for investment, enterprises and trade, with the Credence Policy Monitor and commissioned Policy and Markets Briefing as distinct formats.",
+      },
+      {
+        q: "Do you research SACCOs, fintechs, capital markets and finance?",
+        a: "Credence Financing Sector covers financial and capital markets, banking, fintech, insurance, SACCOs, cooperative finance, enterprise capital and investment flows. Capital Monitor and relevant sector reports provide defined intelligence.",
+      },
+      {
+        q: "Can organisations commission and publish research with you?",
+        a: "Research Commissions and Corporate Research Publications include methodology, evidence and documented outputs. Credible Perspectives may publish cleared findings, with agreed rights and editorial or sponsor disclosure.",
+      },
+    ],
+    closing: "Commission a study, request a research publication or subscribe to an intelligence product.",
+    closingButtons: [
+      { label: "Commission Research", href: consultHref("research") },
+    ],
   },
   "credible-perspectives": {
-    "name": "Credible Perspectives",
-    "tagline": "Media and Publishing",
-    "summary": "We are an independent editorial and professional media platform exploring the people, businesses, institutions and decisions shaping African economies. Through Credible Insights, our podcast, magazine, newsletter, explainers and other original publications, we make business, finance, markets, policy and specialist expertise accessible and useful. Credible Perspectives Studio produces corporate podcasts, films, publications, strategic communications and in depth event media for businesses and institutions.",
-    "title": "Corporate Podcasts, Media and Publishing | Credible Perspectives",
-    "description": "Corporate podcasts, documentaries, explainers, event media and commissioned publications, with independent coverage of African business and public policy.",
-    "hero": {
-      "title": "Credible Perspectives",
-      "tagline": "Media and Publishing",
-      "intro": "Credible Perspectives is a business, economic and public policy media and publishing platform. Our vision is to make serious, practical knowledge about African economies, businesses and institutions more accessible to the people building, investing in and leading them.",
-      "crumbs": [
-        {
-          "label": "Services",
-          "href": "/services"
-        },
-        {
-          "label": "Credible Perspectives"
-        }
-      ],
-      "btn1": {
-        "label": "Commission a media project",
-        "href": "/consult?consult=perspectives"
-      },
-      "btn2": {
-        "label": "Read Credible Perspectives",
-        "href": "https://perspectives.credence.africa"
-      }
-    },
-    "sections": [
+    name: "Credible Perspectives",
+    label: "Media and Publishing",
+    card: "Explore original African business, finance and policy media; commission podcasts, publications, documentaries, executive interviews and event media.",
+    consult: "perspectives",
+    title: "Corporate Media Production Kenya | Credible Perspectives",
+    description: "Explore African business, finance and policy through articles, podcasts and publications. Commission corporate podcasts, films and conference media in Kenya.",
+    h1: "Corporate Media Production and Business Media in Kenya and Africa",
+    intro: "Credible Perspectives is an independent editorial and professional media platform by Credence Africa. Our vision is to make useful knowledge about African economies, businesses and institutions accessible to the people building, investing in and leading them. Original articles, interviews, explainers and publications explore how businesses grow, capital moves, markets function and public policy affects economic outcomes.",
+    heroButtons: [
+      { label: "Explore Credible Perspectives", href: "https://perspectives.credence.africa/" },
+      { label: "Commission a Studio Project", href: consultHref("perspectives") },
+    ],
+    productsTitle: "Our Editorial Products and Studios",
+    groups: [
       {
-        "type": "statement",
-        "lead": "We are interested in how money moves, how businesses are built and scaled, how markets function and how public policy shapes economic outcomes.",
-        "rest": "We examine business models, investment decisions, innovation, enterprise journeys, institutional performance, regulatory developments and the systems that determine whether people and businesses participate in economic opportunity. Our coverage starts in Kenya, extends across Africa and examines relevant international markets and relationships."
-      },
-      {
-        "type": "split",
-        "h2": "An independent editorial platform",
-        "paras": [
-          "We want African business leaders, innovators, researchers, investors and specialists to explain how their industries work, the decisions they make, the challenges they face and the opportunities they see, in their own voices and with the depth those subjects deserve.",
-          "Many of the people with the most useful knowledge of a sector spend their time operating businesses, conducting research or building institutions. We create space for their expertise through researched interviews, long form conversations, explanatory journalism, practical features, documentaries and publications. Our editorial work translates complex information into accessible, substantive content for CEOs, investors, managers, entrepreneurs, professionals, policymakers and informed audiences. Our principal coverage includes finance, investment, trade, enterprise, technology, health, mobility and public policy.",
-          "We combine research, editorial judgement, informed interviewing, storytelling and professional production. We examine evidence, identify sources, explain context and distinguish reported facts, personal experience and interpretation. We publish original work through our own editorial channels and retain editorial control over topics, reporting and contributor selection."
+        eb: "Independent editorial",
+        h3: "Credible Perspectives",
+        d: "Original Media",
+        links: [
+          { label: "Explore Credible Perspectives", href: "https://perspectives.credence.africa/" },
         ],
-        "compact": true
-      },
-      {
-        "type": "split",
-        "h2": "Credible Perspectives Studio",
-        "paras": [
-          "Credible Perspectives Studio is our commissioned media, communications and publishing practice. We work with corporate organisations, executive teams, communications and marketing teams, development institutions, professional associations and conference organisers seeking to explain their work, develop visible expertise, communicate with stakeholders and create lasting media assets.",
-          "Commissioned and sponsored material is distinguished from our independent editorial work and is produced under agreed terms for factual review, permissions, rights and publication."
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "services",
-        "h2": "Our services",
-        "groups": [
+        rows: [
           {
-            "rows": [
-              {
-                "id": "corporate-podcasts-executive-conversations-and-expert-visibility",
-                "t": "Corporate podcasts, executive conversations and expert visibility",
-                "paras": [
-                  "We develop and produce corporate podcasts, executive interview series and leadership conversations that help organisations communicate expertise, deepen understanding of their work and reach relevant decision makers. We also help business leaders and subject specialists develop substantive public profiles through thoughtful, researched interviews, commentary and professional content.",
-                  "Our production scope includes audience and editorial concept development, topic planning, research, guest preparation, scripting, hosting, filming, sound, editing, graphics, captions, trailers, full episodes and shorter edits for agreed distribution channels. We develop pilots, standalone features and continuing corporate media series."
-                ],
-                "links": [
-                  {
-                    "label": "Corporate podcasts",
-                    "href": "https://perspectives.credence.africa/services/corporate-media-production/corporate-podcasts"
-                  }
-                ]
-              },
-              {
-                "id": "explainers-and-educational-media",
-                "t": "Explainers and educational media",
-                "paras": [
-                  "We produce corporate videos, explainers and educational media that translate complex products, services, technical processes, research findings, financial concepts, regulations and policy developments into content suited to the intended audience. We combine source review, research, interview preparation, scripts, graphics, filming, editing and appropriate versions for the organisation's channels."
-                ],
-                "links": [
-                  {
-                    "label": "Corporate video",
-                    "href": "https://perspectives.credence.africa/services/corporate-media-production/corporate-video"
-                  }
-                ]
-              },
-              {
-                "id": "documentaries-impact-films-and-institutional-storytelling",
-                "t": "Documentaries, impact films and institutional storytelling",
-                "paras": [
-                  "We document business operations, enterprise and founder journeys, institutional programs, development outcomes and sector change through long form films and shorter documentary features. We develop the concept, research the subject, prepare and interview contributors, undertake field production and edit evidence led stories. We distinguish participant accounts from measured outcomes and agree consent, factual review and usage rights before release."
-                ],
-                "links": [
-                  {
-                    "label": "Commissioned documentaries",
-                    "href": "https://perspectives.credence.africa/services/corporate-media-production/commissioned-documentaries"
-                  }
-                ]
-              },
-              {
-                "id": "beyond-the-panel",
-                "t": "Beyond the Panel: Event Media and Business Conversations",
-                "paras": [
-                  "We extend the intellectual and commercial value of conferences, exhibitions, summits, investment forums, trade missions, industry roundtables and other business events. Speakers often have limited time within a keynote or panel to explain the decisions, technical questions and practical experience that would be valuable to delegates. Beyond the Panel gives selected keynote speakers, panelists and subject experts time for substantive, researched interviews of typically 30 to 45 minutes, with extended conversations of up to one hour where appropriate.",
-                  "Working with Credence Engage and the event organiser, we design a dedicated interview and content program alongside the event agenda. We prepare questions based on each speaker's experience and topic, record conversations before, during or after the event and produce full interviews for agreed release before or after the event. The event's expertise becomes useful to audiences beyond the venue and continues to serve delegates after the conference ends.",
-                  "The program extends to delegates, investors, founders, buyers, sponsors, exhibitors and other invited participants. We capture their perspectives, business stories, sector expertise, innovations and commercial intentions. With consent, we produce short business introduction videos that enable relevant buyers, investors, partners and suppliers to discover one another, understand their business propositions and arrange follow up conversations.",
-                  "Credence Engage leads event planning, convening, delegate experience and business matchmaking as separately scoped. Credible Perspectives leads the editorial preparation, interviews and media production. The joint offering helps event organisers build an event content library, offer additional value to speakers and delegates, support commercial connections and give sponsors and exhibitors relevant, reusable media. Participation and publication follow agreed consent, confidentiality, sponsorship disclosure and rights arrangements.",
-                  "Event organisers may commission the following coverage as part of a tailored media program:"
-                ],
-                "points": [
-                  "Pre event speaker conversations, topic explainers, speaker profiles, program previews and enterprise or investor stories that build informed interest in the event.",
-                  "An on site interview studio for full length speaker and panelist conversations, delegate interviews, investor and founder conversations, exhibitor demonstrations and curated business introductions.",
-                  "Business connection profiles: concise videos introducing participating companies, their products, markets, investment interests or partnership needs, shared with relevant opted in participants or audiences.",
-                  "Event knowledge coverage: selected panel and keynote recordings, sector explainers, thematic summaries, expert exchanges, highlights and written insights that preserve the substance of the discussions.",
-                  "Sponsor and exhibitor media: clearly identified partner features, product demonstrations, client stories and interviews that explain the sponsor's contribution or the exhibitor's commercial proposition.",
-                  "Post event media library: full interviews, searchable or chaptered recordings where commissioned, transcripts, short social edits, thematic recap films, newsletters, editorial features and curated assets for continued business engagement."
-                ],
-                "links": [
-                  {
-                    "label": "Plan an event with Credence Engage",
-                    "href": "https://www.credenceengage.com/plan-your-event"
-                  }
-                ]
-              },
-              {
-                "id": "commissioned-corporate-publications",
-                "t": "Commissioned corporate publications",
-                "paras": [
-                  "We help organisations produce annual reports, corporate and industry magazines, program reports, stakeholder publications, thought leadership reports, branded newsletters, digital guides and other publications. We organise approved source material, interview contributors, develop editorial structure and content, edit, design and prepare agreed digital or print ready outputs. Original research is commissioned through Credence Intelligence where required."
-                ],
-                "links": [
-                  {
-                    "label": "Corporate publications",
-                    "href": "https://perspectives.credence.africa/services/commissioned-corporate-publications"
-                  }
-                ]
-              },
-              {
-                "id": "pr-media-and-corporate-communications",
-                "t": "PR, media and corporate communications",
-                "paras": [
-                  "We develop corporate communications, editorial content, media relations, executive thought leadership and communication programs around a defined audience and purpose. Our work includes communications planning, corporate narratives, executive interviews and articles, speeches, media materials, spokesperson preparation and targeted media outreach. Policy influence, regulatory engagement and crisis public affairs mandates are delivered with Credence Public Affairs when required."
-                ],
-                "links": [
-                  {
-                    "label": "Corporate communications",
-                    "href": "https://perspectives.credence.africa/services/pr-media-corporate-communications"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "ledger",
-        "id": "solutions",
-        "dark": true,
-        "h2": "Our editorial products",
-        "paras": [
-          "Our owned editorial products form a distinct publishing portfolio. They serve readers, viewers, listeners and professional audiences directly through our publishing channels, with free or paid access as specified for each publication or series. Corporate commissions remain Studio services."
+            id: "credible-insights",
+            t: "Credible Insights",
+            d: "Business Analysis",
+            b: "Read original articles, analysis, expert commentary, business stories and approved research from Credible Perspectives and Credence Intelligence. Follow the companies, markets, policies and decisions shaping African economies.",
+          },
+          {
+            id: "credible-perspectives-podcast",
+            t: "Credible Perspectives Podcast",
+            d: "Expert Conversations",
+            b: "Listen to and watch researched conversations with African business leaders, investors, founders, professionals and specialists. Explore Credible Business and Credible Cooperatives.",
+          },
+          {
+            id: "credible-perspectives-magazine",
+            t: "Credible Perspectives Magazine",
+            d: "Business Magazine",
+            b: "Register interest in the Credible Perspectives Magazine, which will carry thematic features, interviews, business profiles, case studies and sector analysis.",
+          },
+          {
+            id: "credible-perspectives-explainers",
+            t: "Credible Perspectives Explainers",
+            d: "Complexity Explained",
+            b: "Understand financial concepts, business systems, regulations, emerging technologies and sector developments through original written, audio and video explanations.",
+          },
+          {
+            id: "the-credible-dispatch",
+            t: "The Credible Dispatch",
+            d: "Editorial Newsletter",
+            b: "Register interest in The Credible Dispatch, our newsletter for readers following African markets and economic affairs.",
+          },
+          {
+            id: "credible-perspectives-documentaries",
+            t: "Credible Perspectives Documentaries",
+            d: "Business Stories",
+            b: "Register interest in our researched documentaries on enterprise journeys, sector change, institutions, innovation and the people behind them.",
+          },
+          {
+            id: "credible-perspectives-books-and-research-publications",
+            t: "Credible Perspectives Books and Research Publications",
+            d: "Knowledge Publications",
+            b: "Explore our digital books and practical guides and order research reports from Credence Intelligence. Credence Intelligence develops the research and Credible Perspectives publishes it for the public.",
+          },
         ],
-        "groups": [
-          {
-            "rows": [
-              {
-                "id": "credible-insights",
-                "t": "Credible Insights",
-                "paras": [
-                  "Our editorial and knowledge platform bringing together articles, analysis, business stories, expert commentary, sector insights and published research from Credible Perspectives and Credence Intelligence. Readers explore the issues, institutions, sectors and themes shaping African markets."
-                ],
-                "links": [
-                  {
-                    "label": "Read Credible Insights",
-                    "href": "https://perspectives.credence.africa/insights"
-                  }
-                ]
-              },
-              {
-                "id": "credible-perspectives-podcast",
-                "t": "Credible Perspectives Podcast",
-                "paras": [
-                  "Original audio and video conversations with business leaders, entrepreneurs, investors, researchers, practitioners and specialists. We explore how businesses and industries work, the decisions behind growth, finance and investment, public policy and economic development, with room for technical detail and practical experience. Series include Credible Business, Credible Cooperatives, Credible Women, Credible Experts and other subject focused conversations."
-                ],
-                "links": [
-                  {
-                    "label": "Listen to the podcasts",
-                    "href": "https://perspectives.credence.africa/podcasts"
-                  }
-                ]
-              },
-              {
-                "id": "credible-perspectives-magazine",
-                "t": "Credible Perspectives Magazine",
-                "paras": [
-                  "Thematic business and economic publications featuring original reporting, interviews, profiles, analysis, case studies and specialist perspectives. Each issue is organised around sectors, institutions or issues shaping enterprise, capital, trade, innovation and public policy."
-                ],
-                "links": [
-                  {
-                    "label": "Open the magazine",
-                    "href": "https://perspectives.credence.africa/magazine"
-                  }
-                ]
-              },
-              {
-                "id": "credible-perspectives-explainers",
-                "t": "Credible Perspectives Explainers",
-                "paras": [
-                  "Original research led written, audio and video explanations of financial concepts, business systems, market developments, technology, policy and regulation. We unpack how processes work and the practical implications for business leaders and professionals."
-                ]
-              },
-              {
-                "id": "the-credible-dispatch",
-                "t": "The Credible Dispatch: Credible Perspectives Newsletter",
-                "paras": [
-                  "A regular editorial briefing that brings together selected analysis, stories, interviews, market developments and relevant publications for readers following African business and economic affairs."
-                ],
-                "links": [
-                  {
-                    "label": "Read The Credible Dispatch",
-                    "href": "https://perspectives.credence.africa/dispatch"
-                  }
-                ]
-              },
-              {
-                "id": "credible-perspectives-documentaries",
-                "t": "Credible Perspectives Documentaries",
-                "paras": [
-                  "Original long form and short documentary features examining businesses, sectors, institutions, innovation and the people shaping economic development, with researched storytelling and evidence."
-                ],
-                "links": [
-                  {
-                    "label": "Watch the documentaries",
-                    "href": "https://perspectives.credence.africa/documentaries"
-                  }
-                ]
-              },
-              {
-                "id": "credible-perspectives-books-and-research-publications",
-                "t": "Credible Perspectives Books and Research Publications",
-                "paras": [
-                  "Original digital books, practical guides, thematic publications and selected research reports designed for professional learning and informed decision making. Credence Intelligence develops research and data products; Credible Perspectives provides the editorial publishing channel for approved public work."
-                ],
-                "links": [
-                  {
-                    "label": "Browse e-books",
-                    "href": "https://perspectives.credence.africa/ebooks"
-                  },
-                  {
-                    "label": "Browse reports",
-                    "href": "https://perspectives.credence.africa/reports"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
       },
       {
-        "type": "split",
-        "h2": "Related services",
-        "paras": [
-          "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
+        eb: "Commissioned and sponsored",
+        h3: "Credible Perspectives Studio",
+        d: "Create Media for Your Organisation",
+        b: "Commission researched corporate podcasts, executive interviews, explainers, documentaries and impact films, corporate publications and strategic communications. Studio develops the content plan, research, scripts, production, editing and agreed publishing assets around your audience and objectives.",
+        links: [
+          { label: "Commission Corporate Podcast Production", href: "https://perspectives.credence.africa/services/corporate-media-production/corporate-podcasts" },
         ],
-        "chips": [
+        rows: [
           {
-            "label": "Credence Intelligence",
-            "href": "/services/research"
+            id: "beyond-the-panel",
+            t: "Beyond the Panel",
+            d: "Event Media",
+            b: "Extend the benefits of conferences and business events with in-depth interviews of keynote speakers, panelists, delegates and exhibitors. Record 30 to 45 minute conversations, extended where useful and create B2B introductory videos, features and curated event content before and after the event.",
           },
-          {
-            "label": "Credence Public Affairs",
-            "href": "/services/public-affairs"
-          },
-          {
-            "label": "Conferences and summits with Credence Engage",
-            "href": "https://www.credenceengage.com/services/conferences-summits"
-          },
-          {
-            "label": "Read Credible Perspectives",
-            "href": "https://perspectives.credence.africa"
-          }
-        ]
+        ],
+      },
+    ],
+    services: [
+      {
+        id: "corporate-podcasts-executive-conversations-and-expert-visibility",
+        t: "Corporate podcasts, executive conversations and expert visibility",
+        b: "Create a corporate podcast, executive interview series or expert visibility program designed around your audience and institutional objectives. Studio develops the format, research, guest preparation, recording, editing, clips, captions and agreed publishing assets, with factual review and rights arrangements.",
       },
       {
-        "type": "cta",
-        "h2": "Commission a media project",
-        "p": "Tell us the audience, the subject and the format you have in mind.",
-        "links": [
-          {
-            "label": "Book a consultation",
-            "href": "/consult?consult=perspectives"
-          },
-          {
-            "label": "Email connect@credence.africa",
-            "href": "mailto:connect@credence.africa"
-          }
-        ]
-      }
-    ]
-  }
+        id: "explainers-and-educational-media",
+        t: "Explainers and educational media",
+        b: "Translate complex products, financial concepts, policy, technology and research findings into useful written, audio or video explanations. Develop scripts, expert interviews, visuals and short educational assets tailored to customers, employees, investors, stakeholders or professional audiences.",
+      },
+      {
+        id: "documentaries-impact-films-and-institutional-storytelling",
+        t: "Documentaries, impact films and institutional storytelling",
+        b: "Document enterprise journeys, business operations, institutional programs and development outcomes through short or extended films. Studio researches the subject, develops the concept, prepares contributors, undertakes production, edits the film and creates agreed excerpts, with evidence and consent.",
+      },
+      {
+        id: "event-media",
+        t: "Beyond the Panel",
+        d: "Event Media",
+        b: "Give keynote speakers, panelists, delegates, sponsors, exhibitors and founders room to explain the decisions and expertise behind an event. Record researched interviews of typically 30 to 45 minutes, with extended sessions up to one hour where useful. Produce B2B introduction videos, speaker and sponsor features, business and enterprise stories, conference knowledge coverage and a reusable post-event media library. Work before, during and after the event with Credence Engage on the program, filming schedule, delegate experience and commercial connections, subject to participant permissions.",
+      },
+      {
+        id: "commissioned-corporate-publications",
+        t: "Commissioned corporate publications",
+        b: "Commission annual reports, corporate magazines, stakeholder publications, program reports, thought leadership and digital guides. Studio organises source material, conducts interviews, develops the editorial structure, writes, edits and coordinates publication production and review.",
+      },
+      {
+        id: "pr-media-and-corporate-communications",
+        t: "PR, media and corporate communications",
+        b: "Develop communications programs around a defined business, institutional or stakeholder objective, including corporate narratives, research-led content, executive commentary, speeches, media materials and engagement. Editorial and commissioned or sponsored material remain clearly identified.",
+      },
+    ],
+    who: "Business leaders, entrepreneurs, investors, specialists, researchers, policy and professional audiences. Studio serves corporate communications and marketing teams, executive teams, associations, development institutions, event organisers, exhibitors and sponsors.",
+    approach: "The people with the deepest sector knowledge often spend their time building businesses, undertaking research and leading institutions. Credible Perspectives makes room for substantive conversations and practical explanations. Clients commission Credible Perspectives Studio to produce corporate media for a defined audience and purpose. Our original editorial work stays independent of commissioned or sponsored content.",
+    connected: "Credence Intelligence develops research and data products that may be published through Credible Insights. The three thematic research collections connect readers to published evidence; Credence Engage delivers conferences and events and Studio's Beyond the Panel extends their value through researched media and business conversations.",
+    connectedLinks: [
+      { label: "Credible Perspectives Editorial Platform", href: "https://perspectives.credence.africa/" },
+      { label: "Corporate Podcast Production", href: "https://perspectives.credence.africa/services/corporate-media-production/corporate-podcasts" },
+      { label: "Conferences and Summits", href: "https://www.credenceengage.com/services/conferences-summits" },
+      { label: "Event Production", href: "https://www.credenceengage.com/services/event-production" },
+      { label: "Independent Professionals Pathway", href: "https://www.credenceinstitute.ac/pathways/independent-professionals-pathway" },
+    ],
+    faqs: [
+      {
+        q: "Can an organisation commission a corporate podcast in Kenya?",
+        a: "Yes. Studio develops the audience, format, interview research, episode preparation, production, editing, approved clips, captions and publication assets under an agreed scope.",
+      },
+      {
+        q: "What does Beyond the Panel provide for conferences and events?",
+        a: "Research-led interviews with keynote speakers, panelists, attendees, sponsors and exhibitors, usually 30 to 45 minutes, plus business introductions, features and an agreed reusable content library.",
+      },
+      {
+        q: "Does Credible Perspectives publish original research?",
+        a: "Credible Insights publishes editorial analysis and cleared research from Credence Intelligence. Each research output retains its sources, method and attribution where applicable.",
+      },
+      {
+        q: "Can we commission a corporate publication or documentary?",
+        a: "Studio produces commissioned publications, thought leadership, films, impact documentaries and educational media based on an agreed brief, interview access, factual review and rights.",
+      },
+      {
+        q: "How can I access articles and podcasts?",
+        a: "Explore the editorial platform and relevant free or paid collections. Commissioned Studio work follows a distinct enquiry and production process.",
+      },
+    ],
+    closing: "Explore original editorial content or commission a media project for your organisation.",
+    closingButtons: [
+      { label: "Commission a Studio Project", href: consultHref("perspectives") },
+    ],
+  },
 };
+
+const toPage = (path: string, c: ServiceCopy): ServicePage => ({
+  name: c.name,
+  label: c.label,
+  card: c.card,
+  consult: c.consult,
+  title: c.title,
+  description: c.description,
+  jsonLd: {
+    "@type": "Service",
+    name: c.name,
+    serviceType: c.label,
+    description: c.description,
+    url: `${siteUrl}/services/${path}`,
+    provider: { "@type": "Organization", name: "Credence Africa", url: siteUrl },
+    areaServed: ["Kenya", "Africa"],
+  },
+  hero: {
+    eyebrow: c.name,
+    title: c.h1,
+    intro: c.intro,
+    crumbs: [{ label: "Services", href: "/services" }, { label: c.name }],
+    btn1: c.heroButtons[0],
+    btn2: c.heroButtons[1],
+    btn3: c.heroButtons[2],
+  },
+  sections: [
+    { type: "products", id: "products", pad: "128px 0", h2: c.productsTitle ?? "Our Products and Packaged Solutions", leads: c.leads, groups: c.groups },
+    { type: "ledger", id: "services", dark: true, h2: "Our Services", rows: c.services },
+    { type: "split", h2: "Who We Work With", paras: [c.who] },
+    { type: "split", h2: "Our Approach", paras: [c.approach] },
+    { type: "split", h2: "Connected Services", paras: [c.connected], chips: c.connectedLinks },
+    { type: "faq", h2: "Frequently Asked Questions", faqs: c.faqs },
+    { type: "cta", p: c.closing, links: c.closingButtons },
+  ],
+});
+
+/** The navigation, footer, home page, services page and sitemaps all read from here. */
+export const servicePages: Record<string, ServicePage> = Object.fromEntries(Object.entries(copy).map(([path, c]) => [path, toPage(path, c)]));
 
 /** Credence Engage's copy, shown on /events around the live listings. */
 export const engagePage: SitePage = {
@@ -1942,7 +1386,7 @@ export const engagePage: SitePage = {
     ],
     "btn1": {
       "label": "Commission an event",
-      "href": "/consult?consult=engage"
+      "href": "https://www.credenceengage.com/plan-your-event"
     },
     "btn2": {
       "label": "Explore events",
@@ -2057,35 +1501,35 @@ export const engagePage: SitePage = {
       "h2": "Frequently asked questions",
       "faqs": [
         {
-          "q": "Can you manage an event under our organization's brand",
+          "q": "Can you manage an event under our organization's brand?",
           "a": "Yes. Client-owned event planning and delivery is a commercial service. The scope can be tailored to the event and the support your organization requires."
         },
         {
-          "q": "Do you support conferences and MICE programs",
+          "q": "Do you support conferences and MICE programs?",
           "a": "Yes. Share the meeting or conference purpose, location, delegate profile and travel requirements so the relevant arrangements can be scoped."
         },
         {
-          "q": "Can we commission a product launch",
+          "q": "Can we commission a product launch?",
           "a": "Yes. Explain the product, target audience, desired experience and commercial objectives. Agree demonstrations, production and enquiry handling in the event plan."
         },
         {
-          "q": "Can an NGO commission a stakeholder forum",
+          "q": "Can an NGO commission a stakeholder forum?",
           "a": "Yes. Include the program objective, participants, funder requirements and reporting needs so the convening is designed around the institution's brief."
         },
         {
-          "q": "Do you handle entertainment events",
+          "q": "Do you handle entertainment events?",
           "a": "Entertainment production can be included in an agreed commission. Program, venue, performer, technical, permission and safety responsibilities must be specified."
         },
         {
-          "q": "What does neutral political event logistics include",
+          "q": "What does neutral political event logistics include?",
           "a": "It concerns operational event work such as venue arrangements, production, schedules, registration and coordination. The specific services and responsibilities belong in the event brief."
         },
         {
-          "q": "How do we attend or sponsor your own events",
+          "q": "How do we attend or sponsor your own events?",
           "a": "Visit the event platform and the individual event page. Review its current date, program, ticket options and sponsorship or exhibition arrangements."
         },
         {
-          "q": "How are event management fees quoted",
+          "q": "How are event management fees quoted?",
           "a": "Fees depend on the planning and delivery scope. The proposal should distinguish the management fee, supplier budget and optional components, with approved payment terms."
         }
       ]
@@ -2097,7 +1541,7 @@ export const engagePage: SitePage = {
       "links": [
         {
           "label": "Send an event brief",
-          "href": "/consult?consult=engage"
+          "href": "https://www.credenceengage.com/plan-your-event"
         },
         {
           "label": "Email connect@credence.africa",

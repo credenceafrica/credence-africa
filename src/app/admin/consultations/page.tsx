@@ -17,6 +17,8 @@ type Consultation = {
   company?: string;
   country?: string;
   interest?: string;
+  topic?: string;
+  confidential?: boolean;
   message?: string;
   newsletter?: boolean;
   createdAt?: Timestamp;
@@ -51,9 +53,11 @@ export default function ConsultationsPage() {
                 meta={[r.company, r.country].filter(Boolean).join(" · ")}
                 time={r.createdAt}
                 tags={
-                  (r.interest || r.newsletter) && (
+                  (r.interest || r.confidential || r.newsletter) && (
                     <>
+                      {r.confidential && <Chip tone="waiting">Confidential</Chip>}
                       {r.interest && <Chip>{consultationInterestLabel(r.interest)}</Chip>}
+                      {r.topic && <Chip>{r.topic}</Chip>}
                       {r.newsletter && <Chip tone="ok">Wants updates</Chip>}
                     </>
                   )

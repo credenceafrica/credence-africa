@@ -1,4 +1,4 @@
-// Checks every page, link and redirect the way the December 2026 SEO audit asks. Run with:
+// Checks every page, link and redirect against the December 2026 SEO audit and final copy document. Run with:
 //   npx tsx scripts/check-site.ts                          the live site
 //   npx tsx scripts/check-site.ts http://localhost:3000    another copy, such as `next start`
 import http from "node:http";
@@ -34,6 +34,10 @@ async function each<T>(items: T[], run: (item: T) => Promise<void>) {
   await Promise.all(Array.from({ length: 8 }, async () => { while (queue.length) await run(queue.shift()!); }));
 }
 
+/** The structured data each kind of page must carry. */
+const markup = (path: string) =>
+  path === "/" ? ["Organization", "WebSite"] : path.startsWith("/insights/") ? ["Article"] : path.startsWith("/services") ? ["Service", "BreadcrumbList"] : [];
+
 const plain = (text = "") => text.replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').trim();
 const hasId = (html: string, id: string) => html.includes(`id="${id}"`);
 const pages = new Map<string, Answer>();
@@ -67,8 +71,10 @@ async function main() {
     }
     const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
     if (h1 !== 1) fail(pathname, `has ${h1} H1 headings`);
-    if (pathname.startsWith("/insights/") && !html.includes('"@type":"Article"')) fail(pathname, "has no Article data");
-    if (/credence (advisory|consult)\b|(advisory|consult)\.credence\.africa/i.test(html)) fail(pathname, "names a retired brand");
+    for (const type of markup(pathname)) if (!html.includes(`"@type":"${type}"`)) fail(pathname, `has no ${type} data`);
+    for (const [, question] of html.matchAll(/"@type":"Question","name":"([^"]+)"/g)) if (!question.endsWith("?")) fail(pathname, `asks "${question}" without a question mark`);
+    const ruledOut = html.match(/credence (advisory|consult)\b|(advisory|consult)\.credence\.africa|more than justice|(investor|capital) advisory|influence legislation/i);
+    if (ruledOut) fail(pathname, `says "${ruledOut[0]}"`);
     for (const [, href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)) {
       const link = new URL(plain(href), live + pathname);
       const target = link.pathname + link.hash;
@@ -85,13 +91,16 @@ async function main() {
     else if (id && !hasId(html, id)) fail(from, `links to ${href}, which has no such section`);
   });
 
-  const rules = (await nextConfig.redirects!()) as { source: string; destination: string; has?: { value: string }[] }[];
+  const rules = (await nextConfig.redirects!()) as { source: string; destination: string; has?: { type: string; key?: string; value: string }[] }[];
   await each(rules, async ({ source, destination, has }) => {
-    const host = has?.[0].value;
-    const path = source.replace("/:id*", "/old-post").replace("/:path*", "/anything").replace(":id", eventId);
+    const condition = has?.[0];
+    const host = condition?.type === "host" ? condition.value : undefined;
+    // A redirect keeps the query it was asked with.
+    const query = condition?.type === "query" ? `?${condition.key}=${condition.value}` : "";
+    const path = source.replace("/:id*", "/old-post").replace("/:path*", "/anything").replace(":id", eventId) + query;
     const from = (host ?? "") + path;
     const { status, location } = await (host && base === live ? get(`https://${host}${path}`) : get(base + path, host));
-    const to = new URL(destination.replace(":id", eventId), live);
+    const to = new URL(destination.replace(":id", eventId) + query, live);
     if (status !== 308 || new URL(location ?? "", live).href !== to.href) return fail(from, `answers ${status} to ${location}, not 308 to ${to.href}`);
     const end = to.origin === live ? await page(to.pathname) : await get(to.href);
     if (end.status !== 200) fail(from, `ends on ${to.href}, which answers ${end.status}`);

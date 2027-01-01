@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact } from "@/lib/contact";
+import { contact, socialLinks } from "@/lib/contact";
 import { coreServices, legalPages, specialistBusinesses } from "@/lib/site-map";
 import { Arrow } from "./site/primitives";
 
@@ -18,14 +18,14 @@ const legalLinks = [...legalPages, { label: "Sitemap", href: "/site-map" }];
 const socials = [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/share/1Aw6gyX8ZH/?mibextid=wwXIfr",
+    href: socialLinks.facebook,
     size: 16,
     path: "M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 10h8",
   },
-  { label: "X", href: "https://x.com/CredenceAfrica", size: 14, path: "M4 4l16 16M20 4L4 20" },
+  { label: "X", href: socialLinks.x, size: 14, path: "M4 4l16 16M20 4L4 20" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/credence-africalimited",
+    href: socialLinks.linkedin,
     size: 16,
     path: "M6 10v9M6 6v.01M10 19v-9M10 14a4 4 0 0 1 8 0v5",
   },

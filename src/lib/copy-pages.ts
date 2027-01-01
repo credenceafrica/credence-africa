@@ -1,84 +1,85 @@
-// Home, About and the services directory. Edit freely; it is plain data, except that everything about
-// the six core services is read from service-pages.ts.
-import type { CopyLink, CopyPage, CopySection } from "@/components/site/copy-sections";
-import { num } from "@/components/site/primitives";
+// Home, About and the services page. Edit freely; it is plain data, except that everything about the six
+// core services is read from service-pages.ts.
+import type { SitePage } from "@/components/site/copy-sections";
+import { contact, siteUrl, socialLinks } from "@/lib/contact";
 import { servicePages } from "@/lib/service-pages";
 
-const services = Object.entries(servicePages).map(([key, s]) => ({ ...s, key, href: `/services/${key}` }));
+const services = Object.entries(servicePages).map(([path, s]) => ({ ...s, href: `/services/${path}` }));
 
-/** Each service with the first sentence of its summary. */
-const serviceCards = services.map((s) => ({ t: s.name, b: s.summary.slice(0, s.summary.indexOf(". ") + 1), href: s.href }));
+const serviceCards = services.map((s) => ({ t: s.name, d: s.label, b: s.card, href: s.href, cta: `Explore ${s.name}` }));
 
-const specialistCards = [
-  {
-    t: "Credence Engage",
-    b: "Credence Engage plans and delivers conferences, corporate meetings, product launches, exhibitions and institutional convenings and runs event platforms of its own.",
-    href: "https://www.credenceengage.com",
-    cta: "Explore Credence Engage",
-  },
+/** The two specialist businesses, which each page introduces in its own words. */
+const specialistCards = (institute: string, engage: string) => [
   {
     t: "Credence Institute",
-    b: "Credence Institute provides professional learning, executive education and commissioned training for individuals, employers and institutional partners.",
+    d: "Professional Education",
+    b: institute,
     href: "https://www.credenceinstitute.ac",
     cta: "Explore Credence Institute",
   },
+  {
+    t: "Credence Engage",
+    d: "Business Events",
+    b: engage,
+    href: "https://www.credenceengage.com",
+    cta: "Explore Credence Engage",
+  },
 ];
 
-/** A service in the directory: its summary with links to its solutions, by group where it has them. */
-const directoryEntry = (s: (typeof services)[number], i: number): CopySection => {
-  const solutions = s.sections.find((section) => section.id === "solutions");
-  const chips: CopyLink[] = (solutions?.groups ?? []).flatMap((g) =>
-    g.id && g.h3 ? [{ label: g.h3, href: `${s.href}#${g.id}` }] : g.rows.map((r) => ({ label: r.t, href: `${s.href}#${r.id}` })),
-  );
-  return {
-    type: "split",
-    id: s.key,
-    compact: true,
-    eb: `${num(i)} · ${s.tagline}`,
-    h2: s.name,
-    paras: [s.summary],
-    chipsLabel: solutions?.h2,
-    chips,
-    links: [{ label: `Explore ${s.name}`, href: s.href }],
-  };
-};
+const homeSpecialists = specialistCards(
+  "Professional, executive and corporate education, including Cooperatives Leadership Academy, develops management, governance and technical capabilities for businesses and institutions.",
+  "Conferences, exhibitions, corporate events, investor forums, trade delegations and institutional convenings connect investors, businesses, association members and decision makers.",
+);
 
-export const homePage: CopyPage = {
+export const homePage: SitePage = {
+  "title": "Investment, Trade & Public Affairs Kenya | Credence Africa",
+  "description": "Credence Africa structures investments, raises capital, supports public affairs and trade, opens African markets and develops competitive enterprises.",
+  "jsonLd": {
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        "name": "Credence Africa",
+        "url": siteUrl,
+        "logo": `${siteUrl}/logo.png`,
+        "email": contact.email,
+        "telephone": contact.phoneHref,
+        "address": { "@type": "PostalAddress", "streetAddress": "11th Floor, Suite 1102, Applewood Adams, Ngong Road", "addressLocality": "Nairobi", "addressCountry": "KE" },
+        "sameAs": Object.values(socialLinks)
+      },
+      { "@type": "WebSite", "@id": `${siteUrl}/#website`, "name": "Credence Africa", "url": siteUrl, "publisher": { "@id": `${siteUrl}/#organization` } }
+    ]
+  },
   "hero": {
-    "title": "Enabling the institutions that build Africa",
-    "sub": "Credence Africa is an African strategic advisory and market development firm working at the intersection of investment, enterprise, trade, capital, public policy and economic development.",
-    "intro": "We help investors, businesses and development institutions deploy and mobilise capital, establish investments, grow enterprises, expand markets and improve the systems in which businesses operate.",
+    "title": "Investment, Trade and Public Affairs in Kenya and Africa",
+    "intro": "Credence Africa helps investors, businesses, SACCOs and institutions raise capital, respond to policy, enter new markets and make informed decisions. From Kenya, we work with clients across Africa.",
     "btn1": {
-      "label": "Explore our services",
+      "label": "Explore Our Products",
       "href": "/services"
     },
     "btn2": {
-      "label": "Discuss a mandate",
+      "label": "Discuss a Mandate",
       "href": "/consult"
     },
     "card": {
-      "label": "Our core services",
-      "title": "Investment, public affairs, trade, enterprise development, intelligence and media",
-      "text": "Explore our services",
+      "label": "Our Products and Services",
+      "title": "Investment and capital raising, policy advocacy, market access, enterprise growth, market intelligence and media",
+      "text": "Explore Our Products",
       "href": "/services"
     },
     "size": "full",
-    "imgAlt": "Professionals in discussion on a terrace overlooking a modern African city skyline"
+    "img": {
+      "src": "/hero-nairobi.jpg",
+      "alt": "The Nairobi skyline in evening light",
+      "pos": "55% 60%"
+    }
   },
   "sections": [
-    {
-      "type": "statement",
-      "lead": "We believe that stronger enterprises, accessible capital, functioning markets and sound public policy create opportunities for economic transformation.",
-      "rest": "Our work connects strategy with implementation."
-    },
     {
       "type": "cards",
       "dark": true,
       "pad": "128px 0",
-      "h2": "Our core services",
-      "paras": [
-        "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation."
-      ],
+      "h2": "Our Products and Services",
       "cards": serviceCards,
       "img": {
         "src": "/boardroom.jpg",
@@ -89,11 +90,8 @@ export const homePage: CopyPage = {
     {
       "type": "cards",
       "pad": "128px 0",
-      "h2": "Our specialist businesses",
-      "paras": [
-        "Two specialist businesses work alongside our core services: one for events and one for professional learning. Each has its own website."
-      ],
-      "cards": specialistCards
+      "h2": "Our Specialist Businesses",
+      "cards": homeSpecialists
     },
     {
       "type": "steps",
@@ -210,68 +208,66 @@ export const homePage: CopyPage = {
       "h2": "Frequently asked questions",
       "faqs": [
         {
-          "q": "Can we commission a single service",
+          "q": "Can we commission a single service?",
           "a": "Yes. A training assignment, client event, research project or advisory mandate can be scoped on its own. The proposal will identify the service and its deliverables."
         },
         {
-          "q": "Does Credence Africa work only with businesses",
+          "q": "Does Credence Africa work only with businesses?",
           "a": "Our services address commercial enterprises and institutional audiences, including cooperatives, nonprofits, development organizations, public institutions and investors. The approach depends on the brief."
         },
         {
-          "q": "Can an NGO commission a funded training cohort",
+          "q": "Can an NGO commission a funded training cohort?",
           "a": "Yes. Share the participant profile, learning objectives, geography, delivery requirements and funder reporting needs through the Institute's institutional training route."
         },
         {
-          "q": "Can you manage an event owned by our organization",
+          "q": "Can you manage an event owned by our organization?",
           "a": "Credence Engage accepts client event briefs. Explain the event purpose, date, location, audience, budget and support required so the commission can be defined."
         },
         {
-          "q": "Where do we find current event details",
+          "q": "Where do we find current event details?",
           "a": "Use the event platform and the individual event page for its current program, date, location, ticket options and participation terms."
         },
         {
-          "q": "Can research be kept confidential",
+          "q": "Can research be kept confidential?",
           "a": "Confidentiality, ownership and publication permissions should be agreed in the research contract. A private commissioned study does not need to become public editorial content."
         },
         {
-          "q": "How are prices determined",
+          "q": "How are prices determined?",
           "a": "Published programs and events should show their applicable fees. Commissioned work is priced against its scope, delivery requirements, specialist input and approved commercial terms."
         },
         {
-          "q": "What should we include in an enquiry",
+          "q": "What should we include in an enquiry?",
           "a": "Describe your organization, objective, location, timing, budget range and the output you need. This helps us prepare a useful response and identify the right discussion."
         }
       ]
     },
     {
       "type": "cta",
-      "h2": "Discuss your next mandate",
-      "p": "Bring us the decision, capability gap, event brief or research question. We will discuss the service and scope that fit your institution.",
+      "h2": "Markets and Enterprise Outcomes",
+      "p": "Our work focuses on capital mobilised and deployed, investments established, markets accessed, trade relationships developed, enterprise growth, policy reforms, jobs and livelihoods. We agree the relevant commercial and development outcomes with each client and report progress against them.",
       "links": [
         {
-          "label": "Book a consultation",
+          "label": "Discuss a Mandate",
           "href": "/consult"
-        },
-        {
-          "label": "Email connect@credence.africa",
-          "href": "mailto:connect@credence.africa"
         }
       ]
     }
   ]
 };
 
-export const aboutPage: CopyPage = {
+export const aboutPage: SitePage = {
+  "title": "About Credence Africa | Investment, Trade and Policy",
+  "description": "Credence Africa is a social enterprise helping investors structure capital, businesses access markets and institutions improve enterprise and policy outcomes.",
   "hero": {
-    "title": "Blending precision with perspective",
-    "intro": "Credence Africa is an African strategic advisory and market development firm working at the intersection of investment, enterprise, trade, capital, public policy and economic development. We help investors, businesses and development institutions deploy and mobilise capital, establish investments, grow enterprises, expand markets and improve the systems in which businesses operate.",
+    "title": "About Credence Africa",
+    "intro": "Credence Africa is a social enterprise working at the intersection of investment, trade, public policy, enterprise development and economic transformation. We help investors deploy and structure capital, businesses establish and grow across markets and institutions design and deliver programs that improve the environment for enterprise, investment and trade.",
     "crumbs": [
       {
         "label": "About"
       }
     ],
     "btn1": {
-      "label": "Explore our services",
+      "label": "Explore Our Products and Services",
       "href": "/services"
     },
     "btn2": {
@@ -283,21 +279,33 @@ export const aboutPage: CopyPage = {
   "sections": [
     {
       "type": "statement",
-      "lead": "Precision means an agreed question, a defined scope and clear deliverables. Perspective means understanding the market, institutional responsibilities and people affected by that work.",
-      "rest": "Through our research and media practices, we provide evidence and informed perspectives on the issues shaping African markets."
+      "lead": "Our work begins in Kenya and extends across Africa.",
+      "rest": "International businesses seeking African market access and African businesses seeking regional and global growth receive practical support through our investment, public affairs, markets, enterprise development, research and media practices. Credible Perspectives makes knowledge about African business and economic affairs accessible through original editorial content and commissioned media."
     },
     {
       "type": "split",
-      "h2": "What we stand for",
+      "h2": "Our Purpose",
       "paras": [
-        "We believe that stronger enterprises, accessible capital, functioning markets and sound public policy create opportunities for economic transformation. Our work connects strategy with implementation. We identify unmet needs in investment promotion, trade promotion, commercial intermediation, enterprise support and industry coordination and build practical private sector solutions.",
-        "We originate opportunities, convene commercial actors, connect investors and enterprises, develop markets and coordinate the support required for business growth. We work with public authorities and industry associations where their participation is relevant, while statutory approvals and regulatory decisions remain with the responsible institutions.",
-        "We focus on outcomes that matter to businesses and communities: investment mobilised, financing accessed, businesses established and expanded, markets opened, trade enabled, policy reforms implemented, jobs created and livelihoods improved through income generation."
+        "We develop and support working market systems: accessible capital, commercially viable enterprises, open markets, effective public policy and institutions able to deliver. Our focus is economic opportunity and measurable outcomes, including investment mobilised, businesses established or expanded, trade enabled, jobs and incomes."
       ],
       "img": {
         "src": "/partners-handshake.jpg",
         "alt": "Two professionals shaking hands"
       }
+    },
+    {
+      "type": "split",
+      "pad": "112px 0 128px",
+      "h2": "Our Specialist Businesses",
+      "paras": [
+        "Credence Institute develops executive, professional and institutional capability through education and training. Credence Engage supports business and institutional convening through conferences, exhibitions, trade delegations, investor forums and corporate events."
+      ],
+      "links": [
+        {
+          "label": "Explore Our Products and Services",
+          "href": "/services"
+        }
+      ]
     },
     {
       "type": "cards",
@@ -307,7 +315,7 @@ export const aboutPage: CopyPage = {
       "paras": [
         "Six core services carry our advisory, research and media work. Two specialist businesses, Credence Engage and Credence Institute, run events and professional learning on their own websites."
       ],
-      "cards": [...serviceCards, ...specialistCards]
+      "cards": [...serviceCards, ...homeSpecialists]
     },
     {
       "type": "directory",
@@ -416,35 +424,35 @@ export const aboutPage: CopyPage = {
       "h2": "Frequently asked questions",
       "faqs": [
         {
-          "q": "What does Credence Africa do",
+          "q": "What does Credence Africa do?",
           "a": "We help investors, businesses and development institutions mobilise capital, establish investments, grow enterprises, expand markets and engage public policy. Our research and media practices support that work with evidence and informed perspectives."
         },
         {
-          "q": "What are the six core services",
+          "q": "What are the six core services?",
           "a": "Credence Capital and Investment, Credence Public Affairs, Credence Markets, Credence Enterprise Development, Credence Intelligence and Credible Perspectives."
         },
         {
-          "q": "What is Credence Institute",
+          "q": "What is Credence Institute?",
           "a": "It is Credence Africa's specialist learning business. Individuals can explore programs, while employers and institutional partners can discuss commissioned training and capability development."
         },
         {
-          "q": "Does Credence Engage manage client events",
+          "q": "Does Credence Engage manage client events?",
           "a": "Yes. Our specialist events business plans and delivers events for clients. Its event platform separately lists events and participation opportunities."
         },
         {
-          "q": "What is Credible Perspectives",
+          "q": "What is Credible Perspectives?",
           "a": "It is our independent editorial and professional media platform. Its Studio produces podcasts, films, publications and event media for clients, while private commissioned research sits with Credence Intelligence."
         },
         {
-          "q": "Do all assignments require several services",
+          "q": "Do all assignments require several services?",
           "a": "No. You can commission a single service. Additional components should be included only when they support the agreed objective and budget."
         },
         {
-          "q": "Can we request a company profile",
+          "q": "Can we request a company profile?",
           "a": "Email connect@credence.africa to request the current company profile and information relevant to your service. This allows us to provide the approved version."
         },
         {
-          "q": "How do we start working with Credence Africa",
+          "q": "How do we start working with Credence Africa?",
           "a": "Use the consultation form or email your brief. Include the objective, organization, location, deadline and budget range so the first discussion can be focused."
         }
       ]
@@ -471,147 +479,39 @@ export const aboutPage: CopyPage = {
   ]
 };
 
-export const servicesPage: CopyPage = {
+export const servicesPage: SitePage = {
+  "title": "Our Services in Kenya and Africa | Credence Africa",
+  "description": "Explore investment structuring, capital raising, public affairs, trade support, market access, enterprise development, research and media in Kenya.",
+  "jsonLd": { "@graph": services.map((s) => s.jsonLd) },
   "hero": {
-    "title": "Our core services",
-    "intro": "We undertake advisory assignments, ongoing mandates, commissioned research, institutional programs and commissioned media projects. Our work combines evidence, strategy, stakeholder engagement and practical implementation.",
+    "title": "Our Services in Kenya and Africa",
+    "intro": "Source investment opportunities, structure financing, navigate policy and regulation, establish a presence in African markets, develop businesses and commission research or media. Choose the Credence Africa product or practice that fits your commercial objective.",
     "crumbs": [
       {
         "label": "Services"
       }
-    ],
-    "btn1": {
-      "label": "Discuss your requirements",
-      "href": "/consult"
-    }
+    ]
   },
   "sections": [
     {
-      "type": "statement",
-      "lead": "We bring together relevant disciplines across our six core services and work with specialist partners when an assignment requires additional expertise or professional authorisation.",
-      "rest": "Credible Perspectives also produces original editorial content under its independent editorial remit."
+      "type": "cards",
+      "pad": "128px 0",
+      "h2": "Our Core Services",
+      "cards": serviceCards
     },
     {
-      "type": "split",
-      "h2": "How we work",
-      "paras": [
-        "We work with our clients to establish clear objectives, agree on the scope of an engagement and identify the outcomes that matter.",
-        "Our approach to results focuses on realised progress, including access to capital, investment establishment, market access, trade, enterprise growth, effective policy reform, jobs and income generation."
-      ],
-      "chipsLabel": "Choose a service",
-      "chips": [
-        ...services.map((s) => ({ label: s.name, href: `#${s.key}` })),
-        { label: "Credence Engage", href: "#engage" },
-        { label: "Credence Institute", href: "#institute" }
-      ]
-    },
-    ...services.map(directoryEntry),
-    {
-      "type": "split",
-      "id": "engage",
+      "type": "cards",
       "dark": true,
-      "compact": true,
-      "pad": "128px 0 0",
-      "eb": "Specialist business · Events and convening",
-      "h2": "Credence Engage",
-      "paras": [
-        "Commission events around the purpose, audience and experience your organization needs. Credence Engage supports corporate conferences, meetings, exhibitions, product launches, entertainment formats and institutional convenings, with planning and delivery defined in the agreed brief.",
-        "Client event services may cover design, production, supplier coordination, registration and on-site operations. The separate event platform lets participants explore Credence-owned events and their current registration, sponsorship and exhibition opportunities. A management commission and an event ticket are different purchases, each with its own terms."
-      ],
+      "pad": "128px 0",
+      "h2": "Specialist Businesses",
+      "cards": specialistCards(
+        "Professional and executive education, corporate learning, Cooperatives Leadership Academy and specialist training programs for business leaders, institutions and professionals.",
+        "Conferences, exhibitions, trade delegations, corporate events, investor briefings, forums and institutional convenings.",
+      ),
       "links": [
         {
-          "label": "Explore Credence Engage",
-          "href": "https://www.credenceengage.com"
-        },
-        {
-          "label": "See our events",
-          "href": "/events"
-        }
-      ]
-    },
-    {
-      "type": "split",
-      "id": "institute",
-      "dark": true,
-      "compact": true,
-      "pad": "112px 0 128px",
-      "eb": "Specialist business · Professional learning",
-      "h2": "Credence Institute",
-      "paras": [
-        "Develop the capability required to lead, manage and deliver institutional work. Credence Institute provides professional learning, executive education and commissioned training for individuals, employers and institutional partners.",
-        "Explore public programs for a professional development goal. Request corporate training for a team or department. Discuss a funded cohort where a donor, NGO, association or public institution needs a defined group to build practical capability. Review each program's learning outcomes, schedule, assessment and credential and request a proposal for commissioned delivery."
-      ],
-      "links": [
-        {
-          "label": "Explore Credence Institute",
-          "href": "https://www.credenceinstitute.ac"
-        },
-        {
-          "label": "Request corporate training",
-          "href": "https://www.credenceinstitute.ac/corporate-training"
-        }
-      ]
-    },
-    {
-      "type": "steps",
-      "h2": "From service selection to a defined mandate",
-      "steps": [
-        "Share the objective, organization, timing, geography and budget range.",
-        "We discuss the relevant service and required inputs, then prepare a written scope for approval.",
-        "Deliverables, milestones, responsibilities and fees should be clear before work starts.",
-        "When the brief changes, the scope and cost should be updated by agreement."
-      ]
-    },
-    {
-      "type": "faq",
-      "h2": "Frequently asked questions",
-      "faqs": [
-        {
-          "q": "Can we combine services in one commission",
-          "a": "Yes, where they contribute to the same objective. The proposal should identify the separate outputs, responsibilities and costs so your institution can approve the complete scope."
-        },
-        {
-          "q": "Which service should a foreign investor select",
-          "a": "The choice depends on the decision. Credence Capital and Investment supports an investment from sourcing to establishment and expansion. Credence Markets supports market entry and Credence Intelligence provides a private sector study."
-        },
-        {
-          "q": "Can a nonprofit buy the same services as a corporation",
-          "a": "Yes. The scope should reflect the nonprofit's objectives, beneficiaries, funding conditions and reporting requirements, rather than assume a corporate format."
-        },
-        {
-          "q": "Can we request a corporate training proposal",
-          "a": "Use the Institute's corporate training route. Describe the team, capability gap, delivery location, preferred schedule and reporting your organization needs."
-        },
-        {
-          "q": "Do you manage events for third parties",
-          "a": "Yes. Credence Engage accepts client-owned event briefs as well as offering its own events for participation and partnership."
-        },
-        {
-          "q": "Is public content the same as commissioned research",
-          "a": "No. Public analysis serves readers generally. A commissioned study is built around a specific buyer's question, scope and contract."
-        },
-        {
-          "q": "Can we commission a podcast series for our organization",
-          "a": "Yes. Share the audience, purpose, topic, preferred format and episode requirement. The production proposal should state the editorial and technical outputs included."
-        },
-        {
-          "q": "Can you provide a price before the scope is agreed",
-          "a": "Published programs and events can show applicable fees. For a private commission, pricing depends on the agreed work, delivery requirements and specialist inputs."
-        }
-      ]
-    },
-    {
-      "type": "cta",
-      "h2": "Send us your brief",
-      "p": "Describe the result you need and the institutional context. We will discuss the appropriate service and the work required to prepare a proposal.",
-      "links": [
-        {
-          "label": "Book a consultation",
+          "label": "Discuss a Mandate",
           "href": "/consult"
-        },
-        {
-          "label": "Email your brief",
-          "href": "mailto:connect@credence.africa"
         }
       ]
     }

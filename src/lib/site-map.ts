@@ -8,15 +8,13 @@ import { getInsights } from "@/lib/insights";
 /** `lastModified` is an ISO time, known only for insights. */
 export type SiteLink = { label: string; href: string; lastModified?: string };
 
-export const siteUrl = "https://www.credence.africa";
-
 /** The six core services, in the order the site lists them. */
 export const coreServices: SiteLink[] = Object.entries(servicePages).map(([key, s]) => ({ label: s.name, href: `/services/${key}` }));
 
 const engage: SiteLink = { label: "Credence Engage", href: "https://www.credenceengage.com" };
 const institute: SiteLink = { label: "Credence Institute", href: "https://www.credenceinstitute.ac" };
 /** Sister businesses with their own sites. */
-export const specialistBusinesses = [engage, institute];
+export const specialistBusinesses = [institute, engage];
 
 /** The header's dropdowns. The sitemaps (/sitemap.xml and /site-map) list the same pages. */
 export const navMenus: NavMenu[] = [
@@ -27,8 +25,8 @@ export const navMenus: NavMenu[] = [
     all: "All Services",
     items: [
       ...coreServices,
-      { ...engage, caption: "Specialist businesses" },
-      institute,
+      { ...institute, caption: "Specialist businesses" },
+      engage,
     ],
   },
   {

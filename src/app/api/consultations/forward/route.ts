@@ -52,7 +52,10 @@ export async function POST(request: Request) {
     country: data.country,
     interest: data.interest,
     interestLabel: consultationInterestLabel(data.interest),
-    message: data.message,
+    topic: data.topic,
+    confidential: data.confidential ? "yes" : "no",
+    // Repeated here so whoever answers sees them even if the flow does not read the two fields above.
+    message: [data.confidential && "This is confidential.", data.topic, data.message].filter(Boolean).join("\n\n"),
     newsletter: data.newsletter ? "yes" : "no",
     pageUrl: data.pageUrl ?? "",
     source: "credence.africa consultation form",

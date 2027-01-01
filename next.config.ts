@@ -4,13 +4,26 @@ import type {NextConfig} from 'next';
 const site = 'https://www.credence.africa';
 const engage = 'https://www.credenceengage.com';
 const engageEvents = `${engage}/events/JqvQkB8nZ4cSIPQHiKdXtwV06uG3`;
+const institute = 'https://www.credenceinstitute.ac';
+const podcasts = 'https://perspectives.credence.africa/services/corporate-media-production/corporate-podcasts';
 
 /**
- * The retired Credence Consult and Credence Advisory sites. These work once both domains point at this
- * project in Vercel; until then the old sites keep answering. First match wins, so the catch-all is last.
+ * The old Advisory, Consult, Mobility and Cooperatives sites, page by page. These work once their domains
+ * point at this project in Vercel; until then the old sites keep answering. Keep them until at least 2028.
+ * First match wins, so each site's catch-all is last.
  */
-const legacySites = ['consult.credence.africa', 'advisory.credence.africa'].flatMap((host) =>
-  [
+const legacySites = Object.entries({
+  advisory: [
+    ['/', '/'],
+    ['/contact', '/consult'],
+    ['/book-consultation', '/consult'],
+    ['/services/capital-raising-investment-structuring', '/services/capital-raising'],
+    ['/services/public-affairs-policy-advocacy', '/services/public-affairs'],
+    ['/services/trade-market-entry-facilitation', '/services/trade-growth'],
+    ['/:path*', '/services'],
+  ],
+  consult: [
+    ['/', '/'],
     ['/about', '/about'],
     ['/case-studies', '/case-studies'],
     ['/insights', '/insights'],
@@ -18,16 +31,34 @@ const legacySites = ['consult.credence.africa', 'advisory.credence.africa'].flat
     ['/contact', '/consult'],
     ['/book-consultation', '/consult'],
     ['/services/capital-raising', '/services/capital-raising'],
-    ['/services/corporate-structuring', '/services/capital-raising'],
-    ['/services/capital-raising-investment-structuring', '/services/capital-raising'],
-    ['/services/ip-commercialization', '/services/enterprise-development'],
     ['/services/regulatory-affairs', '/services/public-affairs'],
-    ['/services/public-affairs-policy-advocacy', '/services/public-affairs'],
     ['/services/trade-investment', '/services/trade-growth'],
-    ['/services/trade-market-entry-facilitation', '/services/trade-growth'],
+    ['/services/corporate-structuring', '/services/capital-raising'],
+    ['/services/ip-commercialization', '/services/enterprise-development'],
     ['/:path*', '/services'],
-  ].map(([source, path]) => ({ source, has: [{ type: 'host' as const, value: host }], destination: `${site}${path}`, permanent: true })),
+  ],
+  mobility: [['/:path*', '/sectors/mobility']],
+  coops: [
+    ['/programs', `${institute}/pathways/cooperatives-leadership-academy`],
+    ['/contact', '/consult'],
+    ['/privacy', '/privacy-policy'],
+    ['/terms', '/terms-and-conditions'],
+    ['/:path*', '/who-we-work-with/cooperatives'],
+  ],
+}).flatMap(([name, pages]) =>
+  pages.map(([source, to]) => ({
+    source,
+    has: [{ type: 'host' as const, value: `${name}.credence.africa` }],
+    destination: new URL(to, site).href,
+    permanent: true,
+  })),
 );
+
+/** Engage and Institute enquiries go to their own sites, wherever a link with the old form key lands. */
+const sisterEnquiries = [
+  ['engage', `${engage}/plan-your-event`],
+  ['institute', `${institute}/contact`],
+].map(([value, destination]) => ({ source: '/:path*', has: [{ type: 'query' as const, key: 'consult', value }], destination, permanent: true }));
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -65,6 +96,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...legacySites,
+      ...sisterEnquiries,
 
       // Sector slugs retired in favour of the 2026 SEO paths. Legacy URLs point
       // straight at the new destination so no request takes two hops.
@@ -110,7 +142,7 @@ const nextConfig: NextConfig = {
       { source: '/themes/innovation', destination: '/themes', permanent: true },
       { source: '/themes/urbanization', destination: '/themes', permanent: true },
 
-      // Product pages folded into the six service pages in December 2026. Each lands on its own row or
+      // Product pages folded into the six service pages in December 2026. Each lands on its own product or
       // group there; the ids are in src/lib/service-pages.ts.
       ...[
         ['capital-raising/deal-origination', 'capital-raising#deal-origination-and-pipeline-screening'],
@@ -126,9 +158,10 @@ const nextConfig: NextConfig = {
         ['trade-growth/trade-africa', 'trade-growth#trade-africa'],
         ['trade-growth/go-global', 'trade-growth#go-global'],
         ['research/market-intelligence', 'research#market-sector-and-competitive-intelligence'],
-        ['research/corporate-podcasts', 'credible-perspectives#corporate-podcasts-executive-conversations-and-expert-visibility'],
         ['market-intelligence', 'research'],
       ].map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}`, permanent: true })),
+
+      { source: '/services/research/corporate-podcasts', destination: podcasts, permanent: true },
 
       // Credence Engage's services and events live on its own site; /events here introduces them.
       { source: '/services/credence-engage', destination: '/events', permanent: true },

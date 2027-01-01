@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Case Studies: Advisory Work in African Markets",
-  description:
-    "See how Credence Africa supported a mobility startup, an agro-export business, a creative technology company and a fintech platform. Request the full reports.",
+  description: "Request access to Credence Africa case studies and reports on strategy and execution in African markets.",
 };
 
 export default function CaseStudiesLayout({ children }: { children: React.ReactNode }) {

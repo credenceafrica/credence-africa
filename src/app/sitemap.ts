@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getSiteGroups, siteUrl } from "@/lib/site-map";
+import { siteUrl } from "@/lib/contact";
+import { getSiteGroups } from "@/lib/site-map";
 
 // Insights come from live data, so the list is rebuilt at most hourly.
 export const revalidate = 3600;

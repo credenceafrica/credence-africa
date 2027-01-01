@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BriefingsBand } from "@/components/site/briefings-band";
-import { Arrow, Chip, Pill, SmartLink } from "@/components/site/primitives";
+import { Arrow, Chip, JsonLd, Pill, SmartLink } from "@/components/site/primitives";
 import { XPosts } from "@/components/x-posts";
 import { prepareArticle } from "@/lib/article-html";
+import { siteUrl } from "@/lib/contact";
 import { getInsight, getInsights } from "@/lib/insights";
+import { consultHref } from "@/lib/landing-content";
 import { servicePages } from "@/lib/service-pages";
-import { siteUrl } from "@/lib/site-map";
 import { cn } from "@/lib/utils";
 import { Comments, CopyLinkButton, LikeButton, ViewCounter, WaitForPage } from "./interactive";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = insight.seoTitle || insight.title;
   const description = insight.seoDescription || prepareArticle(insight.content).dek;
-  const images = [insight.image || "/hero-terrace.jpg"];
+  const images = [insight.image || "/preview.jpg"];
 
   return {
     title,
@@ -95,7 +96,6 @@ export default async function InsightPage({ params }: Props) {
   const service = servicePages[serviceKey];
   const address = `${siteUrl}/insights/${insight.slug}`;
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "Article",
     mainEntityOfPage: address,
     headline: insight.title,
@@ -115,11 +115,7 @@ export default async function InsightPage({ params }: Props) {
 
   return (
     <WaitForPage className="bg-white leading-[1.7] text-ink">
-      {/* CMS text: `<` is escaped so a title cannot close the script tag. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={jsonLd} />
       <ViewCounter id={insight.id} />
 
       {/* Masthead */}
@@ -246,7 +242,7 @@ export default async function InsightPage({ params }: Props) {
             <div className="on-dark mt-12 flex flex-wrap items-center justify-between gap-5 bg-ink p-8 text-white">
               <p className="m-0 max-w-[380px] text-[21.5px] leading-[1.25] tracking-[-0.02em]">Discuss what this means for your institution.</p>
               <div className="flex flex-wrap gap-2.5">
-                <Pill href={service.hero.btn1?.href ?? "/consult"} variant="accent">Book a consultation</Pill>
+                <Pill href={consultHref(service.consult)} variant="accent">Book a consultation</Pill>
                 <Pill href={`/services/${serviceKey}`} variant="outlineAccent">Explore {service.name}</Pill>
               </div>
             </div>

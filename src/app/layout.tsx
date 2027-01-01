@@ -9,7 +9,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { LayoutWrapper } from "@/components/layout-wrapper";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { ConsultationDeepLink } from "@/components/consultation-deep-link";
-import { siteUrl } from "@/lib/site-map";
+import { siteUrl } from "@/lib/contact";
+import { homePage } from "@/lib/copy-pages";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
@@ -18,27 +19,25 @@ export const metadata: Metadata = {
   // "./" resolves to each page's own path, without the query string; pages that set a canonical keep theirs.
   alternates: { canonical: "./" },
   title: {
-    default: "Credence Africa | Investment, Trade and Public Policy Advisory",
+    default: homePage.title,
     template: `%s | Credence Africa`,
   },
-  description:
-    "Strategic advisory and market development firm helping investors, businesses and institutions mobilise capital, enter markets and grow in Kenya and Africa.",
+  description: homePage.description,
   keywords: [
-    "Strategic Advisory Africa",
-    "Investment Facilitation Kenya",
-    "Capital Raising Africa",
-    "Public Affairs Kenya",
-    "Market Entry Africa",
-    "Enterprise Development Programs Africa",
-    "Market Intelligence Africa",
-    "Corporate Podcasts and Publishing",
+    "investment, trade and public affairs Kenya",
+    "investment and capital raising Kenya",
+    "public affairs and policy advocacy Kenya",
+    "market entry and trade support Kenya",
+    "enterprise development programs Kenya",
+    "market research and intelligence Kenya",
+    "corporate media production Kenya",
   ],
   // Link previews: each page's own title, description and address fill the rest. Articles set their own.
   openGraph: {
     type: "website",
     siteName: "Credence Africa",
     url: "./",
-    images: ["/hero-terrace.jpg"],
+    images: [{ url: "/preview.jpg", width: 1200, height: 630, alt: "Credence Africa: investment, trade and public affairs in Kenya and Africa" }],
   },
 };
 
