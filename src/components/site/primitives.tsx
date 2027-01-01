@@ -133,19 +133,31 @@ export function Check({ size = 16, className }: { size?: number; className?: str
 /** Two-digit index, as the design numbers cards, needs and steps. */
 export const num = (i: number) => String(i + 1).padStart(2, "0");
 
+/** Structured data for search engines. `<` is escaped so no text can close the script tag. */
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c") }} />;
+}
+
+/** Round plus that turns into a cross when its `.faq` details element opens. */
+export function PlusMark() {
+  return (
+    <span className="faq-plus flex size-8 shrink-0 items-center justify-center rounded-full border border-chip">
+      <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </span>
+  );
+}
+
 /** Native details/summary accordion. Keyboard and screen-reader support come with the elements. */
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="faq min-w-0 border-t border-line">
       {items.map((f) => (
         <details key={f.q} className="border-b border-line">
-          <summary className="flex items-center justify-between gap-4 py-6 font-medium">
-            <h3 className="m-0 text-[15.5px] font-medium leading-[1.4]">{f.q}</h3>
-            <span className="faq-plus flex size-8 shrink-0 items-center justify-center rounded-full border border-chip">
-              <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </span>
+          <summary className="flex items-center justify-between gap-4 py-6">
+            <h3 className="m-0 text-[15.5px] font-bold leading-[1.4]">{f.q}</h3>
+            <PlusMark />
           </summary>
           <p className="mb-6 max-w-[600px] text-[14px] text-body-2">{f.a}</p>
         </details>
@@ -156,16 +168,18 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 /** FAQPage structured data for a set of questions. */
 export function FaqJsonLd({ items }: { items: { q: string; a: string }[] }) {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return (
+    <JsonLd
+      data={{
+        "@type": "FAQPage",
+        mainEntity: items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }}
+    />
+  );
 }
 
 const ctaHeading = {
@@ -173,6 +187,8 @@ const ctaHeading = {
   page: "text-[clamp(36px,4.5vw,68.5px)] leading-[1.02]",
   large: "text-[clamp(39.5px,5.4vw,83px)] leading-none",
   event: "text-[clamp(34px,4.32vw,65px)] leading-[1.04]",
+  /** A closing sentence rather than a heading. */
+  line: "text-[clamp(27px,3.06vw,45px)] leading-[1.12]",
 } as const;
 
 /** Closing band over the city photograph. */
@@ -182,6 +198,7 @@ export function CtaBand({
   size = "page",
   textWidth = "max-w-[620px]",
   padding = "py-[160px]",
+  as: Heading = "h2",
   children,
 }: {
   heading: string;
@@ -189,12 +206,13 @@ export function CtaBand({
   size?: keyof typeof ctaHeading;
   textWidth?: string;
   padding?: string;
+  as?: "h2" | "p";
   children: ReactNode;
 }) {
   return (
     <section className={cn("ph-city relative overflow-hidden text-white", padding)}>
       <div className="wrap relative flex max-w-[1000px] flex-col items-center gap-6 text-center">
-        <h2 className={cn("h2 m-0 text-balance font-normal tracking-[-0.045em]", ctaHeading[size])}>{heading}</h2>
+        <Heading className={cn("h2 m-0 text-balance font-normal tracking-[-0.045em]", ctaHeading[size])}>{heading}</Heading>
         {text && <p className={cn("m-0 text-[15.5px] text-[#D4D4D4]", textWidth)}>{text}</p>}
         {children}
       </div>

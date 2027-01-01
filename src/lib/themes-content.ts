@@ -145,15 +145,15 @@ export const themeList: Theme[] = [
         "h2": "Connect environmental priorities with institutional decisions",
         "paras": [
           "Management may be considering a new investment, a more resilient supply arrangement, a financing proposition or a funded development program. The business case should explain the intended outcome, the institution's role, expected costs and the assumptions behind delivery. Advisory can help organize these questions and connect them with market and capital preparation.",
-          "Capital Raising and Investment Structuring provides a route for exploring a defined financing case. Where the question concerns policy context or sector participation, Public Affairs and Policy Advisory can frame the institutional engagement. Specialist technical assessments are identified within the actual scope."
+          "Credence Capital and Investment provides a route for exploring a defined financing case. Where the question concerns policy context or sector participation, Credence Public Affairs can frame the institutional engagement. Specialist technical assessments are identified within the actual scope."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -184,35 +184,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can this theme apply outside energy and agriculture",
+            "q": "Can this theme apply outside energy and agriculture?",
             "a": "Yes. Climate exposure and environmental priorities can affect any sector's assets, supply chain, customers or operations. State the institution and decision so the work addresses its particular context rather than general sustainability messaging."
           },
           {
-            "q": "What should a climate finance inquiry include",
+            "q": "What should a climate finance inquiry include?",
             "a": "Explain the project or program, intended outcomes, development stage, budget and available evidence. The capital discussion can then assess readiness and the requirements of the financing route under consideration."
           },
           {
-            "q": "Can you design learning for a management team",
+            "q": "Can you design learning for a management team?",
             "a": "Yes. Identify the decisions participants oversee, their current knowledge and the capability to develop. The Institute confirms the relevant program or organizational learning scope, actual delivery format and assessment arrangements."
           },
           {
-            "q": "Does the assignment include environmental engineering or verification",
+            "q": "Does the assignment include environmental engineering or verification?",
             "a": "Only where appropriate expertise and outputs are expressly included. Commercial research, institutional advisory and specialist technical assessment have different purposes. The mandate should identify required inputs and responsibilities before delivery begins."
           },
           {
-            "q": "Can research assess a sector's resilience challenges",
+            "q": "Can research assess a sector's resilience challenges?",
             "a": "A study can address a defined sector and geography, examining the evidence relevant to the institutional question. Coverage, method, source quality and reporting limits are agreed in the research brief."
           },
           {
-            "q": "Can a development partner fund a thematic program",
+            "q": "Can a development partner fund a thematic program?",
             "a": "A partner can discuss a defined learning, evidence or convening program. Participant criteria, outcomes, budget, reporting and permissible publication are established against the actual funding opportunity and institutional requirements."
           },
           {
-            "q": "How do we decide whether a forum is worthwhile",
+            "q": "How do we decide whether a forum is worthwhile?",
             "a": "Identify the unresolved issue and the institutions whose participation would help address it. The convening brief should specify the discussion or participation output, rather than relying on an event's theme alone."
           },
           {
-            "q": "How do we start",
+            "q": "How do we start?",
             "a": "Send the organization, geography, exposure or opportunity, decision deadline and desired output. Include existing studies or program information so the first scope builds on what is known and targets what still needs evidence."
           }
         ]
@@ -256,7 +256,7 @@ export const themeList: Theme[] = [
       ],
       "btn1": {
         "label": "Discuss your governance priority",
-        "href": "/consult?consult=institute"
+        "href": "https://www.credenceinstitute.ac/contact"
       },
       "btn2": {
         "label": "Explore team learning",
@@ -275,15 +275,15 @@ export const themeList: Theme[] = [
         "h2": "Connect governance with the institution's commercial and public purpose",
         "paras": [
           "A financing or expansion decision often exposes weaknesses in management information, decision authority or organizational readiness. An advisory mandate can examine the institutional and commercial questions within the agreed scope, organize supporting evidence and identify practical next steps. The purpose is to make the decision understandable and implementable.",
-          "Capital Raising and Investment Structuring connects governance readiness with a capital proposition. Public Affairs and Policy Advisory addresses defined policy and stakeholder questions. The assignment identifies specialist inputs where the issue requires them, rather than treating every governance concern as the same mandate."
+          "Credence Capital and Investment connects governance readiness with a capital proposition. Credence Public Affairs addresses defined policy and stakeholder questions. The assignment identifies specialist inputs where the issue requires them, rather than treating every governance concern as the same mandate."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -315,35 +315,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Is this theme only for corporate boards",
+            "q": "Is this theme only for corporate boards?",
             "a": "No. Governance matters in cooperatives, nonprofits, faith-based institutions, public bodies and other organizations. Explain the institution's purpose and decision structure so the work addresses the right accountabilities."
           },
           {
-            "q": "Can governance learning support a growth or capital decision",
+            "q": "Can governance learning support a growth or capital decision?",
             "a": "Yes. Leadership and oversight capability can be connected with the actual decision. The program brief should identify what participants need to understand and how management will apply the learning to the institution's next stage."
           },
           {
-            "q": "What does an institutional diagnostic examine",
+            "q": "What does an institutional diagnostic examine?",
             "a": "The scope can consider capability, processes, information, relationships and gaps relevant to the decision. It defines access, evidence, reporting and the limits of the assessment before work begins."
           },
           {
-            "q": "Can you work with both directors and managers",
+            "q": "Can you work with both directors and managers?",
             "a": "Yes. Their responsibilities should remain clear in the brief. Separate learning or discussion components can reflect oversight and implementation roles while working toward a coherent institutional objective."
           },
           {
-            "q": "Can research findings remain internal",
+            "q": "Can research findings remain internal?",
             "a": "Yes. Agree the intended audience, confidentiality and permitted circulation. A sponsor's reporting requirements and any proposed public release should be addressed before interviews or information collection begin."
           },
           {
-            "q": "Can a sector association commission a governance forum",
+            "q": "Can a sector association commission a governance forum?",
             "a": "A convening can be designed around a shared institutional issue and a defined participant group. Explain the issue, intended discussion and useful output so the event format matches the association's purpose."
           },
           {
-            "q": "Are policies enough to complete the assignment",
+            "q": "Are policies enough to complete the assignment?",
             "a": "The required output depends on the problem. A policy review, leadership program, institutional diagnostic and implementation support are different scopes. The initial discussion should identify which output will resolve the actual gap."
           },
           {
-            "q": "What should we bring to the first discussion",
+            "q": "What should we bring to the first discussion?",
             "a": "Share the institution's role, decision structure, current challenge and deadline. Describe the people involved and the information available. That helps frame a proportionate advisory, learning, research or convening requirement."
           }
         ]
@@ -354,7 +354,7 @@ export const themeList: Theme[] = [
         "links": [
           {
             "label": "Discuss your governance priority",
-            "href": "/consult?consult=institute"
+            "href": "https://www.credenceinstitute.ac/contact"
           },
           {
             "label": "Explore team learning",
@@ -405,17 +405,21 @@ export const themeList: Theme[] = [
         "eb": "01",
         "h2": "Connect enterprise support with a credible commercial pathway",
         "paras": [
-          "A business development brief can examine the market, customers, distribution, financial information and growth assumptions behind an enterprise. Trade and Growth Advisory supports a defined market decision, while Capital Raising and Investment Structuring addresses preparation for a funding discussion.",
+          "A business development brief can examine the market, customers, distribution, financial information and growth assumptions behind an enterprise. Credence Markets supports a defined market decision, while Credence Capital and Investment addresses preparation for a funding discussion.",
           "For a sponsored enterprise program, agree which businesses participate and what outputs they receive. A cohort may need different levels of preparation according to business maturity. Reporting should distinguish participation, completed outputs and subsequent commercial results so program claims remain meaningful."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -446,35 +450,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Who can commission work under this theme",
+            "q": "Who can commission work under this theme?",
             "a": "Women-led enterprises, employers, associations, funders and institutional partners can discuss requirements. Identify whether the buyer seeks support for its own business or a defined participant group so the mandate is properly designed."
           },
           {
-            "q": "Can a funded cohort include businesses at different stages",
+            "q": "Can a funded cohort include businesses at different stages?",
             "a": "It can but the design should recognize different readiness and capability needs. Participant criteria, learning groups and outputs are agreed so early-stage and established businesses are not assessed against the same assumptions."
           },
           {
-            "q": "Can you support a women-led enterprise's capital preparation",
+            "q": "Can you support a women-led enterprise's capital preparation?",
             "a": "A defined mandate can organize the business proposition, financial information and funding materials. The requirement is assessed against the enterprise's stage and the specific financing route, rather than gender alone determining funding suitability."
           },
           {
-            "q": "How do you make learning relevant to participants",
+            "q": "How do you make learning relevant to participants?",
             "a": "Start with their roles, businesses and decisions. An institutional program can use agreed cases and practical outputs, with delivery arrangements designed around participant access and the sponsor's objectives."
           },
           {
-            "q": "Can research examine barriers to market access",
+            "q": "Can research examine barriers to market access?",
             "a": "A study can investigate a defined group, geography and market question. The scope identifies sources, field access and reporting, allowing the findings to guide an institutional decision or program design."
           },
           {
-            "q": "Can an association organize a buyer focused event",
+            "q": "Can an association organize a buyer focused event?",
             "a": "Yes. Explain the participating enterprises, relevant buyer groups and intended interaction. The event brief defines the audience, format and participation outputs rather than promising that attendance will produce a contract."
           },
           {
-            "q": "What can a sponsor expect to receive",
+            "q": "What can a sponsor expect to receive?",
             "a": "The agreed scope states participant criteria, delivery outputs, reporting and publication rights. A sponsor can distinguish completed activities and participant outcomes from longer-term enterprise results that require further observation."
           },
           {
-            "q": "How do we begin a program discussion",
+            "q": "How do we begin a program discussion?",
             "a": "Send the intended group, geography, program objective, available budget or funding status, timing and expected outputs. Include existing evidence about participants so the design builds on known needs."
           }
         ]
@@ -549,17 +553,21 @@ export const themeList: Theme[] = [
         "eb": "02",
         "h2": "Connect leadership and systems with the growth decision",
         "paras": [
-          "Expansion may require stronger management capacity, clearer operating responsibilities or better commercial understanding. A defined advisory mandate can examine the institutional and market questions surrounding that transition. Trade and Growth Advisory and Capital Raising and Investment Structuring provide routes where the capability issue forms part of a broader commercial decision.",
+          "Expansion may require stronger management capacity, clearer operating responsibilities or better commercial understanding. A defined advisory mandate can examine the institutional and market questions surrounding that transition. Both Credence Markets and Credence Capital and Investment provide routes where the capability issue forms part of a broader commercial decision.",
           "A learning program and implementation support should have distinct outputs. Training may develop the people's ability to use a process, while an advisory assignment examines the process or decision itself. The scope makes responsibilities and expected deliverables clear."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ]
       },
@@ -577,35 +585,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Who is the principal buyer under this theme",
+            "q": "Who is the principal buyer under this theme?",
             "a": "Employers, institutional partners and individuals seeking professional development can use different routes. Employer learning starts with the team and organizational objective; individual enrollment starts with a specific program record and its current availability."
           },
           {
-            "q": "Can a program cover several departments",
+            "q": "Can a program cover several departments?",
             "a": "Yes. Identify each group's roles and capability needs. Shared objectives can sit alongside role-specific examples or sessions, so the program avoids treating directors, managers and technical teams as interchangeable participants."
           },
           {
-            "q": "How do we define a useful learning outcome",
+            "q": "How do we define a useful learning outcome?",
             "a": "State what participants should understand, decide or produce after learning. Link that outcome to a relevant organizational task and agree the assessment or evidence of application within the actual program scope."
           },
           {
-            "q": "Can training use our organization's information",
+            "q": "Can training use our organization's information?",
             "a": "An employer program can use an agreed case where appropriate. The brief establishes what information may be shared, how it will be used and whether anonymized examples are preferable for participant discussion."
           },
           {
-            "q": "Do course titles imply an external qualification",
+            "q": "Do course titles imply an external qualification?",
             "a": "No. Awarding and assessment arrangements vary. Check the selected program's issuing body, approval status and actual certificate. Employer learning also needs its own agreed attendance or assessment record."
           },
           {
-            "q": "Can a partner fund a workforce cohort",
+            "q": "Can a partner fund a workforce cohort?",
             "a": "A partner can commission a defined program for an agreed participant group. Confirm selection criteria, learning objectives, delivery mode, budget and reporting before making recruitment or credential commitments."
           },
           {
-            "q": "Can research identify the capability gap first",
+            "q": "Can research identify the capability gap first?",
             "a": "Yes. A diagnostic or study can examine roles, institutional needs and available evidence. The findings can guide the program design and identify whether the problem also requires a management or systems response."
           },
           {
-            "q": "How do we request employer learning",
+            "q": "How do we request employer learning?",
             "a": "Share the team size, roles, business priority, timing and delivery constraints. Explain the practical outcome required and existing capability information. The Institute will assess fit and propose the appropriate learning scope."
           }
         ]
@@ -624,7 +632,7 @@ export const themeList: Theme[] = [
           },
           {
             "label": "Discuss institutional research",
-            "href": "/consult?consult=institute"
+            "href": "/consult?consult=research"
           }
         ]
       }
@@ -668,16 +676,20 @@ export const themeList: Theme[] = [
         "h2": "Build a program around the real access conditions",
         "paras": [
           "Participants may face different constraints involving location, language, time, technology, physical access or the way a service is explained. A brief should identify which constraints matter in the actual setting. This allows the institution to choose suitable recruitment, communication and delivery methods and establish who is responsible for them.",
-          "An enterprise-support mandate can connect a participant's market or capital question with the relevant service. Trade and Growth Advisory addresses commercial market decisions, while Capital Raising and Investment Structuring supports defined funding preparation. Participation in a program and readiness for a particular transaction remain different outcomes."
+          "An enterprise-support mandate can connect a participant's market or capital question with the relevant service. Credence Markets addresses commercial market decisions, while Credence Capital and Investment supports defined funding preparation. Participation in a program and readiness for a particular transaction remain different outcomes."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -708,35 +720,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Is this theme limited to one type of participant",
+            "q": "Is this theme limited to one type of participant?",
             "a": "No. Inclusion and accessibility depend on the actual group and context. Describe who should participate, the opportunity involved and the barriers you want to understand or address before selecting an intervention."
           },
           {
-            "q": "Can accessibility be built into a learning brief",
+            "q": "Can accessibility be built into a learning brief?",
             "a": "Yes. State the relevant access requirements when planning the program. Delivery commitments, materials, timing and assessment arrangements need to be confirmed against participant needs and available resources."
           },
           {
-            "q": "Can research help identify participation barriers",
+            "q": "Can research help identify participation barriers?",
             "a": "A study can examine an identified service, program or market and the experience of its intended users. Agree the question, participant access, method and reporting so the evidence supports a clear institutional choice."
           },
           {
-            "q": "Can a funder commission enterprise support learning",
+            "q": "Can a funder commission enterprise support learning?",
             "a": "A partner can discuss a defined cohort with participant criteria, learning outcomes, delivery arrangements and reporting. The program design should recognize different enterprise stages and practical access conditions."
           },
           {
-            "q": "Does participation mean an enterprise is ready for finance",
+            "q": "Does participation mean an enterprise is ready for finance?",
             "a": "No. A program can build capability or improve access, while financing readiness depends on the enterprise and proposed funding route. A separate mandate can identify the commercial and information requirements."
           },
           {
-            "q": "How can an event include participant perspectives",
+            "q": "How can an event include participant perspectives?",
             "a": "The convening brief can identify the groups, suitable format and contribution expected. Participation design should consider access and preparation, with an output that the commissioning institution can use."
           },
           {
-            "q": "What should a sponsor measure",
+            "q": "What should a sponsor measure?",
             "a": "Agree measures tied to the program's objectives: access, participation, completed learning or outputs and the relevant subsequent change. Distinguish activity records from outcomes that require additional evidence or follow-up."
           },
           {
-            "q": "How do we start an inclusion program discussion",
+            "q": "How do we start an inclusion program discussion?",
             "a": "Share the participant group, geography, opportunity, known constraints, timing and available budget. Include existing evidence and the output needed, so the initial scope addresses the unresolved participation issue."
           }
         ]
@@ -799,15 +811,15 @@ export const themeList: Theme[] = [
         "h2": "Connect the customer question with the institutional response",
         "paras": [
           "A product or growth decision needs evidence about the customer segment, the proposition and the way the service is delivered. Management may need to examine communication, distribution, retention or the operating capability behind customer support. A defined advisory brief can organize these commercial questions and identify information gaps.",
-          "Trade and Growth Advisory supports market and expansion decisions. Public Affairs and Policy Advisory provides a route where a policy or stakeholder issue shapes the institution's response. The scope establishes required specialist expertise and the responsibilities of the delivery team."
+          "Credence Markets supports market and expansion decisions. Credence Public Affairs provides a route where a policy or stakeholder issue shapes the institution's response. The scope establishes required specialist expertise and the responsibilities of the delivery team."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -839,35 +851,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Is this theme relevant outside financial services",
+            "q": "Is this theme relevant outside financial services?",
             "a": "Yes. Customer understanding and trust matter across consumer products, services and digital platforms. Describe the service, customer group and issue so the scope fits the actual relationship rather than a generic sector assumption."
           },
           {
-            "q": "Can research examine why customers leave a service",
+            "q": "Can research examine why customers leave a service?",
             "a": "A defined study can investigate an identified customer segment and behavior. The research question, available data and access determine the method and the conclusions it can support for management."
           },
           {
-            "q": "Can employer learning address customer facing teams",
+            "q": "Can employer learning address customer facing teams?",
             "a": "Yes. Identify the team's responsibilities, current challenge and practical outcome. A learning program can connect service, commercial and digital subjects with the processes participants use in their roles."
           },
           {
-            "q": "Does this theme promise cybersecurity testing",
+            "q": "Does this theme promise cybersecurity testing?",
             "a": "No. A learning, market or institutional brief is distinct from a technical security assessment. Required technical testing or other specialist work is expressly scoped with the appropriate expertise for the actual assignment."
           },
           {
-            "q": "Can a policy issue be addressed through public affairs",
+            "q": "Can a policy issue be addressed through public affairs?",
             "a": "State the issue, institutional role and desired engagement output. A public affairs scope can organize evidence and stakeholder relationships, with specialist inputs identified according to the subject."
           },
           {
-            "q": "How do you handle private customer information",
+            "q": "How do you handle private customer information?",
             "a": "The commissioning brief should establish what information is necessary, authorized access and permitted use before collection. A study can often use aggregated or appropriately prepared evidence rather than unnecessary personal details."
           },
           {
-            "q": "Can we commission a consumer trust forum",
+            "q": "Can we commission a consumer trust forum?",
             "a": "Yes. Explain the issue, audience and intended discussion output. The format and publication arrangements should support a focused institutional conversation, with clear responsibilities for participants and sponsors."
           },
           {
-            "q": "What should we send in an inquiry",
+            "q": "What should we send in an inquiry?",
             "a": "Share the organization, product or service, customer segment, decision and timing. Identify the output required, such as a research brief, learning program, market assessment or stakeholder discussion."
           }
         ]
@@ -911,7 +923,7 @@ export const themeList: Theme[] = [
       ],
       "btn1": {
         "label": "Discuss a youth or enterprise program",
-        "href": "/consult?consult=institute"
+        "href": "/consult?consult=enterprise"
       },
       "btn2": {
         "label": "Explore institutional learning",
@@ -942,17 +954,21 @@ export const themeList: Theme[] = [
         "eb": "02",
         "h2": "Connect enterprise ambition with market and capital understanding",
         "paras": [
-          "An emerging enterprise may need to understand customers, distribution, revenue and the information required for funding. Trade and Growth Advisory and Capital Raising and Investment Structuring offer routes for defined commercial decisions. The enterprise's stage and proposition determine the scope.",
+          "An emerging enterprise may need to understand customers, distribution, revenue and the information required for funding. Both Credence Markets and Credence Capital and Investment offer routes for defined commercial decisions. The enterprise's stage and proposition determine the scope.",
           "An institutional program can build enterprise capability without implying every participant is ready for investment. Distinguish learning outputs, business preparation and actual commercial outcomes. This helps the sponsor design a useful intervention and communicate results accurately."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ]
       },
@@ -970,35 +986,35 @@ export const themeList: Theme[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Who can fund or commission a youth program",
+            "q": "Who can fund or commission a youth program?",
             "a": "Employers, public institutions, associations and development partners can discuss a defined program. The brief identifies the participant group, objectives, funding conditions, outputs and reporting arrangements rather than assuming eligibility for every funding call."
           },
           {
-            "q": "Can a cohort include students professionals and entrepreneurs",
+            "q": "Can a cohort include students professionals and entrepreneurs?",
             "a": "It can but their starting points and intended outcomes differ. Program design should identify appropriate groups, content and assessment so each participant receives learning relevant to the transition they are making."
           },
           {
-            "q": "Does completing a course guarantee employment",
+            "q": "Does completing a course guarantee employment?",
             "a": "No. A program develops stated capability and confirms the actual assessment or completion record. Employment depends on other conditions and should not be presented as a guaranteed course outcome."
           },
           {
-            "q": "Can enterprise learning lead to an advisory mandate",
+            "q": "Can enterprise learning lead to an advisory mandate?",
             "a": "An enterprise can request a separate market or capital scope where it has a defined commercial requirement. Learning participation alone does not establish readiness; the business model, stage and available evidence determine the next work."
           },
           {
-            "q": "Can research inform participant selection",
+            "q": "Can research inform participant selection?",
             "a": "A study can examine the needs and conditions of an identified group. The commissioning institution should agree how findings will guide the program and what other criteria are relevant to participation."
           },
           {
-            "q": "What does intergenerational opportunity mean in a program",
+            "q": "What does intergenerational opportunity mean in a program?",
             "a": "It can concern the transfer of capability, leadership or institutional knowledge between groups. State the actual organizational or community transition so the program has a clear purpose and appropriate participants."
           },
           {
-            "q": "Can an event connect participants with institutions",
+            "q": "Can an event connect participants with institutions?",
             "a": "A convening can organize relevant professional or enterprise interaction. Define the audience, format and intended output; the opportunity created by participation should be explained separately from an employment or investment result."
           },
           {
-            "q": "What is needed for an initial brief",
+            "q": "What is needed for an initial brief?",
             "a": "Share the participant group, location, starting point, intended transition, timing and budget. Include existing evidence and the output required so the discussion can identify a suitable learning, research or convening format."
           }
         ]
@@ -1009,7 +1025,7 @@ export const themeList: Theme[] = [
         "links": [
           {
             "label": "Discuss a youth or enterprise program",
-            "href": "/consult?consult=institute"
+            "href": "/consult?consult=enterprise"
           },
           {
             "label": "Explore institutional learning",

@@ -2,7 +2,7 @@
 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Hero } from "@/components/site/hero";
-import { Arrow, num } from "@/components/site/primitives";
+import { Arrow } from "@/components/site/primitives";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -12,13 +12,6 @@ import { firestore } from "@/firebase";
 import { track } from "@/lib/analytics";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
-
-const featuredStudies = [
-  { tag: "Capital Raising", t: "Unlocking Venture Capital for a Kenyan Mobility Startup" },
-  { tag: "Structuring", t: "Cross-Border IP Structuring for a Creative Tech Company" },
-  { tag: "Tax", t: "Tax Optimization for an Agro-Export Business" },
-  { tag: "Regulatory", t: "Regulatory Licensing for a Pan-African Fintech Platform" },
-];
 
 const formSchema = z.object({
   fullName: z.string().min(1, "Full name is required"),
@@ -97,26 +90,6 @@ export default function CaseStudiesPage() {
         intro="We have supported businesses, governments, cooperatives and digital ventures with practical advisory that can be put into action."
         btn1={{ label: "Book a Consultation", href: "/consult" }}
       />
-
-      <section className="py-32">
-        <div className="wrap">
-          <div className="eb mb-[18px] text-[12px]">Case Studies</div>
-          <h2 className={`${h2} mb-14`}>Featured case studies</h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-7">
-            {featuredStudies.map((c, i) => (
-              <div key={c.t} className="flex flex-col gap-4">
-                <div className="ph relative h-60">
-                  <span className="absolute bottom-2.5 left-2.5 flex gap-1">
-                    <span className="bg-white px-2 py-[3px] text-[10.5px] text-ink">{num(i)}</span>
-                    <span className="bg-primary px-2 py-[3px] text-[10.5px] text-ink">{c.tag}</span>
-                  </span>
-                </div>
-                <h3 className="m-0 text-[17px] font-medium leading-[1.3] tracking-[-0.01em]">{c.t}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="on-dark bg-ink py-32 text-white">
         <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-14">

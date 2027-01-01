@@ -155,16 +155,20 @@ export const audienceList: Audience[] = [
         "h2": "Connect financing with the cooperative's actual model",
         "paras": [
           "The capital case should explain what the institution is building, how it earns or serves members and what obligations the proposed funding creates. A preparation mandate can organize financial information, governance material, business assumptions and the intended investment. The specific scope identifies the gaps management needs to resolve.",
-          "Capital Raising and Investment Structuring provides the route for a defined cooperative financing discussion. Trade and Growth Advisory supports market and distribution decisions where the cooperative operates an enterprise. The brief should connect member purpose with commercial economics rather than treat one as a substitute for the other."
+          "Credence Capital and Investment provides the route for a defined cooperative financing discussion. Credence Markets supports market and distribution decisions where the cooperative operates an enterprise. The brief should connect member purpose with commercial economics rather than treat one as a substitute for the other."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -179,6 +183,12 @@ export const audienceList: Audience[] = [
         "paras": [
           "Credence Institute offers professional and institutional learning. A cooperative can identify capability needs in oversight, leadership, financial understanding, enterprise management or market development. Separate director and management responsibilities in the learning brief so the content fits the decisions participants actually make.",
           "An employer or sponsored program can use an agreed cooperative case and practical outputs. Confirm participant roles, delivery mode, assessment and the actual completion or credential record through the Institute. The organization can then connect learning with a management priority and observe how capability is applied."
+        ],
+        "links": [
+          {
+            "label": "See the Cooperatives Leadership Academy",
+            "href": "https://www.credenceinstitute.ac/pathways/cooperatives-leadership-academy"
+          }
         ]
       },
       {
@@ -195,35 +205,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can a cooperative request both board learning and financing support",
+            "q": "Can a cooperative request both board learning and financing support?",
             "a": "Yes. The requirements should have clear outputs and responsibilities. Board learning develops oversight capability; financing preparation organizes the commercial and institutional case for the funding route being considered."
           },
           {
-            "q": "Do you work with agricultural and housing cooperatives",
+            "q": "Do you work with agricultural and housing cooperatives?",
             "a": "The scope can be assessed for different cooperative models. Explain the institution's purpose, membership, enterprise activity and decision so the work reflects its actual operating and capital needs."
           },
           {
-            "q": "What information should we bring to a capital discussion",
+            "q": "What information should we bring to a capital discussion?",
             "a": "Share the funding purpose, available financial information, current business activities, governance structure, proposed investment and timing. The first review identifies what further preparation is needed before a meaningful financing proposition can be developed."
           },
           {
-            "q": "Can learning be funded for a group of cooperatives",
+            "q": "Can learning be funded for a group of cooperatives?",
             "a": "An institutional partner can discuss a cohort with defined participant criteria, learning outcomes and reporting. The program should recognize differences in cooperative type, maturity and participant roles rather than use one assumed starting point."
           },
           {
-            "q": "Can research examine member or customer needs",
+            "q": "Can research examine member or customer needs?",
             "a": "A commissioned brief can investigate an identified institutional or commercial question. Agree participant access, information use, method and reporting so the study produces evidence management can act on."
           },
           {
-            "q": "Can we participate in or commission a cooperative event",
+            "q": "Can we participate in or commission a cooperative event?",
             "a": "Yes. Review actual available event records for participation or define an audience and purpose for a commissioned convening. Sponsorship, production and participation arrangements are agreed for that specific format."
           },
           {
-            "q": "How does a market entry assignment fit a cooperative",
+            "q": "How does a market entry assignment fit a cooperative?",
             "a": "Where the cooperative sells products or services, an assignment can assess demand, channels and expansion assumptions. The brief connects the market decision with operating capacity and the institution's member purpose."
           },
           {
-            "q": "How do we begin",
+            "q": "How do we begin?",
             "a": "Send the cooperative type, principal activities, decision or capability need, timing and desired output. Include existing information and the people responsible for the decision so the scope can be framed appropriately."
           }
         ]
@@ -285,21 +295,25 @@ export const audienceList: Audience[] = [
         "eb": "01",
         "h2": "Organize the commercial and capital case",
         "paras": [
-          "An expansion proposition should explain the market, customer or channel, operating model and investment required. Trade and Growth Advisory supports defined entry and growth decisions. A corporate mandate can identify evidence gaps, review the route and organize the assumptions management needs to assess.",
-          "Capital Raising and Investment Structuring provides a route for investment readiness, capital planning and related reporting requirements. Where an assignment involves a public decision or institutional issue, Public Affairs and Policy Advisory can address the agreed policy and stakeholder scope."
+          "An expansion proposition should explain the market, customer or channel, operating model and investment required. Credence Markets supports defined entry and growth decisions. A corporate mandate can identify evidence gaps, review the route and organize the assumptions management needs to assess.",
+          "Credence Capital and Investment provides a route for investment readiness, capital planning and related reporting requirements. Where an assignment involves a public decision or institutional issue, Credence Public Affairs can address the agreed policy and stakeholder scope."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -321,12 +335,12 @@ export const audienceList: Audience[] = [
         "eb": "03",
         "h2": "Commission evidence and relevant engagement",
         "paras": [
-          "Private Research and Market Intelligence can examine customers, competitors, markets, capital landscapes or institutional capability. Agree the question, sources, reporting audience and rights to use the findings. A focused market scan and a primary study have different depth, timetable and cost.",
+          "Credence Intelligence can examine customers, competitors, markets, capital landscapes or institutional capability. Agree the question, sources, reporting audience and rights to use the findings. A focused market scan and a primary study have different depth, timetable and cost.",
           "Credence Engage offers commissioned corporate events, sector convening and sponsorship routes. A brief can define the audience, theme, format and production responsibilities. Credible Perspectives provides public analysis and editorial formats; corporate research or media commissions state their own purpose, approvals and distribution arrangements."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]
@@ -336,35 +350,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can you support a team that already has internal specialists",
+            "q": "Can you support a team that already has internal specialists?",
             "a": "Yes. Identify what the corporation can supply and the work it needs externally. The scope can focus on evidence, preparation, specialist coordination or a defined output that complements the internal team."
           },
           {
-            "q": "Can a mandate cover several African markets",
+            "q": "Can a mandate cover several African markets?",
             "a": "The assignment states the countries, decisions and outputs included. Markets need specific evidence and delivery arrangements; a regional strategy should not imply that every jurisdiction has identical demand, distribution or institutional conditions."
           },
           {
-            "q": "What does an executive learning brief require",
+            "q": "What does an executive learning brief require?",
             "a": "Share the participant roles, current challenge, capability to develop and delivery constraints. Explain the practical application expected so the Institute can propose content and format relevant to leadership responsibilities."
           },
           {
-            "q": "Can research be used in a board paper",
+            "q": "Can research be used in a board paper?",
             "a": "A commissioned output can be designed for a board or executive audience. Agree the decision, method, confidence limits and reporting format so the material is suitable for the institution's approval process."
           },
           {
-            "q": "Can you organize a corporate launch or conference",
+            "q": "Can you organize a corporate launch or conference?",
             "a": "A commissioned event starts with the audience and objective. Production, participation, content approvals and follow-up outputs are agreed before execution so responsibilities and expenditure are clear."
           },
           {
-            "q": "Can we sponsor a Credence event",
+            "q": "Can we sponsor a Credence event?",
             "a": "Discuss the actual available event and audience. A sponsorship package should identify participation rights and deliverables relevant to the corporation's objective, rather than rely on a general promise of brand visibility."
           },
           {
-            "q": "How are confidential materials treated",
+            "q": "How are confidential materials treated?",
             "a": "The mandate establishes authorized information access, permitted use and reporting circulation. The corporation should identify sensitive material and disclosure conditions before providing documents for learning, research or advisory."
           },
           {
-            "q": "What should the first inquiry contain",
+            "q": "What should the first inquiry contain?",
             "a": "Send the corporate owner, objective, markets, decision deadline and output required. Add available information and expected internal contributions so the assignment can be scoped around the actual gap."
           }
         ]
@@ -426,16 +440,16 @@ export const audienceList: Audience[] = [
         "eb": "01",
         "h2": "Develop a credible basis for enterprise and funding decisions",
         "paras": [
-          "Where the institution operates an enterprise or considers an investment, management needs to understand the commercial assumptions, capital requirement and delivery capacity. Capital Raising and Investment Structuring provides a route for defined funding preparation. The scope connects the proposal with available financial and institutional information.",
-          "Trade and Growth Advisory supports a market or expansion decision where relevant. A program pursuing donor funding needs its own eligibility, budget and delivery proposition. The institution should distinguish the intended public or community benefit from the commercial activity and obligations involved."
+          "Where the institution operates an enterprise or considers an investment, management needs to understand the commercial assumptions, capital requirement and delivery capacity. Credence Capital and Investment provides a route for defined funding preparation. The scope connects the proposal with available financial and institutional information.",
+          "Credence Markets supports a market or expansion decision where relevant. A program pursuing donor funding needs its own eligibility, budget and delivery proposition. The institution should distinguish the intended public or community benefit from the commercial activity and obligations involved."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           }
         ],
@@ -467,35 +481,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Is the work limited to commercial enterprises owned by an institution",
+            "q": "Is the work limited to commercial enterprises owned by an institution?",
             "a": "No. The brief may address governance, leadership, capability, research or program needs as well as an enterprise decision. Explain the institution's role and the specific responsibility the work should support."
           },
           {
-            "q": "Can a governing council receive institutional learning",
+            "q": "Can a governing council receive institutional learning?",
             "a": "Yes. Identify members' oversight responsibilities, current capability and decisions ahead. A learning program can be scoped around governance, leadership and financial understanding, with relevant institutional examples."
           },
           {
-            "q": "Can you help prepare a community program for funding",
+            "q": "Can you help prepare a community program for funding?",
             "a": "A defined scope can organize the program objective, delivery model, budget, institutional information and funding materials. Requirements depend on the actual opportunity and the institution's readiness; the brief identifies those conditions."
           },
           {
-            "q": "Can an institution assess an enterprise expansion",
+            "q": "Can an institution assess an enterprise expansion?",
             "a": "Yes. A market or capital assignment can examine the business proposition, operating capacity and supporting evidence. Keep the enterprise's economics and the institution's mission clear when defining the decision and responsibilities."
           },
           {
-            "q": "Can research examine community needs",
+            "q": "Can research examine community needs?",
             "a": "A commissioned study can investigate an identified group and question. The brief establishes participant access, method, information use and reporting so findings provide a basis for an institutional choice."
           },
           {
-            "q": "Can a partner sponsor learning for our team",
+            "q": "Can a partner sponsor learning for our team?",
             "a": "A sponsor can discuss a defined program with participant criteria, outcomes, budget and reporting. Delivery and assessment are confirmed through the Institute rather than assumed from the institutional affiliation."
           },
           {
-            "q": "Can we commission a forum or institutional event",
+            "q": "Can we commission a forum or institutional event?",
             "a": "Yes. Explain the audience, purpose and format. The scope identifies production, participation, content responsibilities and any funding or publication arrangements before execution begins."
           },
           {
-            "q": "What should we include in an inquiry",
+            "q": "What should we include in an inquiry?",
             "a": "Share the institution, governing or management owner, mission, requirement and timing. Identify the desired output and information already available so the initial discussion can frame a proportionate scope."
           }
         ]
@@ -557,16 +571,16 @@ export const audienceList: Audience[] = [
         "eb": "01",
         "h2": "Test the entry thesis and identify the practical route",
         "paras": [
-          "Trade and Growth Advisory supports market selection, entry and expansion decisions. A defined scope can examine demand, channels, potential counterparts and the assumptions behind operating locally. The purpose is to identify a credible route and the information required to evaluate it.",
-          "Capital Raising and Investment Structuring provides a route for the capital questions within an investment or institutional proposition. The assignment states the preparation and analytical outputs and identifies specialist inputs required for the actual transaction or project. Local knowledge and commercial assessment should connect with the investor's existing team."
+          "Credence Markets supports market selection, entry and expansion decisions. A defined scope can examine demand, channels, potential counterparts and the assumptions behind operating locally. The purpose is to identify a credible route and the information required to evaluate it.",
+          "Credence Capital and Investment provides a route for the capital questions within an investment or institutional proposition. The assignment states the preparation and analytical outputs and identifies specialist inputs required for the actual transaction or project. Local knowledge and commercial assessment should connect with the investor's existing team."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
           },
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -580,12 +594,12 @@ export const audienceList: Audience[] = [
         "eb": "02",
         "h2": "Build an evidence base for the decision",
         "paras": [
-          "Private Research and Market Intelligence can assess an identified sector, customer segment, ecosystem or capital landscape. A market scan may answer an early decision; a more extensive study may be needed for a substantial commitment. Agree the method, sources, confidence limits and reporting format.",
+          "Credence Intelligence can assess an identified sector, customer segment, ecosystem or capital landscape. A market scan may answer an early decision; a more extensive study may be needed for a substantial commitment. Agree the method, sources, confidence limits and reporting format.",
           "Credible Perspectives offers public policy and market analysis for wider context. Commissioned work addresses the investor's specific question and permitted use. Keeping these routes distinct makes it clear whether you are reading general intelligence or buying evidence for a private investment decision."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]
@@ -596,11 +610,11 @@ export const audienceList: Audience[] = [
         "h2": "Develop local capability and relevant institutional engagement",
         "paras": [
           "Credence Institute can assess learning for executives, teams and institutional partners entering a market. The program brief identifies participants' responsibilities and the knowledge they need to apply. Employer learning can connect market context with leadership, distribution, financial understanding and operational capability.",
-          "Credence Engage provides events, industry participation and commissioned convening. The relevant audience and intended interaction should determine the format. Public Affairs and Policy Advisory addresses a separately defined policy or stakeholder requirement where it affects the investment decision."
+          "Credence Engage provides events, industry participation and commissioned convening. The relevant audience and intended interaction should determine the format. Credence Public Affairs addresses a separately defined policy or stakeholder requirement where it affects the investment decision."
         ],
         "chips": [
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ]
@@ -610,35 +624,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Is Kenya always the destination for the mandate",
+            "q": "Is Kenya always the destination for the mandate?",
             "a": "Kenya is the starting point for this proposition. An assignment can assess other identified markets where the brief and delivery arrangements support them. The scope names the actual countries and outputs rather than implying uniform regional coverage."
           },
           {
-            "q": "Can we begin with a preliminary market scan",
+            "q": "Can we begin with a preliminary market scan?",
             "a": "Yes. State the investment thesis and immediate decision. A focused scan can test relevant assumptions and identify whether a deeper study or entry mandate is warranted before larger expenditure."
           },
           {
-            "q": "Can you work alongside our international team",
+            "q": "Can you work alongside our international team?",
             "a": "A mandate can complement your existing expertise and information. Identify what the investor's team will supply, the local or analytical work needed and the reporting format required for internal review."
           },
           {
-            "q": "Can you identify relevant market participants",
+            "q": "Can you identify relevant market participants?",
             "a": "A research or entry scope can map an identified ecosystem and potential counterpart categories. The brief states the evidence and engagement work included; a list of contacts is different from verified commercial suitability."
           },
           {
-            "q": "Does an entry mandate include every technical or legal requirement",
+            "q": "Does an entry mandate include every technical or legal requirement?",
             "a": "The scope identifies the work and specialist inputs required for the actual investment. Commercial assessment, technical diligence and legal execution serve different purposes and need clear delivery responsibilities."
           },
           {
-            "q": "Can managers receive Kenya focused learning",
+            "q": "Can managers receive Kenya focused learning?",
             "a": "Yes. Explain their roles and the market knowledge or institutional capability required. The Institute can assess a program brief and confirm content, delivery mode and relevant assessment."
           },
           {
-            "q": "Can we participate in a sector event before deciding",
+            "q": "Can we participate in a sector event before deciding?",
             "a": "Review actual event records and audience fit or discuss a commissioned convening. Participation can support understanding and relevant interaction, while the investment decision still needs its own evidence and assessment."
           },
           {
-            "q": "What should an initial inquiry contain",
+            "q": "What should an initial inquiry contain?",
             "a": "Share the investor type, sector, proposition, intended countries, decision timing and output required. Include existing research and the scope of your team's work so the mandate targets the unresolved questions."
           }
         ]
@@ -700,12 +714,12 @@ export const audienceList: Audience[] = [
         "eb": "01",
         "h2": "Commission evidence for the decision being made",
         "paras": [
-          "Research and Market Intelligence can examine sectors, markets, ecosystems, institutional capability or policy questions. The work begins with the decision and the evidence needed to support it. Sources, access, method, review arrangements and deliverables are agreed before research starts.",
+          "Credence Intelligence can examine sectors, markets, ecosystems, institutional capability or policy questions. The work begins with the decision and the evidence needed to support it. Sources, access, method, review arrangements and deliverables are agreed before research starts.",
           "A focused diagnostic may identify capability or relationship gaps. A broader study may require primary data and several institutional perspectives. The scope should explain the limits of the evidence, the intended reporting audience and whether findings will be published. Public analysis through Credible Perspectives remains a separate editorial route."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ],
@@ -729,11 +743,11 @@ export const audienceList: Audience[] = [
         "h2": "Convene stakeholders around a clear question",
         "paras": [
           "Credence Engage provides commissioned forums and participation platforms. A public institution can identify the issue, the relevant participants and the discussion or engagement output required. Production, invitation, content and reporting responsibilities should be explicit so the event supports the mandate.",
-          "Public Affairs and Policy Advisory provides a route for a defined institutional or policy assignment. Where the objective concerns capital or enterprise development, the brief can identify the relevant commercial and financing questions. Procurement, approvals and specialist requirements are established for the actual commissioning process."
+          "Credence Public Affairs provides a route for a defined institutional or policy assignment. Where the objective concerns capital or enterprise development, the brief can identify the relevant commercial and financing questions. Procurement, approvals and specialist requirements are established for the actual commissioning process."
         ],
         "chips": [
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ]
@@ -743,35 +757,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "What kinds of public institutions can approach Credence",
+            "q": "What kinds of public institutions can approach Credence?",
             "a": "Government units, agencies and public institutions can discuss a research, learning, convening or advisory requirement. Identify the responsible institution, authorized mandate and decision so the work has a clear commissioning basis."
           },
           {
-            "q": "Can you help frame a research question before commissioning",
+            "q": "Can you help frame a research question before commissioning?",
             "a": "An initial discussion can clarify the decision and evidence required. The formal brief should then define coverage, method, outputs, timetable and review arrangements suitable for the institution's commissioning process."
           },
           {
-            "q": "Can a study support a policy or program decision",
+            "q": "Can a study support a policy or program decision?",
             "a": "Yes. The scope should state the decision, relevant sources and reporting audience. Findings need to distinguish evidence, assumptions and limits so the institution understands what conclusions the method supports."
           },
           {
-            "q": "Can learning be delivered for a mixed institutional cohort",
+            "q": "Can learning be delivered for a mixed institutional cohort?",
             "a": "A program can include several institutions or roles where the design addresses their different needs. Agree participant criteria, learning objectives, delivery mode and assessment rather than assume one standard starting point."
           },
           {
-            "q": "Can you organize a stakeholder forum",
+            "q": "Can you organize a stakeholder forum?",
             "a": "A commissioned convening can define the issue, participants and outputs. The brief sets production, content, participation and reporting responsibilities and explains how the discussion serves the institution's mandate."
           },
           {
-            "q": "Can research outputs be published",
+            "q": "Can research outputs be published?",
             "a": "Publication rights and review arrangements are agreed with the commissioning institution. A publicly released study, an internal diagnostic and an editorial article require different permissions and attribution."
           },
           {
-            "q": "Do you promise a particular policy or procurement outcome",
+            "q": "Do you promise a particular policy or procurement outcome?",
             "a": "The assignment delivers the agreed research, learning, engagement or advisory work. Decisions remain with the responsible institutions and procedures. The scope should state outputs and responsibilities that the delivery team can actually fulfill."
           },
           {
-            "q": "What information is useful in an inquiry",
+            "q": "What information is useful in an inquiry?",
             "a": "Share the institution and unit, mandate, decision, scope, timing and commissioning requirements. Include available studies and the expected output so the discussion can identify a suitable method and delivery basis."
           }
         ]
@@ -833,17 +847,21 @@ export const audienceList: Audience[] = [
         "eb": "01",
         "h2": "Build a coherent growth and capital case",
         "paras": [
-          "Capital Raising and Investment Structuring supports readiness and capital decisions. A preparation scope can organize financial information, growth assumptions, investor materials and the information behind the proposed use of funding. It should identify gaps the business can address and the outputs required for a meaningful funding discussion.",
-          "Trade and Growth Advisory supports a defined expansion choice. A new market, channel or product route should be tested against demand, operating capacity and its investment requirement. The assignment connects the opportunity with the commercial realities of the enterprise rather than assume scale automatically improves economics."
+          "Credence Capital and Investment supports readiness and capital decisions. A preparation scope can organize financial information, growth assumptions, investor materials and the information behind the proposed use of funding. It should identify gaps the business can address and the outputs required for a meaningful funding discussion.",
+          "Credence Markets supports a defined expansion choice. A new market, channel or product route should be tested against demand, operating capacity and its investment requirement. The assignment connects the opportunity with the commercial realities of the enterprise rather than assume scale automatically improves economics."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           },
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -865,12 +883,12 @@ export const audienceList: Audience[] = [
         "eb": "03",
         "h2": "Use evidence and relevant connections",
         "paras": [
-          "Private Research and Market Intelligence can examine customers, competitors, channels or an expansion geography. State the decision and the evidence already available so the work targets the unresolved assumptions. A focused scan may be sufficient for an early choice, while a larger commitment may need deeper fieldwork.",
+          "Credence Intelligence can examine customers, competitors, channels or an expansion geography. State the decision and the evidence already available so the work targets the unresolved assumptions. A focused scan may be sufficient for an early choice, while a larger commitment may need deeper fieldwork.",
           "Credence Engage offers actual event participation, sponsorship and commissioned convening. Select the audience and format that fit the business's objective. Credible Perspectives supplies public analysis for wider context; private evidence and commercial advice retain a distinct scope and output."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ]
@@ -880,35 +898,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "How established should a business be before requesting support",
+            "q": "How established should a business be before requesting support?",
             "a": "The scope depends on the decision, stage and information available. A growing enterprise with customers may need to organize its next investment, while an earlier business may first need to test its market and revenue assumptions."
           },
           {
-            "q": "Can we start with an investment readiness assessment",
+            "q": "Can we start with an investment readiness assessment?",
             "a": "Yes. Explain the intended funding, use of proceeds and business stage. The initial scope can identify the information, governance and commercial preparation required before more extensive investor engagement."
           },
           {
-            "q": "Can you assess whether a new market makes sense",
+            "q": "Can you assess whether a new market makes sense?",
             "a": "A defined market brief can examine demand, competition, channels and the operating assumptions behind entry. Specify the product and geography so the work answers a decision rather than produces a general market overview."
           },
           {
-            "q": "Can owner and manager learning be combined",
+            "q": "Can owner and manager learning be combined?",
             "a": "Yes. Identify their roles and different responsibilities. A program can share relevant business context while using suitable examples and outputs for strategic and day-to-day management decisions."
           },
           {
-            "q": "Does a training program include implementation in our business",
+            "q": "Does a training program include implementation in our business?",
             "a": "The program develops stated capability and practical learning outputs. Implementation support is separately scoped where needed, so the enterprise understands the delivery responsibilities and what is included."
           },
           {
-            "q": "Can research be proportionate to a smaller business budget",
+            "q": "Can research be proportionate to a smaller business budget?",
             "a": "The brief should focus on the decision and the evidence required. Coverage and method can be assessed accordingly, with a clear explanation of what a smaller scope can and cannot establish."
           },
           {
-            "q": "Is an event a useful route for our enterprise",
+            "q": "Is an event a useful route for our enterprise?",
             "a": "It may be where the actual audience and participation format match the objective. Review the current event record and package or define a commissioned requirement; attendance does not replace the business's own sales preparation."
           },
           {
-            "q": "What should we send first",
+            "q": "What should we send first?",
             "a": "Share the business model, current market, growth decision, funding or capability need and deadline. Add available financial or customer evidence and the output required so the initial scope targets the next stage."
           }
         ]
@@ -970,16 +988,16 @@ export const audienceList: Audience[] = [
         "eb": "01",
         "h2": "Build the evidence behind the sector position",
         "paras": [
-          "Research and Market Intelligence can examine a sector, market constraint, member need or ecosystem relationship. A study can support an institutional position or program design when its method and sources fit the question. State the decision, coverage and reporting audience before selecting the research approach.",
-          "Public Affairs and Policy Advisory addresses a defined policy or institutional engagement. A brief can organize the issue, relevant evidence, stakeholder relationships and intended output. Member positions and publication authority should be clear, particularly where the association represents different business models."
+          "Credence Intelligence can examine a sector, market constraint, member need or ecosystem relationship. A study can support an institutional position or program design when its method and sources fit the question. State the decision, coverage and reporting audience before selecting the research approach.",
+          "Credence Public Affairs addresses a defined policy or institutional engagement. A brief can organize the issue, relevant evidence, stakeholder relationships and intended output. Member positions and publication authority should be clear, particularly where the association represents different business models."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           },
           {
-            "label": "Public Affairs and Policy Advisory",
+            "label": "Credence Public Affairs",
             "href": "/services/public-affairs"
           }
         ],
@@ -1011,35 +1029,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can an association commission work for its members",
+            "q": "Can an association commission work for its members?",
             "a": "Yes. Identify the member group and output required. Research, learning and convening briefs should state who participates, how the work supports members and which institution approves scope and reporting."
           },
           {
-            "q": "Can you help develop evidence for a policy position",
+            "q": "Can you help develop evidence for a policy position?",
             "a": "A defined research or public affairs scope can organize the question, sources and institutional engagement. Member representation, review authority and publication arrangements should be established before the position is released."
           },
           {
-            "q": "Can one program serve members at different enterprise stages",
+            "q": "Can one program serve members at different enterprise stages?",
             "a": "It can if the design recognizes different needs. Participant criteria, learning groups and outputs can be agreed so an emerging enterprise and an established institution are not assumed to have the same capability gaps."
           },
           {
-            "q": "Can we commission a recurring sector study",
+            "q": "Can we commission a recurring sector study?",
             "a": "A repeat series can be discussed where the method, coverage and reporting period are defined. Consistency should be balanced with changes in the market so comparisons remain meaningful across issues."
           },
           {
-            "q": "Can Credence produce our industry conference",
+            "q": "Can Credence produce our industry conference?",
             "a": "A commissioned event can be scoped around the association's audience and purpose. Production, content, participation, sponsorship and reporting responsibilities are agreed before execution to establish a clear delivery basis."
           },
           {
-            "q": "How do sponsors fit a sector event",
+            "q": "How do sponsors fit a sector event?",
             "a": "Packages should identify the actual audience, participation rights and outputs. The association and event owner should agree attribution and content arrangements so commercial support does not obscure the event's institutional purpose."
           },
           {
-            "q": "Can public intelligence support member engagement",
+            "q": "Can public intelligence support member engagement?",
             "a": "Public analysis can provide shared context, while a commissioned briefing or publication answers the association's own requirement. Agree the audience, content scope, attribution and access or distribution terms for any commissioned output."
           },
           {
-            "q": "What should our initial inquiry explain",
+            "q": "What should our initial inquiry explain?",
             "a": "Share the association or ecosystem role, members, sector issue, intended audience, deadline and output. Add available evidence and the review owner so the mandate can connect the shared priority with practical work."
           }
         ]
@@ -1102,11 +1120,11 @@ export const audienceList: Audience[] = [
         "h2": "Establish an evidence base for the investment question",
         "paras": [
           "Commissioned research can examine market size, customer demand, competitive conditions, business models, policy developments and ecosystem participants. The useful question is specific: what does the investment team need to understand before allocating time or capital? Agree the decision, method, sources, coverage and limitations at the start.",
-          "Research and Market Intelligence is the route for private commissioned work. Credible Perspectives provides public intelligence and commentary. A published analysis can establish context, while a dedicated study answers the investor's defined requirement and follows the agreed access and reporting terms."
+          "Credence Intelligence is the route for private commissioned work. Credible Perspectives provides public intelligence and commentary. A published analysis can establish context, while a dedicated study answers the investor's defined requirement and follows the agreed access and reporting terms."
         ],
         "chips": [
           {
-            "label": "Research and Market Intelligence",
+            "label": "Credence Intelligence",
             "href": "/services/research"
           }
         ],
@@ -1121,11 +1139,11 @@ export const audienceList: Audience[] = [
         "h2": "Organize origination and enterprise preparation",
         "paras": [
           "An origination brief should identify what constitutes a relevant opportunity. Sector, business maturity, location, capital need and the investor's exclusions all influence the search. A scoped assignment can organize market engagement, opportunity information and an initial evidence package for the investment team's review.",
-          "Capital Raising and Investment Structuring also supports enterprises preparing for a financing discussion. Investor reporting, readiness and transaction preparation require clearly defined outputs. An introduction or preparation assignment does not replace the investor's own investment judgment, approval process or due diligence requirements."
+          "Credence Capital and Investment also supports enterprises preparing for a financing discussion. Investor reporting, readiness and transaction preparation require clearly defined outputs. An introduction or preparation assignment does not replace the investor's own investment judgment, approval process or due diligence requirements."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ]
@@ -1144,35 +1162,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can you research a sector before we enter a market",
+            "q": "Can you research a sector before we enter a market?",
             "a": "A commissioned study can address a defined sector and geography. Explain the investment thesis, decision and evidence gaps so coverage, sources and limitations can be agreed before the work begins."
           },
           {
-            "q": "Can you support a specific origination mandate",
+            "q": "Can you support a specific origination mandate?",
             "a": "The assignment can be assessed against the investor's criteria and available market access. Define the relevant enterprise profile, geography, capital need and review process so the output serves an actual investment mandate."
           },
           {
-            "q": "Does an introduction mean an opportunity is investment ready",
+            "q": "Does an introduction mean an opportunity is investment ready?",
             "a": "Readiness depends on the enterprise and the investor's requirements. An introduction, initial review and detailed diligence are different stages. Agree the information and assessment included in the commissioned scope."
           },
           {
-            "q": "Can you help portfolio companies improve reporting",
+            "q": "Can you help portfolio companies improve reporting?",
             "a": "A defined mandate can organize reporting requirements, available information and management responsibilities. Identify the intended audience and reporting period so the output fits the investor relationship and the enterprise's actual records."
           },
           {
-            "q": "Can a capital platform sponsor enterprise learning",
+            "q": "Can a capital platform sponsor enterprise learning?",
             "a": "An institutional program can be discussed for a defined group. Agree participant selection, capability needs, delivery, practical outputs and reporting with the Institute before inviting enterprises to participate."
           },
           {
-            "q": "Can we commission an investor or enterprise forum",
+            "q": "Can we commission an investor or enterprise forum?",
             "a": "Yes. Start with the audience and decision the event should support. The scope should specify content, participation, production and follow-up so the convening produces useful institutional engagement."
           },
           {
-            "q": "How do private studies relate to public intelligence",
+            "q": "How do private studies relate to public intelligence?",
             "a": "They serve different access and commissioning requirements. A private study follows the agreed brief and reporting terms. Public intelligence is editorial material for its stated audience and is not automatically an investor-specific assessment."
           },
           {
-            "q": "What should an initial investor inquiry include",
+            "q": "What should an initial investor inquiry include?",
             "a": "Share the platform's role, investment mandate, target market, desired output, timing and review owner. Include the evidence already available and any restrictions that shape the assignment or opportunity criteria."
           }
         ]
@@ -1190,7 +1208,7 @@ export const audienceList: Audience[] = [
             "href": "/services/research"
           },
           {
-            "label": "Explore capital advisory",
+            "label": "Explore Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ]
@@ -1235,12 +1253,16 @@ export const audienceList: Audience[] = [
         "h2": "Prepare a coherent funding and delivery case",
         "paras": [
           "Grant preparation begins with fit: the funding opportunity, organizational eligibility, proposed activities and evidence of the need. A scoped mandate can organize the program narrative, delivery assumptions, budget inputs and supporting information. The work should identify unresolved gaps early enough for the organization to make a sound application decision.",
-          "Capital Raising and Investment Structuring provides the route for funding-readiness discussions. Where a program combines grant and commercial objectives, the financing logic and institutional responsibilities need to be explicit. Preparation supports a credible submission; the funder retains its own assessment and award decision."
+          "Credence Capital and Investment provides the route for funding-readiness discussions. Where a program combines grant and commercial objectives, the financing logic and institutional responsibilities need to be explicit. Preparation supports a credible submission; the funder retains its own assessment and award decision."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ],
         "img": {
@@ -1271,35 +1293,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can you prepare a grant application for our organization",
+            "q": "Can you prepare a grant application for our organization?",
             "a": "A funding-readiness or application mandate can be assessed against the opportunity, eligibility and deadline. Share the guidelines and existing material so the scope identifies what can be completed and what information the organization must supply."
           },
           {
-            "q": "Does application support include finding a funder",
+            "q": "Does application support include finding a funder?",
             "a": "Funding research and application preparation have different outputs. Explain whether an opportunity already exists or a funding landscape review is required, then agree the search criteria and preparation scope."
           },
           {
-            "q": "Can we fund training for partner organizations",
+            "q": "Can we fund training for partner organizations?",
             "a": "Yes. An institutional cohort can be designed around defined participants and learning outcomes. Confirm selection, roles, delivery, practical outputs and reporting with the Institute so the program matches the funder's actual objective."
           },
           {
-            "q": "Can research establish a baseline for our program",
+            "q": "Can research establish a baseline for our program?",
             "a": "A baseline can be discussed where the questions, participant access and method support it. Agree coverage, measures and limitations before fieldwork so subsequent comparisons have a clear evidential basis."
           },
           {
-            "q": "Can you evaluate a completed program",
+            "q": "Can you evaluate a completed program?",
             "a": "The scope depends on the evaluation question, available records and access to participants. Explain the decisions the evaluation must inform and the independence or reporting requirements expected by the commissioning organization."
           },
           {
-            "q": "Can you convene government enterprises and development partners",
+            "q": "Can you convene government enterprises and development partners?",
             "a": "A commissioned forum can be scoped for those audiences. Clarify the purpose, participation arrangements, content and follow-up. An invitation plan does not itself guarantee attendance or institutional endorsement."
           },
           {
-            "q": "Can a program include enterprise finance and market access",
+            "q": "Can a program include enterprise finance and market access?",
             "a": "These requirements can be assessed within a defined program. Identify enterprise types, capability gaps and intended outcomes, then separate learning, individual advisory work and shared research into explicit delivery responsibilities."
           },
           {
-            "q": "What makes an inquiry useful at the outset",
+            "q": "What makes an inquiry useful at the outset?",
             "a": "Share your mandate, geography, participant group, funding or procurement context, deadline and requested output. Include the review owner and relevant guidelines so the proposed work can fit your institutional decision process."
           }
         ]
@@ -1362,11 +1384,11 @@ export const audienceList: Audience[] = [
         "h2": "Make financing preparation reflect the business",
         "paras": [
           "A financing proposition should explain the customer problem, business model, use of funds and evidence supporting the plan. Available financial records, commercial assumptions and governance material should tell a coherent story. A scoped readiness assignment can organize these inputs and identify the gaps the founder or management team must address.",
-          "Capital Raising and Investment Structuring provides the route for a defined financing discussion. Grant, debt and equity routes create different obligations and assessment criteria. Preparation should fit the actual opportunity and enterprise stage; completing materials does not guarantee a financing offer or investor approval."
+          "Credence Capital and Investment provides the route for a defined financing discussion. Grant, debt and equity routes create different obligations and assessment criteria. Preparation should fit the actual opportunity and enterprise stage; completing materials does not guarantee a financing offer or investor approval."
         ],
         "chips": [
           {
-            "label": "Capital Raising and Investment Structuring",
+            "label": "Credence Capital and Investment",
             "href": "/services/capital-raising"
           }
         ],
@@ -1381,12 +1403,16 @@ export const audienceList: Audience[] = [
         "h2": "Test market and growth assumptions",
         "paras": [
           "Market research can examine customers, competitors, channels, demand and the conditions affecting a venture's proposition. The brief should state the assumption being tested and the decision that follows. A focused study can be more useful than a broad market overview when the founder needs to choose a segment, distribution route or launch approach.",
-          "Trade and Growth Advisory supports defined market and expansion assignments. Kenya can be a starting point for an Africa market-entry brief, with additional countries scoped individually. Entering a market requires its own commercial evidence, partners and operating decisions rather than a single continent-wide assumption."
+          "Credence Markets supports defined market and expansion assignments. Kenya can be a starting point for an Africa market-entry brief, with additional countries scoped individually. Entering a market requires its own commercial evidence, partners and operating decisions rather than a single continent-wide assumption."
         ],
         "chips": [
           {
-            "label": "Trade and Growth Advisory",
+            "label": "Credence Markets",
             "href": "/services/trade-growth"
+          },
+          {
+            "label": "Credence Enterprise Development",
+            "href": "/services/enterprise-development"
           }
         ]
       },
@@ -1404,35 +1430,35 @@ export const audienceList: Audience[] = [
         "h2": "Frequently asked questions",
         "faqs": [
           {
-            "q": "Can an early stage venture request support",
+            "q": "Can an early stage venture request support?",
             "a": "The assignment can be assessed against the stage and available evidence. Explain whether the venture is a concept, pilot or operating business so the proposed output fits what can actually be investigated or prepared."
           },
           {
-            "q": "Can you help prepare investor materials",
+            "q": "Can you help prepare investor materials?",
             "a": "A defined readiness mandate can organize the proposition, financial inputs and supporting information. Share the target audience and available records so the scope identifies preparation work and unresolved business questions."
           },
           {
-            "q": "Do you guarantee investor introductions or funding",
+            "q": "Do you guarantee investor introductions or funding?",
             "a": "Funding depends on the investor or funder's own criteria and decisions. Any origination or introduction activity needs an agreed scope; preparation and engagement do not guarantee a financing result."
           },
           {
-            "q": "Can you research demand before a product launch",
+            "q": "Can you research demand before a product launch?",
             "a": "A commissioned study can investigate a defined customer or market question. Agree the target group, evidence requirements, method and limitations so the findings support an identifiable product or launch decision."
           },
           {
-            "q": "Can you help us assess Kenya as an entry market",
+            "q": "Can you help us assess Kenya as an entry market?",
             "a": "A scoped market-entry assignment can examine the venture's relevant sector, customers, channels and operating context. Explain the proposition and expansion objective so Kenya is assessed against the business rather than presented as a universal fit."
           },
           {
-            "q": "Can an accelerator sponsor learning for its ventures",
+            "q": "Can an accelerator sponsor learning for its ventures?",
             "a": "Yes. A cohort can be discussed with the Institute using participant stage, capability needs and intended outputs. Agree selection, delivery and reporting so the program recognizes differences between participating enterprises."
           },
           {
-            "q": "Can we participate in a showcase or industry event",
+            "q": "Can we participate in a showcase or industry event?",
             "a": "Review actual available event records and participation terms. A commissioned showcase can also be scoped by its owner, including audience, production, presentation rights and follow-up; investor attendance is not assumed."
           },
           {
-            "q": "What should a startup inquiry include",
+            "q": "What should a startup inquiry include?",
             "a": "Share your business stage, sector, operating market, immediate decision, available evidence and timing. Identify the founder or team member responsible for the work and the output you need before the next milestone."
           }
         ]

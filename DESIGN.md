@@ -85,18 +85,19 @@ components:
 
 # Design System: Credence Africa
 
-Implemented from the October 2026 design canvas. The canvas is the source of truth; this file
-summarises it so new work stays consistent. The code lives in `src/components/site/*`
+Implemented from the October 2026 design canvas. The canvas is the source of truth for the look; this
+file summarises it so new work stays consistent. The wording of the services, home, about and consult
+pages follows the client's final copy document of 31 December 2026 instead, not the canvas. The code lives in `src/components/site/*`
 (primitives, hero, copy sections and the page templates) and the shared rules at the end of
 `src/app/globals.css`.
 
 ## 1. Overview
 
-A photographic, editorial system. Every page opens on one full-bleed photograph (professionals
-on a terrace above the city, set at 72% across) under a shade that darkens the top, bottom and
-left where the text sits, with a translucent header laid over it and a large, light, tightly tracked
+A photographic, editorial system. Every page opens on one full-bleed photograph (the Nairobi skyline
+on Home, professionals on a terrace above the city, set at 72% across, elsewhere) under a shade that
+darkens the top, bottom and left where the text sits, with a translucent header laid over it and a large, light, tightly tracked
 title. Below the hero, white sections alternate with ink (#0A0A0A) bands; content sits in
-hairline grids and numbered ledger rows rather than floating cards. A single vermillion
+hairline grids and ledger rows rather than floating cards. A single vermillion
 (#FF4820) marks emphasis: kickers, numbers, tile icons, rules and the primary call to action on
 dark grounds. Pages close on a darkened city photograph with a centred call to action.
 
@@ -136,28 +137,47 @@ and bottom, so there is never a gap between cells.
   their card is hovered.
 - **Hero** (`Hero`): photo, gradient, then two rows on interior pages: breadcrumb, title, intro and
   buttons at the bottom of the first, and a base bar with the scroll cue. Heights follow the screen,
-  capped at 820px (`tall`) or 660px. Home (`size="full"`, 100svh) keeps its earlier layout at the
-  user's request rather than the canvas's November hero: title, a rule, then the description (`sub`
-  and `intro`), buttons and scroll cue on the left and a white feature card on the far right. The
-  gap between the title and the rule stops at 96px (a taller screen adds the extra above the title).
-- **Copy template** (`CopyPageView`, `CopySections`): every content page (home, about, services
-  and their product pages, sectors, themes, who we work with) is the hero followed by statement,
-  split (optionally with titled `subs` blocks), cards, steps, directory, FAQ and closing sections. The events page carries Credence
-  Engage's copy (at the user's request; /services/credence-engage redirects there): its hero and
-  statement, then the live event listings, then the rest of its sections. The copy lives in `src/lib/*-content.ts`,
-  `audience-pages.ts`, `service-pages.ts` and `copy-pages.ts`, generated from the canvas, with each
-  page's search title and description.
+  capped at 820px (`tall`) or 660px. A service page's title says the service and the place, so its
+  Credence name sits above as a small line (`eyebrow`), which takes the breadcrumb's last entry; a third
+  action (`btn3`) is a plain link with a down arrow. Home (`size="full"`, 100svh) keeps its earlier layout
+  at the user's request rather than the canvas's November hero: title, a rule, then the description,
+  buttons and scroll cue on the left and a white feature card on the far right. The gap between the title
+  and the rule stops at 96px (a taller screen adds the extra above the title).
+- **Copy template** (`CopyPageView`, `CopySections`): every content page (home, about, the services
+  directory, the six service pages, sectors, themes, who we work with) is the hero followed by statement,
+  split, products, ledger, cards, steps, directory, FAQ and closing sections. The copy lives in
+  `src/lib/*-content.ts`, `audience-pages.ts`, `service-pages.ts` and `copy-pages.ts`, with each page's
+  search title and description.
+- **Service pages**: products, then "Our Services" as an ink ledger, who we work with, our approach,
+  connected services, the questions and a closing line. Products are never pages of their own.
+- **Products** (`products` section): with `leads`, those show first as a card grid and the rest wait under
+  "See all products" (`SeeAll`), which opens itself when the address points inside it; without leads every
+  group shows. A group (`ProductGroup`) is one hairline grid whose first cell is ink and holds the group's
+  name; a group of four sits four across under a full-width name, two by two on tablets. Product names
+  carry a plain vermillion label on the next line. Product numbers are for planning and never shown.
+- **Ledger** (`LedgerRow`): full-width rows of title (5fr) beside the text (7fr), split by hairlines; the
+  product grids use the same component as a `cell`. Every row has an `id`, so links and old product
+  addresses can point straight at it.
+- **Cards**: as many across as fit; a set of six sits three across so the grid has no holes. A card's
+  name can carry a plain label (`d`) on the next line.
+- **Events page**: Credence Engage's copy (`engagePage`, at the user's request): its hero and statement,
+  then the live event listings, then the rest of its sections. Each event links to its page on the
+  Engage website, never to a copy here.
+- **Briefings band** (`BriefingsBand`): an ink split above the questions on the Credence Intelligence page
+  and at the end of the Insights pages, whose button opens the Credence Intelligence Briefings form in the
+  same ink dialog as the consultation form.
 - **Header**: absolute over the hero, translucent ink with a 6px blur, dropdown menus on
-  `#111111`, a white "Book a Consultation" pill; collapses to a menu button at 1180px. Services
-  lists the four trade programmes under Trade and Growth, indented, 13px and `#A3A3A3`, and sends
-  Credible Perspectives, Credence Institute and Credence Engage to their own sites.
+  `#111111`, a white "Book a Consultation" pill; collapses to a menu button at 1180px. Services lists
+  the six core services, then Credence Institute and Credence Engage under a small "Specialist
+  businesses" caption, which open their own sites. Closed menus stay in the page's HTML for crawlers.
 - **Sister-site links**: a link to Credence Institute, Credible Perspectives or Credence Engage
   that has no icon of its own ends in a vermillion ↗ (`::after`), nudging up-right on hover. It is
   written `\2197\FE0E` and the body sets `font-variant-emoji: text`, so iOS never swaps in the emoji.
-- **Footer**: black, a bordered four-cell grid, vermillion headings; floating WhatsApp and call
-  buttons sit bottom-right on every page.
-- **Closing band** (`CtaBand`): the city photograph darkened, centred heading, optional text and pills.
-- **FAQ** (`FaqList`): the heading across the top and the questions in two columns (one under
+- **Footer**: black, a bordered five-cell grid (the second lists the six services and the two specialist
+  businesses), vermillion headings; floating WhatsApp and call buttons sit bottom-right on every page.
+- **Closing band** (`CtaBand`): the city photograph darkened, centred heading, optional text and pills. The
+  service pages close on a sentence instead (`size="line"`, a paragraph at statement size).
+- **FAQ** (`FaqList`): the heading across the top and the questions, in bold, in two columns (one under
   900px); native details/summary rows with a round plus that turns into a cross.
 
 ## 6. Motion
@@ -177,12 +197,12 @@ The canvas is drawn at desktop and 390px. These rules adapt it to the sizes betw
   cells 24px), so every left edge lines up on a phone.
 - **Hero:** interior pages hide the "Scroll down" cue at 900px and below. Home's base row has two
   columns from 984px and stacks below that without the cue, with the card capped at 560px. The
-  canvas's phone title sizes (34/36px) scale down below about 400px so long words fit. At 720px and
-  below the hero's buttons are full width and Home's `intro` is hidden, which ends its description
-  at `sub`.
-- **Home's numbered sections:** Advisory, Credence Institute, Credence Engage and Credible
-  Perspectives (`compact`) show one paragraph with a Read more button and full-width buttons at
-  720px and below.
+  canvas's phone title sizes (34/36px) scale down below about 400px so long words fit. At 900px and
+  below the text crosses the whole photo, so the shade is even and dark enough for 4.5:1 everywhere.
+  At 720px and below the hero's buttons are full width.
+- **Long copy:** at 720px and below a ledger row and a product inside a group show only their name and
+  label, which open the text. It is hidden by CSS alone, so it stays in the HTML, and a row opens itself
+  when the address points at it.
 - **Header:** at 1180px and below it returns as a near-opaque bar when the reader scrolls up and
   slides away on scroll down; at the top of the page it is the canvas header. The menu panel
   scrolls within the screen. Desktop keeps the canvas behaviour (no pinning).
@@ -204,3 +224,29 @@ The canvas is drawn at desktop and 390px. These rules adapt it to the sizes betw
 - Separate content with hairlines and ink bands, not shadows; the hero card and dropdowns are
   the only shadowed elements.
 - Pages start with the hero (the header is white and sits over it).
+
+## 9. Admin
+
+The admin (`/admin`) is a working tool, so it follows product rules rather than the marketing
+ones: a fixed type scale, no entrance motion and vermillion only for primary actions, the current
+page and things waiting for attention. It keeps the site's identity: Outfit, ink, square frames,
+pill buttons and the kicker square.
+
+- **Shell** (`src/components/admin/shell.tsx`): from 1024px, a 264px ink sidebar grouped into
+  Publishing and Enquiries; the current page is a `#1E1E1E` tile with a vermillion icon and
+  square. Below 1024px an ink top bar opens the same navigation as a drawer from the left.
+- **Pages** open with a 40px title (30px on phones) at -0.035em with its count in grey, then the
+  page's actions as pills: vermillion for the main one, outlined ink for the rest.
+- **Lists:** enquiries and comments are an inbox (`Entry`) because the message is the point.
+  Everything else is a table that becomes labelled records below 768px (`RecordTable`). Lists
+  open on a 1px ink rule; tables sit in a hairline frame with a `#FAFAF9` header row.
+- **States:** skeleton rows while loading, a dashed frame with an ink icon tile when empty and a
+  red-tinted panel with Try again when Firestore refuses. Deleting always asks first and uses a
+  red pill (`#B42318`), never vermillion.
+- **Dates** are British: 10 Nov 2026, 14:32.
+- **Editor** (`src/components/lexical-editor.tsx`, `src/components/editor/*`): one toolbar for insights and
+  briefings, sticky under the top bar; briefings (`forEmail`) leave out what email can't show. Colours come
+  from a fixed palette that reads at 4.5:1. Whatever the editor can add is styled once, under `.rich-text`
+  in `globals.css`, for both the editor and the article page.
+- The shared parts live in `src/components/admin/ui.tsx`. Use them rather than restyling the
+  shadcn components page by page.

@@ -9,7 +9,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { LayoutWrapper } from "@/components/layout-wrapper";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { ConsultationDeepLink } from "@/components/consultation-deep-link";
-import { siteUrl } from "@/lib/site-map";
+import { siteUrl } from "@/lib/contact";
+import { homePage } from "@/lib/copy-pages";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
@@ -18,20 +19,26 @@ export const metadata: Metadata = {
   // "./" resolves to each page's own path, without the query string; pages that set a canonical keep theirs.
   alternates: { canonical: "./" },
   title: {
-    default: "Credence Africa | Capital, Trade, Policy, Markets",
+    default: homePage.title,
     template: `%s | Credence Africa`,
   },
-  description: "Credence Africa is a pan-African, institution-building enterprise that helps institutions raise capital, enter markets, navigate public affairs, build capability, convene stakeholders, access intelligence and strengthen strategic networks across Africa’s growth markets.",
+  description: homePage.description,
   keywords: [
-    "Strategic Advisory Africa",
-    "Capital Raising Africa",
-    "Public Affairs Africa",
-    "Trade and Investment Africa",
-    "Enterprise Architecture Africa",
-    "IP Commercialisation Africa",
-    "Blended Finance",
-    "Social Enterprise Africa",
+    "investment, trade and public affairs Kenya",
+    "investment and capital raising Kenya",
+    "public affairs and policy advocacy Kenya",
+    "market entry and trade support Kenya",
+    "enterprise development programs Kenya",
+    "market research and intelligence Kenya",
+    "corporate media production Kenya",
   ],
+  // Link previews: each page's own title, description and address fill the rest. Articles set their own.
+  openGraph: {
+    type: "website",
+    siteName: "Credence Africa",
+    url: "./",
+    images: [{ url: "/preview.jpg", width: 1200, height: 630, alt: "Credence Africa: investment, trade and public affairs in Kenya and Africa" }],
+  },
 };
 
 
@@ -64,6 +71,8 @@ export default function RootLayout({
 
                 // Lead tracking: phone, email and WhatsApp link clicks anywhere on the site.
                 document.addEventListener('click', function (e) {
+                  // The admin links to enquirers' addresses; those clicks are replies, not leads.
+                  if (location.pathname.indexOf('/admin') === 0) return;
                   var a = e.target.closest && e.target.closest('a[href]');
                   if (!a) return;
                   var h = a.getAttribute('href');

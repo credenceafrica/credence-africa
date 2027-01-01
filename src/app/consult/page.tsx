@@ -2,12 +2,12 @@ import { ConsultationForm } from "@/components/consultation-form";
 import { Hero } from "@/components/site/hero";
 import { Arrow, SmartLink, num } from "@/components/site/primitives";
 import { contact, contactLabels } from "@/lib/contact";
-import { consultationInterestValues } from "@/lib/consultation";
+import { capitalTopics, consultationInterestValues, mandate } from "@/lib/consultation";
 
 const routes = [
   {
-    t: "Institutional brief",
-    b: "Advisory, commissioned training, client events, research or media: use the form on this page.",
+    t: "Our six core services",
+    b: "Investment, public affairs, trade, enterprise development, research or media: use the form on this page.",
     href: "#brief",
   },
   {
@@ -40,18 +40,21 @@ const h2 = "h2 mb-7 mt-0 font-normal leading-[1.1] tracking-[-0.035em]";
 export default async function ConsultationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ consult?: string | string[] }>;
+  searchParams: Promise<{ consult?: string | string[]; topic?: string | string[] }>;
 }) {
   // `?consult=<key>` (from consultHref and the child sites) preselects that area in the form.
-  const { consult } = await searchParams;
+  // `&topic=` adds one of the two Capital choices or the Intelligence product asked for.
+  const { consult, topic } = await searchParams;
   const interest = typeof consult === "string" && consultationInterestValues.includes(consult) ? consult : "";
+  const known = typeof topic === "string" && (interest === "research" || (interest === "capital" && capitalTopics.includes(topic)));
+  const subject = known ? topic.slice(0, 200) : "";
 
   return (
     <>
       <Hero
         crumbs={[{ label: "Consult" }]}
-        title="Tell us what you want to achieve"
-        intro="Contact Credence Africa about advisory, learning, events or intelligence. Share your organization, intended output, market and timing for an initial assessment."
+        title={mandate.title}
+        intro={mandate.text}
       />
 
       <section className="py-32">
@@ -104,7 +107,7 @@ export default async function ConsultationPage({
           </div>
 
           {/* Keyed so following another ?consult= link while on this page re-seeds the form. */}
-          <ConsultationForm key={interest} id="brief" defaultInterest={interest} className="on-dark bg-ink p-11 text-white">
+          <ConsultationForm key={interest + subject} id="brief" defaultInterest={interest} defaultTopic={subject} className="on-dark bg-ink p-11 text-white">
             <h2 className="col-span-full mb-1.5 mt-0 text-[30.5px] font-normal leading-[1.1] tracking-[-0.03em]">
               Share your requirement
             </h2>

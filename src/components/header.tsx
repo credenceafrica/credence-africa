@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Arrow, SmartLink } from "./site/primitives";
 
@@ -12,17 +12,17 @@ export type NavMenu = {
   href: string;
   /** Label of the menu's first row, which links to the index page. */
   all: string;
-  /** `sub` items are programmes of the item above them, drawn indented. */
-  items: { label: string; href: string; sub?: boolean }[];
+  /** `caption` is a small heading drawn above its item, starting a new group. */
+  items: { label: string; href: string; caption?: string }[];
 };
 
 type Section = NavMenu["key"] | "about" | "events" | "insights" | "home" | "none";
 
-/** Which nav item a route belongs to. The Engage page lists its events, so it lights Events. */
+/** Which nav item a route belongs to. */
 function sectionOf(path: string): Section {
   if (path === "/") return "home";
   if (path.startsWith("/about")) return "about";
-  if (path.startsWith("/events") || path.startsWith("/services/credence-engage/")) return "events";
+  if (path.startsWith("/events")) return "events";
   if (path.startsWith("/services")) return "services";
   if (path.startsWith("/sectors")) return "sectors";
   if (path.startsWith("/themes")) return "themes";
@@ -33,9 +33,6 @@ function sectionOf(path: string): Section {
 
 const ON = "#FF4820";
 const OFF = "rgba(255,255,255,0.9)";
-
-// Insights is Credible Perspectives, opened in a new tab as the header did before the redesign.
-const perspectives = { href: "https://perspectives.credence.africa", target: "_blank", rel: "noopener noreferrer" };
 
 /** Transparent header laid over each page's photographic hero. */
 export function Header({ menus }: { menus: NavMenu[] }) {
@@ -134,41 +131,39 @@ export function Header({ menus }: { menus: NavMenu[] }) {
                     <path d="M6 9l6 6 6-6" />
                   </svg>
                 </button>
-                {isOpen && (
-                  <div
-                    id={`menu-${m.key}`}
-                    className="cr-drop absolute left-0 top-[calc(100%+18px)] z-[60] flex min-w-[340px] flex-col border border-line-dark bg-panel p-2 shadow-[0_24px_60px_rgba(0,0,0,0.4)]"
+                {/* Always in the page, so crawlers find these links without opening the menu. */}
+                <div
+                  id={`menu-${m.key}`}
+                  className={cn(
+                    "cr-drop absolute left-0 top-[calc(100%+18px)] z-[60] min-w-[340px] flex-col border border-line-dark bg-panel p-2 shadow-[0_24px_60px_rgba(0,0,0,0.4)]",
+                    isOpen ? "flex" : "hidden",
+                  )}
+                >
+                  <SmartLink
+                    href={m.href}
+                    className="mb-1 flex items-center justify-between border-b border-line-dark px-3.5 py-3 font-semibold text-primary"
                   >
-                    <SmartLink
-                      href={m.href}
-                      className="mb-1 flex items-center justify-between border-b border-line-dark px-3.5 py-3 font-semibold text-primary"
-                    >
-                      {m.all}
-                      <Arrow />
-                    </SmartLink>
-                    {m.items.map((it) => (
-                      <SmartLink
-                        key={it.href}
-                        href={it.href}
-                        className={cn(
-                          "cr-di whitespace-normal font-normal",
-                          it.sub ? "cr-sub py-1.5 pl-7 pr-3.5 text-[11.5px] text-[#A3A3A3]" : "px-3.5 py-2.5 text-[#E5E5E5]",
-                        )}
-                      >
+                    {m.all}
+                    <Arrow />
+                  </SmartLink>
+                  {m.items.map((it) => (
+                    <Fragment key={it.href}>
+                      {it.caption && <span className="mt-1 border-t border-line-dark px-3.5 pb-1 pt-3.5 text-[11.5px] text-[#A3A3A3]">{it.caption}</span>}
+                      <SmartLink href={it.href} className="cr-di whitespace-normal px-3.5 py-2.5 font-normal text-[#E5E5E5]">
                         {it.label}
                       </SmartLink>
-                    ))}
-                  </div>
-                )}
+                    </Fragment>
+                  ))}
+                </div>
               </div>
             );
           })}
           <Link href="/events" className="cr-nl px-3 py-2.5 font-medium" style={linkColor("events")}>
             Events
           </Link>
-          <a {...perspectives} className="cr-nl px-3 py-2.5 font-medium" style={linkColor("insights")}>
+          <Link href="/insights" className="cr-nl px-3 py-2.5 font-medium" style={linkColor("insights")}>
             Insights
-          </a>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -202,7 +197,7 @@ export function Header({ menus }: { menus: NavMenu[] }) {
           id="mobile-menu"
           className="cr-drop flex max-h-[calc(100dvh-85px)] flex-col overflow-y-auto overscroll-contain border-t border-line-dark bg-ink px-10 pb-6 pt-3 max-[720px]:px-5"
         >
-          {[{ label: "About Us", href: "/about" }, ...menus, { label: "Events", href: "/events" }, { label: "Insights", ...perspectives }].map(({ label, ...l }) =>
+          {[{ label: "About Us", href: "/about" }, ...menus, { label: "Events", href: "/events" }, { label: "Insights", href: "/insights" }].map(({ label, ...l }) =>
             "items" in l ? (
               // The desktop dropdowns as native accordions: the index page first, then its pages.
               <details key={l.key} name="mobile-nav" className="group border-b border-line-dark">
@@ -218,14 +213,12 @@ export function Header({ menus }: { menus: NavMenu[] }) {
                     <Arrow />
                   </SmartLink>
                   {l.items.map((it) => (
-                    <SmartLink
-                      key={it.href}
-                      href={it.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={it.sub ? "py-3 pl-4 text-[12.5px] text-[#A3A3A3]" : "py-3 text-[14.5px] text-[#E5E5E5]"}
-                    >
-                      {it.label}
-                    </SmartLink>
+                    <Fragment key={it.href}>
+                      {it.caption && <span className="mt-2 border-t border-line-dark pb-1 pt-4 text-[12.5px] text-[#A3A3A3]">{it.caption}</span>}
+                      <SmartLink href={it.href} onClick={() => setMobileOpen(false)} className="py-3 text-[14.5px] text-[#E5E5E5]">
+                        {it.label}
+                      </SmartLink>
+                    </Fragment>
                   ))}
                 </div>
               </details>

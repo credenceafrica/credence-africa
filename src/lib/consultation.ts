@@ -10,28 +10,42 @@ import * as z from "zod";
 
 /**
  * Area-of-interest options. `value` doubles as the deep-link key so a child site can open
- * the dialog with an area preselected via `?consult=<value>` (e.g. ?consult=institute).
- * Never rename a value: child sites link to these keys. Labels and order follow the Consult
- * form; `group` puts an option under that <optgroup>.
+ * the dialog with an area preselected via `?consult=<value>` (e.g. ?consult=perspectives).
+ * Never rename a value: other sites link to these keys. Engage and Institute enquiries go to
+ * their own sites (see the ?consult= redirects in next.config.ts).
  */
-export const consultationInterests: { value: string; label: string; group?: "Advisory" }[] = [
-  { value: "capital", label: "Capital Raising and Investment Structuring", group: "Advisory" },
-  { value: "public-affairs", label: "Public Affairs and Policy Advisory", group: "Advisory" },
-  { value: "trade", label: "Trade and Growth Advisory", group: "Advisory" },
-  { value: "institute", label: "Training (Credence Institute)" },
-  { value: "engage", label: "Client Event Management (Credence Engage)" },
-  { value: "research", label: "Research and Market Intelligence" },
-  // Credible Perspectives produces the podcasts; the key predates the label.
-  { value: "perspectives", label: "Podcast Production" },
+export const consultationInterests: { value: string; label: string }[] = [
+  { value: "capital", label: "Credence Capital and Investment" },
+  { value: "public-affairs", label: "Credence Public Affairs" },
+  { value: "trade", label: "Credence Markets" },
+  { value: "enterprise", label: "Credence Enterprise Development" },
+  { value: "research", label: "Credence Intelligence" },
+  { value: "perspectives", label: "Credible Perspectives" },
   { value: "profile", label: "Company profile request" },
   { value: "other", label: "Other" },
 ];
+
+/** Keys the form no longer offers, so older enquiries still read well in the admin. */
+const retiredInterests: Record<string, string> = {
+  engage: "Credence Engage",
+  institute: "Credence Institute",
+  "enterprise-development": "Credence Enterprise Development",
+};
+
+/** The consult page and the dialog open with the same words. */
+export const mandate = {
+  title: "Discuss a Mandate",
+  text: "Investment and capital raising. Public affairs. Market entry and trade. Enterprise development. Research and intelligence. Media and publishing.",
+};
+
+/** The two kinds of Capital and Investment enquiry, which need different replies. */
+export const capitalTopics = ["I want to invest", "I need funding"];
 
 export const consultationInterestValues = consultationInterests.map((i) => i.value);
 
 /** Human-readable label for an interest key, falling back to the key itself. */
 export function consultationInterestLabel(value: string): string {
-  return consultationInterests.find((i) => i.value === value)?.label ?? value;
+  return consultationInterests.find((i) => i.value === value)?.label ?? retiredInterests[value] ?? value;
 }
 
 // Length caps are generous for real people and keep oversized payloads out of
@@ -43,6 +57,10 @@ export const consultationSchema = z.object({
   company: z.string().trim().max(200, "Company name is too long").optional(),
   country: z.string().trim().min(1, "Country is required").max(100, "Country is too long"),
   interest: z.string().trim().min(1, "Area of interest is required").max(50),
+  /** One of `capitalTopics`, or the product asked about. */
+  topic: z.string().trim().max(200, "Product name is too long").default(""),
+  /** Offered for policy and regulatory issues. */
+  confidential: z.boolean().default(false),
   message: z.string().trim().min(1, "Message is required").max(5000, "Message is too long"),
   /** Opt-in to insights and event updates, separate from the reply to the enquiry. */
   newsletter: z.boolean().default(false),

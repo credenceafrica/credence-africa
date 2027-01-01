@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
+  capitalTopics,
   consultationInterests,
   consultationSchema,
   type ConsultationValues,
@@ -28,6 +29,7 @@ const inputs = [
 
 const item = "flex flex-col space-y-0";
 const label = "text-[11.5px] font-normal leading-[1.6] text-body-dark";
+const check = "size-[18px] shrink-0 accent-primary";
 
 /**
  * The consultation request form: underlined fields for a dark ground. The Consult page makes it
@@ -36,12 +38,15 @@ const label = "text-[11.5px] font-normal leading-[1.6] text-body-dark";
  */
 export function ConsultationForm({
   defaultInterest = "",
+  defaultTopic = "",
   onSuccess,
   id,
   className,
   children,
 }: {
   defaultInterest?: string;
+  /** The choice or product a link filled in for that area. */
+  defaultTopic?: string;
   onSuccess?: () => void;
   id?: string;
   className?: string;
@@ -60,10 +65,13 @@ export function ConsultationForm({
       company: "",
       country: "Kenya",
       interest: defaultInterest,
+      topic: defaultTopic,
+      confidential: false,
       message: "",
       newsletter: false,
     },
   });
+  const interest = form.watch("interest");
 
   const onSubmit = async (data: ConsultationValues) => {
     if (!firestore) {
@@ -157,24 +165,22 @@ export function ConsultationForm({
               <FormItem className={item}>
                 <FormLabel className={label}>Area of interest</FormLabel>
                 <FormControl>
-                  <select className="fld" {...field}>
+                  <select
+                    className="fld"
+                    {...field}
+                    onChange={(e) => {
+                      field.onChange(e);
+                      // These belong to the area they were given for.
+                      form.setValue("topic", "");
+                      form.setValue("confidential", false);
+                    }}
+                  >
                     <option value="">Select an area</option>
-                    <optgroup label="Advisory">
-                      {consultationInterests
-                        .filter((i) => i.group)
-                        .map((i) => (
-                          <option key={i.value} value={i.value}>
-                            {i.label}
-                          </option>
-                        ))}
-                    </optgroup>
-                    {consultationInterests
-                      .filter((i) => !i.group)
-                      .map((i) => (
-                        <option key={i.value} value={i.value}>
-                          {i.label}
-                        </option>
-                      ))}
+                    {consultationInterests.map((i) => (
+                      <option key={i.value} value={i.value}>
+                        {i.label}
+                      </option>
+                    ))}
                   </select>
                 </FormControl>
                 <FormMessage className="mt-2" />
@@ -182,6 +188,40 @@ export function ConsultationForm({
             )}
           />
         </div>
+        {interest === "capital" && (
+          <FormField
+            control={form.control}
+            name="topic"
+            render={({ field }) => (
+              <fieldset className="col-span-full m-0 border-0 p-0">
+                <legend className={cn(label, "p-0")}>Your goal (optional)</legend>
+                <div className="flex flex-wrap gap-x-7">
+                  {capitalTopics.map((t) => (
+                    <label key={t} className="flex min-h-11 cursor-pointer items-center gap-3 text-[14.5px] text-white">
+                      <input type="radio" name={field.name} value={t} checked={field.value === t} onChange={field.onChange} className={check} />
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+          />
+        )}
+        {interest === "research" && (
+          <FormField
+            control={form.control}
+            name="topic"
+            render={({ field }) => (
+              <FormItem className={cn(item, "col-span-full")}>
+                <FormLabel className={label}>Product (optional)</FormLabel>
+                <FormControl>
+                  <input type="text" className="fld" {...field} />
+                </FormControl>
+                <FormMessage className="mt-2" />
+              </FormItem>
+            )}
+          />
+        )}
         <FormField
           control={form.control}
           name="message"
@@ -195,12 +235,14 @@ export function ConsultationForm({
             </FormItem>
           )}
         />
+        {interest === "public-affairs" && (
+          <label className="col-span-full flex min-h-11 cursor-pointer items-center gap-3 text-[14.5px] text-white">
+            <input type="checkbox" className={check} {...form.register("confidential")} />
+            This is confidential
+          </label>
+        )}
         <label className="col-span-full flex cursor-pointer items-start gap-3 text-[12.5px] text-body-dark">
-          <input
-            type="checkbox"
-            className="mt-0.5 size-[18px] shrink-0 accent-primary"
-            {...form.register("newsletter")}
-          />
+          <input type="checkbox" className={cn(check, "mt-0.5")} {...form.register("newsletter")} />
           Optional: send me occasional Credence Africa insights and event updates. This is separate from our
           response to your enquiry.
         </label>
@@ -217,7 +259,7 @@ export function ConsultationForm({
             disabled={loading}
             className="pill inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[13px] font-semibold text-ink disabled:pointer-events-none disabled:opacity-50"
           >
-            {loading ? "Sending…" : "Submit Request"}
+            {loading ? "Sending…" : "Submit Enquiry"}
             {!loading && <Arrow />}
           </button>
         </div>

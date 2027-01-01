@@ -1,10 +1,22 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
+import { BriefingsBand } from "@/components/site/briefings-band";
 import { Hero } from "@/components/site/hero";
-import { Arrow, Pill, SmartLink, num } from "@/components/site/primitives";
-import { getInsights, type Insight } from "@/lib/insights";
+import { Pill, SmartLink, num } from "@/components/site/primitives";
+import { getInsights } from "@/lib/insights";
+
+// An insight goes live as soon as it is published, so the list is read on every visit.
+export const dynamic = "force-dynamic";
+
+const intro =
+  "Clarity that Powers Strategy. Intelligence that Shapes Action. Expert briefings, regulatory intelligence, capital-market updates and sector-specific analysis for Africa-focused businesses, investors and innovators.";
+
+export const metadata: Metadata = {
+  title: "Insights on African Markets and Policy",
+  description:
+    "Briefings, regulatory updates, capital market analysis and sector research for businesses, investors and institutions in Kenya and across Africa.",
+};
 
 const categories = [
   { t: "Capital, Investment and Blended Finance", b: "Funding trends, investor mandates and catalytic finance models." },
@@ -17,30 +29,34 @@ const categories = [
 
 const h2 = "h2 m-0 text-[clamp(30.5px,3.33vw,48.5px)] font-normal leading-[1.1] tracking-[-0.035em]";
 
+async function RecentInsights() {
+  const insights = await getInsights();
+  if (insights.length === 0) return <p className="m-0 text-[14px] text-body-2">No insights found.</p>;
+
+  return (
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-7">
+      {insights.map((p) => (
+        <SmartLink key={p.id} href={`/insights/${p.slug}`} className="flex flex-col gap-3.5 text-ink">
+          <div className="ph relative h-[240px]">
+            {p.image && <Image src={p.image} alt="" fill sizes="(max-width: 720px) 100vw, 33vw" className="object-cover" />}
+            <span className="absolute bottom-2.5 left-2.5 flex gap-1 text-[10.5px] text-ink">
+              <span className="bg-white px-2 py-[3px]">{p.date}</span>
+              {p.category && <span className="bg-primary px-2 py-[3px]">{p.category}</span>}
+            </span>
+          </div>
+          <h3 className="m-0 text-[17px] font-medium leading-[1.3] tracking-[-0.01em]">{p.title}</h3>
+        </SmartLink>
+      ))}
+    </div>
+  );
+}
+
 export default function InsightsPage() {
-  const [insights, setInsights] = useState<Insight[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchInsights() {
-      setLoading(true);
-      try {
-        const fetchedInsights = await getInsights();
-        setInsights(fetchedInsights);
-      } catch (error) {
-        console.error("Failed to fetch insights:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchInsights();
-  }, []);
-
   return (
     <>
       <Hero
         title="Credence Insights"
-        intro="Clarity that Powers Strategy. Intelligence that Shapes Action. Expert briefings, regulatory intelligence, capital-market updates and sector-specific analysis for Africa-focused businesses, investors and innovators."
+        intro={intro}
         crumbs={[{ label: "Insights" }]}
         btn1={{ label: "Book a Consultation", href: "/consult" }}
       />
@@ -53,26 +69,10 @@ export default function InsightsPage() {
               View all on Credible Perspectives
             </Pill>
           </div>
-          {loading ? (
-            <p className="m-0 text-[14px] text-body-2">Loading insights...</p>
-          ) : insights.length > 0 ? (
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-7">
-              {insights.map((p) => (
-                <SmartLink key={p.id} href={`/insights/${p.slug}`} className="flex flex-col gap-3.5 text-ink">
-                  <div className="ph relative h-[240px]">
-                    {p.image && <Image src={p.image} alt="" fill sizes="(max-width: 720px) 100vw, 33vw" className="object-cover" />}
-                    <span className="absolute bottom-2.5 left-2.5 flex gap-1 text-[10.5px] text-ink">
-                      <span className="bg-white px-2 py-[3px]">{p.date}</span>
-                      {p.category && <span className="bg-primary px-2 py-[3px]">{p.category}</span>}
-                    </span>
-                  </div>
-                  <h3 className="m-0 text-[17px] font-medium leading-[1.3] tracking-[-0.01em]">{p.title}</h3>
-                </SmartLink>
-              ))}
-            </div>
-          ) : (
-            <p className="m-0 text-[14px] text-body-2">No insights found.</p>
-          )}
+          {/* Streamed in after the rest, so a click on Insights opens the page without waiting for the whole list. */}
+          <Suspense fallback={<p className="m-0 text-[14px] text-body-2">Loading insights...</p>}>
+            <RecentInsights />
+          </Suspense>
         </div>
       </section>
 
@@ -92,30 +92,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <section className="on-dark bg-ink py-28 text-white">
-        <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-end gap-10">
-          <div>
-            <h2 className="h2 mb-3.5 mt-0 text-[clamp(30.5px,3.15vw,45px)] font-normal leading-[1.1] tracking-[-0.035em]">
-              Subscribe to the Credence insights briefing
-            </h2>
-            <p className="m-0 text-[15px] text-body-dark">Receive strategic intelligence straight to your inbox.</p>
-          </div>
-          {/* No newsletter backend yet: method="dialog" runs the browser's email check, then neither reloads nor sends. */}
-          <form method="dialog" className="flex flex-wrap items-end gap-4">
-            <label htmlFor="nl-email" className="sr-only">
-              Email address
-            </label>
-            <input id="nl-email" type="email" required autoComplete="email" placeholder="Email" className="fld flex-[1_1_240px]" />
-            <button
-              type="submit"
-              className="pill inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[13px] font-semibold text-ink"
-            >
-              Subscribe
-              <Arrow />
-            </button>
-          </form>
-        </div>
-      </section>
+      <BriefingsBand />
     </>
   );
 }

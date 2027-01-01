@@ -1,26 +1,29 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { Arrow, SmartLink, phoneFull } from "./primitives";
+import { siteUrl } from "@/lib/contact";
+import { Arrow, JsonLd, SmartLink, phoneFull } from "./primitives";
 
 export type Crumb = { label: string; href?: string };
 export type HeroLink = { label: string; href: string };
 
 export type HeroProps = {
   title: string;
-  /** Home only: the start of the description. `intro` is the rest, dropped on phones. */
-  sub?: string;
+  /** Interior pages: a small line above the title, shown in place of the trail's last entry. */
+  eyebrow?: string;
   intro?: string;
   /** Trail after Home; the last entry is the current page. */
   crumbs?: Crumb[];
   btn1?: HeroLink;
   btn2?: HeroLink;
+  /** Interior pages: a plain link down the page, after the buttons. */
+  btn3?: HeroLink;
   /** Home only: white feature card at the right of the base row. */
   card?: { label: string; title: string; text: string; href: string };
   /** "full" fills the screen (Home), "tall" tops out at 820px, otherwise 660px. */
   size?: "full" | "tall" | "default";
   /** Some templates set the title to a fixed size at phone width. */
   mobileTitle?: 34 | 36;
-  imgAlt?: string;
+  img?: { src: string; alt: string; pos: string };
 };
 
 const minH = {
@@ -37,15 +40,16 @@ const mobileTitleCls = {
 /** Full-bleed photographic hero the header sits over. */
 export function Hero({
   title,
-  sub,
+  eyebrow,
   intro,
   crumbs,
   btn1,
   btn2,
+  btn3,
   card,
   size = "default",
   mobileTitle,
-  imgAlt = "Professionals in discussion on a terrace overlooking a modern African city skyline",
+  img = { src: "/hero-terrace.jpg", alt: "Professionals in discussion on a terrace overlooking a modern African city skyline", pos: "72% center" },
 }: HeroProps) {
   const home = size === "full";
   const trail = crumbs?.length ? [{ label: "Home", href: "/" }, ...crumbs] : [];
@@ -74,28 +78,38 @@ export function Hero({
           {btn2.label}
         </SmartLink>
       )}
+      {btn3 && (
+        <SmartLink href={btn3.href} className={cn("hit inline-flex items-center gap-2 px-3 py-3.5 text-[13.5px] font-semibold text-white hover:text-primary", phoneFull)}>
+          {btn3.label}
+          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </SmartLink>
+      )}
     </div>
   );
 
   return (
     <section className={cn("relative w-full overflow-hidden bg-ink text-white", minH[size])}>
+      {trail.length > 0 && (
+        <JsonLd
+          data={{
+            "@type": "BreadcrumbList",
+            // The last entry is the page itself, which needs no address.
+            itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: c.href && siteUrl + c.href })),
+          }}
+        />
+      )}
       <Image
-        src="/hero-terrace.jpg"
-        alt={imgAlt}
+        src={img.src}
+        alt={img.alt}
         fill
         priority
         sizes="100vw"
-        className="cr-hero-img object-cover [object-position:72%_center]"
+        className="cr-hero-img object-cover"
+        style={{ objectPosition: img.pos }}
       />
-      <div
-        aria-hidden="true"
-        className="cr-hero-shade absolute inset-0"
-        // Darkens the top, bottom and left (where the text sits) and leaves the people on the right clear.
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(10,10,10,0.45) 0%, rgba(10,10,10,0) 28%, rgba(10,10,10,0) 52%, rgba(10,10,10,0.82) 100%), linear-gradient(90deg, rgba(10,10,10,0.78) 0%, rgba(10,10,10,0.45) 45%, rgba(10,10,10,0.12) 100%)",
-        }}
-      />
+      <div aria-hidden="true" className="cr-hero-shade absolute inset-0" />
 
       {home ? (
         // Home keeps its earlier layout instead of the canvas's November hero (the user's call).
@@ -108,10 +122,7 @@ export function Hero({
           {/* Two columns from 984px; below that it stacks. */}
           <div className="cr-in cr-d3 grid grid-cols-[minmax(0,460px)_minmax(0,420px)] items-end justify-between gap-8 border-t border-white/20 pt-7 max-[983px]:grid-cols-1">
             <div className="flex flex-col gap-6 self-start">
-              <p className="m-0 max-w-[460px] text-[14.5px] leading-[1.6] text-white/[0.86]">
-                {sub}
-                {intro && <span className="max-[720px]:hidden"> {intro}</span>}
-              </p>
+              <p className="m-0 max-w-[460px] text-[14.5px] leading-[1.6] text-white/[0.86]">{intro}</p>
               {buttons}
               {scrollCue}
             </div>
@@ -143,7 +154,7 @@ export function Hero({
             {trail.length > 0 && (
               <nav className="cr-in cr-d1 mb-7" aria-label="Breadcrumb">
                 <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[12.5px] text-white/[0.72]">
-                  {trail.map((c, i) => {
+                  {trail.slice(0, eyebrow ? -1 : undefined).map((c, i) => {
                     const last = i === trail.length - 1;
                     return (
                       <li key={`${c.label}-${i}`} className="inline-flex items-center gap-2">
@@ -170,6 +181,7 @@ export function Hero({
               </nav>
             )}
 
+            {eyebrow && <p className="cr-in cr-d2 eb mb-4 mt-0 text-[14px] font-medium">{eyebrow}</p>}
             <h1
               className={cn(
                 "cr-in cr-d2 m-0 text-balance font-normal tracking-[-0.04em]",

@@ -8,7 +8,8 @@ export function ScrollToTop() {
   const pathname = usePathname();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // An address with a #section keeps the position the browser or router gave it.
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;

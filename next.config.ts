@@ -1,6 +1,65 @@
 
 import type {NextConfig} from 'next';
 
+const site = 'https://www.credence.africa';
+const engage = 'https://www.credenceengage.com';
+const engageEvents = `${engage}/events/JqvQkB8nZ4cSIPQHiKdXtwV06uG3`;
+const institute = 'https://www.credenceinstitute.ac';
+const podcasts = 'https://perspectives.credence.africa/services/corporate-media-production/corporate-podcasts';
+
+/**
+ * The old Advisory, Consult, Mobility and Cooperatives sites, page by page. These work once their domains
+ * point at this project in Vercel; until then the old sites keep answering. Keep them until at least 2028.
+ * First match wins, so each site's catch-all is last.
+ */
+const legacySites = Object.entries({
+  advisory: [
+    ['/', '/'],
+    ['/contact', '/consult'],
+    ['/book-consultation', '/consult'],
+    ['/services/capital-raising-investment-structuring', '/services/capital-raising'],
+    ['/services/public-affairs-policy-advocacy', '/services/public-affairs'],
+    ['/services/trade-market-entry-facilitation', '/services/trade-growth'],
+    ['/:path*', '/services'],
+  ],
+  consult: [
+    ['/', '/'],
+    ['/about', '/about'],
+    ['/case-studies', '/case-studies'],
+    ['/insights', '/insights'],
+    ['/blog/:id*', '/insights'],
+    ['/contact', '/consult'],
+    ['/book-consultation', '/consult'],
+    ['/services/capital-raising', '/services/capital-raising'],
+    ['/services/regulatory-affairs', '/services/public-affairs'],
+    ['/services/trade-investment', '/services/trade-growth'],
+    ['/services/corporate-structuring', '/services/capital-raising'],
+    ['/services/ip-commercialization', '/services/enterprise-development'],
+    ['/:path*', '/services'],
+  ],
+  mobility: [['/:path*', '/sectors/mobility']],
+  coops: [
+    ['/programs', `${institute}/pathways/cooperatives-leadership-academy`],
+    ['/contact', '/consult'],
+    ['/privacy', '/privacy-policy'],
+    ['/terms', '/terms-and-conditions'],
+    ['/:path*', '/who-we-work-with/cooperatives'],
+  ],
+}).flatMap(([name, pages]) =>
+  pages.map(([source, to]) => ({
+    source,
+    has: [{ type: 'host' as const, value: `${name}.credence.africa` }],
+    destination: new URL(to, site).href,
+    permanent: true,
+  })),
+);
+
+/** Engage and Institute enquiries go to their own sites, wherever a link with the old form key lands. */
+const sisterEnquiries = [
+  ['engage', `${engage}/plan-your-event`],
+  ['institute', `${institute}/contact`],
+].map(([value, destination]) => ({ source: '/:path*', has: [{ type: 'query' as const, key: 'consult', value }], destination, permanent: true }));
+
 const nextConfig: NextConfig = {
   /* config options here */
   typescript: {
@@ -36,6 +95,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...legacySites,
+      ...sisterEnquiries,
+
       // Sector slugs retired in favour of the 2026 SEO paths. Legacy URLs point
       // straight at the new destination so no request takes two hops.
       { source: '/sectors/financial-services', destination: '/sectors/finance', permanent: true },
@@ -49,7 +111,7 @@ const nextConfig: NextConfig = {
       // Older slugs that previously chained through the names above.
       { source: '/sectors/agriculture-food', destination: '/sectors/agriculture', permanent: true },
       { source: '/sectors/creative-digital-economy', destination: '/sectors/consumer', permanent: true },
-      { source: '/sectors/education-skills-development', destination: '/sectors/skills-workforce-development', permanent: true },
+      { source: '/sectors/education-skills-development', destination: '/sectors', permanent: true },
       { source: '/sectors/mobility-logistics', destination: '/sectors/mobility', permanent: true },
       { source: '/sectors/technology-digital-economy', destination: '/sectors/technology', permanent: true },
       { source: '/sectors/faith-based-organizations', destination: '/sectors', permanent: true },
@@ -80,11 +142,36 @@ const nextConfig: NextConfig = {
       { source: '/themes/innovation', destination: '/themes', permanent: true },
       { source: '/themes/urbanization', destination: '/themes', permanent: true },
 
-      { source: '/services/market-intelligence', destination: '/services/research', permanent: true },
-      // Credence Engage's page moved onto /events in November 2026; its event pages stay put.
+      // Product pages folded into the six service pages in December 2026. Each lands on its own product or
+      // group there; the ids are in src/lib/service-pages.ts.
+      ...[
+        ['capital-raising/deal-origination', 'capital-raising#deal-origination-and-pipeline-screening'],
+        ['capital-raising/blended-finance', 'capital-raising#investment-structuring'],
+        ['capital-raising/cooperative-finance', 'capital-raising#cooperative-finance'],
+        ['capital-raising/grant-ready', 'capital-raising#grant-ready'],
+        ['capital-raising/investment-readiness', 'capital-raising#investor-ready'],
+        ['capital-raising/investor-reporting', 'capital-raising#portfolio-performance-desk'],
+        ['capital-raising/project-finance', 'capital-raising#project-finance-and-bankability'],
+        ['capital-raising/transaction-support', 'capital-raising#capital-raise'],
+        ['trade-growth/access-africa', 'trade-growth#access-africa'],
+        ['trade-growth/scale-africa', 'trade-growth#scale-africa'],
+        ['trade-growth/trade-africa', 'trade-growth#trade-africa'],
+        ['trade-growth/go-global', 'trade-growth#go-global'],
+        ['research/market-intelligence', 'research#market-sector-and-competitive-intelligence'],
+        ['market-intelligence', 'research'],
+      ].map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}`, permanent: true })),
+
+      { source: '/services/research/corporate-podcasts', destination: podcasts, permanent: true },
+
+      // Credence Engage's services and events live on its own site; /events here introduces them.
       { source: '/services/credence-engage', destination: '/events', permanent: true },
       { source: '/services/events', destination: '/events', permanent: true },
-      { source: '/services/events/:id*', destination: '/services/credence-engage/:id*', permanent: true },
+      { source: '/services/credence-engage/corporate-events', destination: `${engage}/services/corporate-events`, permanent: true },
+      { source: '/services/convene', destination: `${engage}/services/corporate-events`, permanent: true },
+      { source: '/services/engage', destination: `${engage}/services/brand-activations`, permanent: true },
+      { source: '/services/networks', destination: `${engage}/credible-networks`, permanent: true },
+      { source: '/services/credence-engage/:id', destination: `${engageEvents}/:id`, permanent: true },
+      { source: '/services/events/:id', destination: `${engageEvents}/:id`, permanent: true },
     ];
   },
 };
